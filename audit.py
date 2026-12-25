@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 import pandas as pd
 import numpy as np
+import yfinance as yf
 
 PROXY = "https://polygon-1.pickalphas.com"
 API_KEY = os.environ.get("POLYGON_PROXY_KEY", "").strip()
@@ -24,15 +25,178 @@ MAX_WORKERS = 6
 
 EXCLUDED_TICKERS = {"SPY", "QQQ", "IWM", "DIA", "TQQQ", "SQQQ", "SOXL", "SOXS", "UVXY", "VXX"}
 
-# 淨係拉你指定嗰 6 樣
+# 5 對外幣用 Massive 免費 Key 拉；DXY 改用 yfinance (DX-Y.NYB)
 FX_ITEMS = [
     {"id": "GBPUSD", "ticker": "C:GBPUSD", "name": "英鎊兌美元 GBP/USD", "decimals": 5, "base": "英鎊", "quote": "美元", "show_inverse": True},
     {"id": "EURUSD", "ticker": "C:EURUSD", "name": "歐羅兌美元 EUR/USD", "decimals": 5, "base": "歐羅", "quote": "美元", "show_inverse": True},
     {"id": "GBPHKD", "ticker": "C:GBPHKD", "name": "英鎊兌港元 GBP/HKD", "decimals": 4, "base": "英鎊", "quote": "港元", "show_inverse": False},
     {"id": "EURHKD", "ticker": "C:EURHKD", "name": "歐羅兌港元 EUR/HKD", "decimals": 4, "base": "歐羅", "quote": "港元", "show_inverse": False},
-    {"id": "DXY",    "ticker": "I:DXY",    "name": "美元指數 DXY",      "decimals": 3, "base": None,   "quote": None,   "show_inverse": False},
     {"id": "USDJPY", "ticker": "C:USDJPY", "name": "美元兌日圓 USD/JPY", "decimals": 3, "base": "美元", "quote": "日圓", "show_inverse": False},
 ]
+
+MAJOR_INDICES_CFG = [
+    {"symbol": ".DJI",  "yf_ticker": "^DJI",  "name": "道瓊斯指數"},
+    {"symbol": ".IXIC", "yf_ticker": "^IXIC", "name": "納斯達克綜合指數"},
+    {"symbol": ".SPX",  "yf_ticker": "^GSPC", "name": "標普500指數"},
+]
+
+
+def _flatten_yf_df(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return pd.DataFrame()
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_0()
+    return df.dropna(subset=["Close"]).copy()
+
+
+def fetch_major_indices_yf(errors: list) -> dict:
+    """用 yfinance 拉取三大真指數（.DJI / .IXIC / .SPX）並判定可做/中性/縮手"""
+    items = []
+    pass_count = 0
+    latest_date = ""
+
+    for cfg in MAJOR_INDICES_CFG:
+        try:
+            df = yf.download(cfg["yf_ticker"], period="14mo", interval="1d", progress=False, auto_adjust=False)
+            df = _flatten_yf_df(df)
+            if len(df) < 50:
+                errors.append(f"yfinance 無法取得足夠 {cfg['symbol']} 數據。")
+                items.append({
+                    "symbol": cfg["symbol"],
+                    "name": cfg["name"],
+                    "error": "數據不足",
+                })
+                continue
+
+            closes = df["Close"].to_numpy(dtype=float)
+            highs = df["High"].to_numpy(dtype=float)
+            latest = float(closes[-1])
+            ma50 = float(np.mean(closes[-50:]))
+            ma200 = float(np.mean(closes[-200:])) if len(closes) >= 200 else None
+            high_52w = float(np.max(highs[-252:])) if len(highs) >= 252 else float(np.max(highs))
+
+            vs_ma50_pct = (latest / ma50 - 1.0) * 100.0 if ma50 > 0 else 0.0
+            vs_ma200_pct = (latest / ma200 - 1.0) * 100.0 if (ma200 and ma200 > 0) else None
+            ret_6m_pct = (latest / closes[-126] - 1.0) * 100.0 if len(closes) > 126 else None
+            dist_52h_pct = (latest / high_52w - 1.0) * 100.0 if high_52w > 0 else None
+
+            above_both = bool((latest > ma50) and (ma200 is not None and latest > ma200))
+            if above_both:
+                pass_count += 1
+
+            d_str = pd.to_datetime(df.index[-1]).strftime("%Y-%m-%d")
+            if d_str > latest_date:
+                latest_date = d_str
+
+            items.append({
+                "symbol": cfg["symbol"],
+                "name": cfg["name"],
+                "price": round(latest, 2),
+                "ma50": round(ma50, 2),
+                "vs_ma50_pct": round(vs_ma50_pct, 2),
+                "ma200": round(ma200, 2) if ma200 is not None else None,
+                "vs_ma200_pct": round(vs_ma200_pct, 2) if vs_ma200_pct is not None else None,
+                "ret_6m_pct": round(ret_6m_pct, 2) if ret_6m_pct is not None else None,
+                "dist_52h_pct": round(dist_52h_pct, 2) if dist_52h_pct is not None else None,
+                "above_both": above_both,
+                "data_date": d_str,
+                "source": f"Yahoo Finance {cfg['yf_ticker']}",
+                "error": None,
+            })
+        except Exception as e:
+            errors.append(f"抓取 {cfg['symbol']} 失敗：{e}")
+            items.append({
+                "symbol": cfg["symbol"],
+                "name": cfg["name"],
+                "error": str(e),
+            })
+
+    if pass_count == 3:
+        status, label, summary = "BULL", "可做", "三大指數全部企穩 MA50 同 MA200 之上，環境利好。"
+    elif pass_count == 0:
+        status, label, summary = "BEAR", "縮手", "三大指數全部低過 MA50／MA200，防守縮手優先。"
+    else:
+        status, label, summary = "NEUTRAL", "中性", "三大指數未一致企穩 MA50／MA200 之上，唔好急，睇住先。"
+
+    return {
+        "status": status,
+        "label": label,
+        "pass_count": pass_count,
+        "total": 3,
+        "summary": summary,
+        "data_date": latest_date,
+        "indices": items,
+    }
+
+
+def fetch_dxy_yf() -> dict:
+    """用 yfinance 拉取美元指數 DXY (DX-Y.NYB)，格式同 fx_rates 一致"""
+    dec = 3
+    try:
+        df = yf.download("DX-Y.NYB", period="6mo", interval="1d", progress=False, auto_adjust=False)
+        df = _flatten_yf_df(df)
+        if len(df) < 5:
+            return {
+                "id": "DXY",
+                "ticker": "DX-Y.NYB",
+                "name": "美元指數 DXY",
+                "error": "Yahoo Finance 數據不足",
+            }
+
+        closes = df["Close"].to_numpy(dtype=float)
+        latest = float(closes[-1])
+
+        def pct_change(days_back: int):
+            if len(closes) <= days_back or closes[-1 - days_back] <= 0:
+                return None
+            return round((latest / closes[-1 - days_back] - 1.0) * 100.0, 2)
+
+        ma50 = float(np.mean(closes[-50:])) if len(closes) >= 50 else None
+        vs_ma50_pct = round((latest / ma50 - 1.0) * 100.0, 2) if (ma50 and ma50 > 0) else None
+        trend = (
+            "短線偏強：現價高過 MA50" if (ma50 and latest >= ma50)
+            else ("短線偏弱：現價低過 MA50" if ma50 else "數據不足")
+        )
+        data_date = pd.to_datetime(df.index[-1]).strftime("%Y-%m-%d")
+
+        candles_60 = []
+        tail = df.iloc[-60:]
+        for idx_dt, row in tail.iterrows():
+            candles_60.append({
+                "d": pd.to_datetime(idx_dt).strftime("%Y-%m-%d"),
+                "o": round(float(row["Open"]), dec),
+                "h": round(float(row["High"]), dec),
+                "l": round(float(row["Low"]), dec),
+                "c": round(float(row["Close"]), dec),
+            })
+
+        return {
+            "id": "DXY",
+            "ticker": "DX-Y.NYB",
+            "name": "美元指數 DXY",
+            "decimals": dec,
+            "price": round(latest, dec),
+            "inverse": None,
+            "base": None,
+            "quote": None,
+            "ret_1d_pct": pct_change(1),
+            "ret_7d_pct": pct_change(5),
+            "ret_30d_pct": pct_change(21),
+            "ma50": round(ma50, dec) if ma50 else None,
+            "vs_ma50_pct": vs_ma50_pct,
+            "trend": trend,
+            "data_date": data_date,
+            "source": "Yahoo Finance DX-Y.NYB 日線",
+            "candles_60": candles_60,
+            "error": None,
+        }
+    except Exception as e:
+        return {
+            "id": "DXY",
+            "ticker": "DX-Y.NYB",
+            "name": "美元指數 DXY",
+            "error": str(e),
+        }
 
 
 def fetch_grouped_day(date_str: str):
@@ -57,114 +221,112 @@ def is_common_ticker(sym: str) -> bool:
 
 
 def fetch_fx_rates(errors: list) -> list:
-    if not MASSIVE_KEY:
-        errors.append("未設定 MASSIVE_API_KEY，略過外幣與 DXY 抓取。")
-        return []
-
-    end_d = datetime.now(timezone.utc).date()
-    start_d = end_d - timedelta(days=130)  # 夠計 MA50 同 60 日陰陽燭
-    start_str = start_d.strftime("%Y-%m-%d")
-    end_str = end_d.strftime("%Y-%m-%d")
-
     out = []
-    for idx, cfg in enumerate(FX_ITEMS):
-        if idx > 0:
-            time.sleep(13)  # 避開免費版 5 calls / minute 限速
+    if not MASSIVE_KEY:
+        errors.append("未設定 MASSIVE_API_KEY，略過 5 對外幣抓取。")
+    else:
+        end_d = datetime.now(timezone.utc).date()
+        start_d = end_d - timedelta(days=130)
+        start_str = start_d.strftime("%Y-%m-%d")
+        end_str = end_d.strftime("%Y-%m-%d")
 
-        ticker = cfg["ticker"]
-        url = f"{MASSIVE_BASE}/v2/aggs/ticker/{ticker}/range/1/day/{start_str}/{end_str}"
-        params = {"adjusted": "true", "sort": "asc", "limit": 200, "apiKey": MASSIVE_KEY}
+        for idx, cfg in enumerate(FX_ITEMS):
+            if idx > 0:
+                time.sleep(13)  # 避開免費版 5 calls / minute 限速
 
-        try:
-            r = requests.get(url, params=params, timeout=30)
-            if r.status_code in (401, 403):
+            ticker = cfg["ticker"]
+            url = f"{MASSIVE_BASE}/v2/aggs/ticker/{ticker}/range/1/day/{start_str}/{end_str}"
+            params = {"adjusted": "true", "sort": "asc", "limit": 200, "apiKey": MASSIVE_KEY}
+
+            try:
+                r = requests.get(url, params=params, timeout=30)
+                if r.status_code != 200:
+                    out.append({
+                        "id": cfg["id"],
+                        "ticker": ticker,
+                        "name": cfg["name"],
+                        "error": f"HTTP {r.status_code}",
+                    })
+                    continue
+
+                results = r.json().get("results") or []
+                if len(results) < 5:
+                    out.append({
+                        "id": cfg["id"],
+                        "ticker": ticker,
+                        "name": cfg["name"],
+                        "error": "數據不足",
+                    })
+                    continue
+
+                closes = np.array([float(x["c"]) for x in results], dtype=float)
+                latest = float(closes[-1])
+                dec = cfg["decimals"]
+
+                def pct_change(days_back: int):
+                    if len(closes) <= days_back or closes[-1 - days_back] <= 0:
+                        return None
+                    return round((latest / closes[-1 - days_back] - 1.0) * 100.0, 2)
+
+                ma50 = float(np.mean(closes[-50:])) if len(closes) >= 50 else None
+                vs_ma50_pct = round((latest / ma50 - 1.0) * 100.0, 2) if (ma50 and ma50 > 0) else None
+                trend = (
+                    "短線偏強：現價高過 MA50" if (ma50 and latest >= ma50)
+                    else ("短線偏弱：現價低過 MA50" if ma50 else "數據不足")
+                )
+
+                latest_ts = results[-1].get("t")
+                data_date = (
+                    datetime.fromtimestamp(latest_ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
+                    if latest_ts else end_str
+                )
+
+                candles_60 = []
+                for x in results[-60:]:
+                    ts = x.get("t")
+                    d_str = datetime.fromtimestamp(ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d") if ts else ""
+                    candles_60.append({
+                        "d": d_str,
+                        "o": round(float(x["o"]), dec),
+                        "h": round(float(x["h"]), dec),
+                        "l": round(float(x["l"]), dec),
+                        "c": round(float(x["c"]), dec),
+                    })
+
                 out.append({
                     "id": cfg["id"],
                     "ticker": ticker,
                     "name": cfg["name"],
-                    "error": f"免費版無權限存取 {ticker}（HTTP {r.status_code}）",
+                    "decimals": dec,
+                    "price": round(latest, dec),
+                    "inverse": round(1.0 / latest, dec) if (cfg["show_inverse"] and latest > 0) else None,
+                    "base": cfg["base"],
+                    "quote": cfg["quote"],
+                    "ret_1d_pct": pct_change(1),
+                    "ret_7d_pct": pct_change(5),
+                    "ret_30d_pct": pct_change(21),
+                    "ma50": round(ma50, dec) if ma50 else None,
+                    "vs_ma50_pct": vs_ma50_pct,
+                    "trend": trend,
+                    "data_date": data_date,
+                    "source": f"Massive {ticker} 日線",
+                    "candles_60": candles_60,
+                    "error": None,
                 })
-                continue
-            if r.status_code != 200:
+            except Exception as e:
                 out.append({
                     "id": cfg["id"],
                     "ticker": ticker,
                     "name": cfg["name"],
-                    "error": f"HTTP {r.status_code}",
-                })
-                continue
-
-            results = (r.json().get("results") or [])
-            if len(results) < 5:
-                out.append({
-                    "id": cfg["id"],
-                    "ticker": ticker,
-                    "name": cfg["name"],
-                    "error": "數據不足",
-                })
-                continue
-
-            closes = np.array([float(x["c"]) for x in results], dtype=float)
-            latest = float(closes[-1])
-            dec = cfg["decimals"]
-
-            def pct_change(days_back: int):
-                if len(closes) <= days_back or closes[-1 - days_back] <= 0:
-                    return None
-                return round((latest / closes[-1 - days_back] - 1.0) * 100.0, 2)
-
-            ma50 = float(np.mean(closes[-50:])) if len(closes) >= 50 else None
-            vs_ma50_pct = round((latest / ma50 - 1.0) * 100.0, 2) if (ma50 and ma50 > 0) else None
-            trend = (
-                "短線偏強：現價高過 MA50" if (ma50 and latest >= ma50)
-                else ("短線偏弱：現價低過 MA50" if ma50 else "數據不足")
-            )
-
-            latest_ts = results[-1].get("t")
-            data_date = (
-                datetime.fromtimestamp(latest_ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
-                if latest_ts else end_str
-            )
-
-            candles_60 = []
-            for x in results[-60:]:
-                ts = x.get("t")
-                d_str = datetime.fromtimestamp(ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d") if ts else ""
-                candles_60.append({
-                    "d": d_str,
-                    "o": round(float(x["o"]), dec),
-                    "h": round(float(x["h"]), dec),
-                    "l": round(float(x["l"]), dec),
-                    "c": round(float(x["c"]), dec),
+                    "error": str(e),
                 })
 
-            out.append({
-                "id": cfg["id"],
-                "ticker": ticker,
-                "name": cfg["name"],
-                "decimals": dec,
-                "price": round(latest, dec),
-                "inverse": round(1.0 / latest, dec) if (cfg["show_inverse"] and latest > 0) else None,
-                "base": cfg["base"],
-                "quote": cfg["quote"],
-                "ret_1d_pct": pct_change(1),
-                "ret_7d_pct": pct_change(5),   # 約 1 週（5 個交易日）
-                "ret_30d_pct": pct_change(21), # 約 1 個月（21 個交易日）
-                "ma50": round(ma50, dec) if ma50 else None,
-                "vs_ma50_pct": vs_ma50_pct,
-                "trend": trend,
-                "data_date": data_date,
-                "source": f"Massive {ticker} 日線",
-                "candles_60": candles_60,
-                "error": None,
-            })
-        except Exception as e:
-            out.append({
-                "id": cfg["id"],
-                "ticker": ticker,
-                "name": cfg["name"],
-                "error": str(e),
-            })
+    # DXY 用 yfinance 拉，排返喺 USDJPY 前面
+    dxy_item = fetch_dxy_yf()
+    if len(out) >= 4:
+        out.insert(4, dxy_item)
+    else:
+        out.append(dxy_item)
 
     return out
 
@@ -399,10 +561,13 @@ def evaluate_jlaw(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ran
 def main():
     errors = []
 
-    # 1. 拉取你指定嗰 6 樣外幣 / DXY
+    # 1. 拉取三大真指數 (.DJI / .IXIC / .SPX)
+    major_indices = fetch_major_indices_yf(errors)
+
+    # 2. 拉取 5 對外幣 (Massive 免費 Key) + DXY (yfinance)
     fx_rates = fetch_fx_rates(errors)
 
-    # 2. 拉取全美股收市數據
+    # 3. 拉取全美股收市數據 (Polygon Proxy)
     ready_breakout, pre_breakout_watch, power_play_scan = [], [], []
     market_regime = {"status": "UNKNOWN", "dist_days_20d": 0, "message": "無數據"}
 
@@ -492,6 +657,7 @@ def main():
         json.dump({
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "source": "polygon_proxy_jlaw_v2",
+            "major_indices": major_indices,
             "market_regime": market_regime,
             "fx_rates": fx_rates,
             "ready_breakout": ready_breakout,
@@ -502,8 +668,8 @@ def main():
         }, f, ensure_ascii=False, indent=2)
 
     print(
-        f"Done. FX={len(fx_rates)}, READY={len(ready_breakout)}, "
-        f"PRE_ALERT={len(pre_breakout_watch)}, POWER_PLAY={len(power_play_scan)}"
+        f"Done. INDICES={major_indices['pass_count']}/3, FX={len(fx_rates)}, "
+        f"READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, POWER_PLAY={len(power_play_scan)}"
     )
 
 
