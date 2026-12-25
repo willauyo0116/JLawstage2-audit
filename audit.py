@@ -13,6 +13,7 @@ OUT_PATH = "data/audit_result.json"
 
 MIN_PRICE = 12.0
 MIN_AVG_VOL_50D = 250000
+MAX_PULLBACK_RISK_PCT = 8.0
 LOOKBACK_DAYS = 390  # 足夠覆蓋約 260 個交易日（MA200 + 52 週高低 + MA200 趨勢比較）
 MAX_WORKERS = 6
 
@@ -62,7 +63,6 @@ def main():
         if d.weekday() < 5:
             weekdays.append(d.strftime("%Y-%m-%d"))
 
-    # 如果今日係平日而且美股已收市，連今日一齊試抓
     if today.weekday() < 5:
         weekdays.insert(0, today.strftime("%Y-%m-%d"))
 
@@ -105,7 +105,6 @@ def main():
     df = pd.DataFrame(daily_records, columns=["symbol", "date", "close", "high", "low", "volume"])
     df.sort_values(["symbol", "date"], inplace=True)
 
-    # 先快速濾走最新收市價 < $12 嘅股票，大幅加快計算
     latest_close = df.groupby("symbol")["close"].last()
     valid_syms = latest_close[latest_close >= MIN_PRICE].index
     df = df[df["symbol"].isin(valid_syms)]
@@ -136,6 +135,17 @@ def main():
         if high_52w <= 0 or low_52w <= 0:
             continue
 
+        # 選項 3 止蝕位：max(近 10 日最低價, MA50 × 0.98)
+        low_10d = float(np.min(lows[-10:]))
+        ma50_stop = ma50 * 0.98
+        if low_10d >= ma50_stop:
+            stop_loss = low_10d
+            stop_loss_type = "10D_LOW"
+        else:
+            stop_loss = ma50_stop
+            stop_loss_type = "MA50_MINUS_2PCT"
+
+        risk_pct = (close - stop_loss) / close * 100.0
         dist_from_high_pct = (close / high_52w - 1.0) * 100.0
         above_low_pct = (close / low_52w - 1.0) * 100.0
         dist_from_ma50_pct = (close / ma50 - 1.0) * 100.0
@@ -150,6 +160,7 @@ def main():
             "price_gt_ma50": bool(close > ma50),
             "above_52w_low_30pct": bool(above_low_pct >= 30.0),
             "within_52w_high_20pct": bool(dist_from_high_pct >= -20.0),
+            "risk_within_8pct": bool(0.0 < risk_pct <= MAX_PULLBACK_RISK_PCT),
         }
 
         core_trend_ok = (
@@ -165,8 +176,12 @@ def main():
         status = None
         if core_trend_ok and checks["price_gt_ma50"] and checks["within_52w_high_20pct"]:
             status = "Pass"
-        elif core_trend_ok and (-5.0 <= dist_from_ma50_pct <= 4.0) and (-25.0 <= dist_from_high_pct <= -4.0):
-            # 大趨勢仍屬 Stage 2，現價回調貼近 MA50（-5% 至 +4% 內）
+        elif (
+            core_trend_ok
+            and (-5.0 <= dist_from_ma50_pct <= 4.0)
+            and (-25.0 <= dist_from_high_pct <= -4.0)
+            and checks["risk_within_8pct"]
+        ):
             status = "Pullback"
 
         if status is None:
@@ -180,6 +195,9 @@ def main():
             "ma200": round(ma200, 2),
             "high_52w": round(high_52w, 2),
             "low_52w": round(low_52w, 2),
+            "stop_loss": round(stop_loss, 2),
+            "stop_loss_type": stop_loss_type,
+            "risk_pct": round(risk_pct, 2),
             "dist_from_high_pct": round(dist_from_high_pct, 2),
             "above_low_pct": round(above_low_pct, 2),
             "dist_from_ma50_pct": round(dist_from_ma50_pct, 2),
@@ -188,8 +206,13 @@ def main():
             "checks": checks,
         })
 
-    # 排序：Pullback 排前面（最貼近 MA50 嘅排先），其次 Pass（最貼近 52 週高位排先）
-    results.sort(key=lambda x: (0 if x["status"] == "Pullback" else 1, abs(x["dist_from_ma50_pct"]) if x["status"] == "Pullback" else -x["dist_from_high_pct"]))
+    # 排序：Pullback 排前面（按風險 % 由低至高），其次 Pass（按最貼近 52 週高位）
+    results.sort(
+        key=lambda x: (
+            0 if x["status"] == "Pullback" else 1,
+            x["risk_pct"] if x["status"] == "Pullback" else -x["dist_from_high_pct"],
+        )
+    )
 
     if failed_days > 10:
         errors.append(f"警告：有 {failed_days} 個工作日抓取失敗（可能是假期或代理限流）。")
@@ -203,7 +226,11 @@ def main():
             "errors": errors,
         }, f, ensure_ascii=False, indent=2)
 
-    print(f"Done. Found {len(results)} stocks ({sum(1 for x in results if x['status']=='Pass')} Pass, {sum(1 for x in results if x['status']=='Pullback')} Pullback).")
+    print(
+        f"Done. Found {len(results)} stocks "
+        f"({sum(1 for x in results if x['status'] == 'Pass')} Pass, "
+        f"{sum(1 for x in results if x['status'] == 'Pullback')} Pullback)."
+    )
 
 
 if __name__ == "__main__":
