@@ -288,6 +288,114 @@ def fetch_fx_rates(errors: list) -> list:
     return out
 
 
+def calc_market_breadth(df: pd.DataFrame) -> dict:
+    """直接用已抓取嘅全美股收市數據計算市寬（A/D、新高新低、MA50/MA200 佔比）"""
+    if df is None or df.empty:
+        return {"error": "無美股數據"}
+
+    df_b = df[~df["symbol"].isin(EXCLUDED_TICKERS)].copy()
+    if df_b.empty:
+        return {"error": "無足夠普通股數據"}
+
+    latest_date = str(df_b["date"].max())
+    adv = dec = unch = 0
+    up_vol = total_vol = 0.0
+    nh_52w = nl_52w = 0
+    above_ma50 = total_ma50 = 0
+    above_ma200 = total_ma200 = 0
+
+    for sym, g in df_b.groupby("symbol", sort=False):
+        if len(g) < 2:
+            continue
+        if str(g["date"].iloc[-1]) != latest_date:
+            continue
+
+        c = g["close"].to_numpy(dtype=float)
+        h = g["high"].to_numpy(dtype=float)
+        l = g["low"].to_numpy(dtype=float)
+        v = g["volume"].to_numpy(dtype=float)
+
+        c_now, c_prev, v_now = c[-1], c[-2], v[-1]
+        total_vol += v_now
+        if c_now > c_prev:
+            adv += 1
+            up_vol += v_now
+        elif c_now < c_prev:
+            dec += 1
+        else:
+            unch += 1
+
+        if len(g) >= 200:
+            total_ma200 += 1
+            if c_now > float(np.mean(c[-200:])):
+                above_ma200 += 1
+        if len(g) >= 50:
+            total_ma50 += 1
+            if c_now > float(np.mean(c[-50:])):
+                above_ma50 += 1
+
+        if len(g) >= 252:
+            high_252 = float(np.max(h[-252:]))
+            low_252 = float(np.min(l[-252:]))
+            if h[-1] >= high_252 and high_252 > low_252:
+                nh_52w += 1
+            if l[-1] <= low_252 and high_252 > low_252:
+                nl_52w += 1
+
+    ma200_pct = round((above_ma200 / total_ma200) * 100.0, 1) if total_ma200 > 0 else 0.0
+    ma50_pct = round((above_ma50 / total_ma50) * 100.0, 1) if total_ma50 > 0 else 0.0
+    up_vol_pct = round((up_vol / total_vol) * 100.0, 1) if total_vol > 0 else 0.0
+    ad_ratio = round(adv / dec, 2) if dec > 0 else None
+    net_hl = nh_52w - nl_52w
+
+    if ma200_pct < 30.0:
+        label = "弱"
+    elif ma200_pct < 50.0:
+        label = "中性偏弱"
+    elif ma200_pct < 70.0:
+        label = "健康"
+    else:
+        label = "強"
+
+    if ad_ratio is None:
+        ad_note = ""
+    elif ad_ratio >= 2.0:
+        ad_note = "普漲"
+    elif ad_ratio >= 1.2:
+        ad_note = "偏強"
+    elif ad_ratio <= 0.5:
+        ad_note = "普跌"
+    elif ad_ratio <= 0.8:
+        ad_note = "偏弱"
+    else:
+        ad_note = "拉鋸"
+
+    hl_note = "新高多過新低" if net_hl > 0 else ("新低多過新高" if net_hl < 0 else "新高新低打平")
+
+    return {
+        "ma200_pct": ma200_pct,
+        "above_ma200": above_ma200,
+        "total_ma200": total_ma200,
+        "label": label,
+        "ma50_pct": ma50_pct,
+        "above_ma50": above_ma50,
+        "total_ma50": total_ma50,
+        "new_high_52w": nh_52w,
+        "new_low_52w": nl_52w,
+        "net_hl": net_hl,
+        "hl_note": hl_note,
+        "adv": adv,
+        "dec": dec,
+        "unch": unch,
+        "ad_ratio": ad_ratio,
+        "ad_note": ad_note,
+        "up_vol_pct": up_vol_pct,
+        "data_date": latest_date,
+        "source": "Polygon Proxy 全美股普通股日線計算",
+        "error": None,
+    }
+
+
 def calc_spy_market_regime(spy_df: pd.DataFrame) -> dict:
     if spy_df is None or len(spy_df) < 60:
         return {"dist_days_20d": 0, "status": "UNKNOWN", "message": "SPY 數據不足"}
@@ -383,7 +491,6 @@ def check_power_play(g: pd.DataFrame) -> dict | None:
 
 
 def diagnose_stock(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_rank: float | None, in_list: str | None) -> dict:
-    """為單隻美股做 Stage 1/2/3/4 定位同逐項體檢，解釋點解唔喺 Screener 名單"""
     if len(g) < 50:
         return {
             "s": sym,
@@ -414,7 +521,6 @@ def diagnose_stock(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ra
     above_low_pct = ((close_now - low_252) / low_252 * 100.0) if low_252 > 0 else 0.0
     dist_52h_pct = ((close_now - high_252) / high_252 * 100.0) if high_252 > 0 else 0.0
 
-    # Stage 1/2/3/4 粗判
     if ma200 is None or ma150 is None:
         stage, stage_label = "NEW", "次新股（不足 200 日）"
     elif close_now > ma50 > ma150 > ma200 and ma200_up:
@@ -428,7 +534,6 @@ def diagnose_stock(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ra
     else:
         stage, stage_label = "Stage 1", "Stage 1（打底／橫行築底）"
 
-    # RS Line vs SPY
     rs_line_up = False
     if not spy_close_series.empty:
         aligned_spy = spy_close_series.reindex(g.index).ffill()
@@ -437,13 +542,11 @@ def diagnose_stock(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ra
             if len(rs_line) >= 50:
                 rs_line_up = bool(float(rs_line.iloc[-1]) > float(rs_line.rolling(50).mean().iloc[-1]))
 
-    # C1 最大回撤（近 126 日）
     max_dd_126 = 0.0
     if len(g) >= 126:
         roll_max_126 = h.iloc[-126:].cummax()
         max_dd_126 = float(((roll_max_126 - l.iloc[-126:]) / roll_max_126).max()) * 100.0
 
-    # Tight Box & 風險
     best_box = None
     if len(g) >= 12:
         for n in (3, 5, 7, 10):
@@ -668,6 +771,7 @@ def main():
     ready_breakout, pre_breakout_watch, power_play_scan = [], [], []
     diagnostics_map = {}
     market_regime = {"status": "UNKNOWN", "dist_days_20d": 0, "message": "無數據"}
+    market_breadth = {"error": "無數據"}
 
     if not API_KEY:
         errors.append("缺少 POLYGON_PROXY_KEY 環境變數。")
@@ -703,7 +807,10 @@ def main():
 
         if daily_records:
             df = pd.DataFrame(daily_records, columns=["symbol", "date", "open", "high", "low", "close", "volume"])
-            df.sort_values(["symbol", "date"], inplace=True)
+            df = df.sort_values(["symbol", "date"])
+
+            # 計算全美股市寬 (A/D, 新高新低, MA50/MA200 佔比)
+            market_breadth = calc_market_breadth(df)
 
             spy_df = df[df["symbol"] == "SPY"].copy()
             market_regime = calc_spy_market_regime(spy_df)
@@ -751,7 +858,6 @@ def main():
                                 pre_breakout_watch.append(item)
                                 in_list_map[sym] = "PRE_BREAKOUT_WATCH"
 
-            # 產生全美股 Stage 診斷字典
             for sym, g in groups.items():
                 diagnostics_map[sym] = diagnose_stock(
                     sym, g, spy_close_series, rs_rank_map.get(sym), in_list_map.get(sym)
@@ -769,6 +875,7 @@ def main():
             "source": "polygon_proxy_jlaw_v2",
             "major_indices": major_indices,
             "market_regime": market_regime,
+            "market_breadth": market_breadth,
             "fx_rates": fx_rates,
             "ready_breakout": ready_breakout,
             "pre_breakout_watch": pre_breakout_watch,
@@ -785,8 +892,8 @@ def main():
         }, f, ensure_ascii=False, separators=(",", ":"))
 
     print(
-        f"Done. INDICES={major_indices['pass_count']}/3, FX={len(fx_rates)}, "
-        f"READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, "
+        f"Done. INDICES={major_indices['pass_count']}/3, BREADTH_MA200={market_breadth.get('ma200_pct')}%, "
+        f"FX={len(fx_rates)}, READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, "
         f"POWER_PLAY={len(power_play_scan)}, DIAG={len(diagnostics_map)}"
     )
 
