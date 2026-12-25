@@ -1,83 +1,209 @@
-from datetime import datetime, timezone
-import json
 import os
-import yfinance as yf
+import json
+from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import requests
+import pandas as pd
+import numpy as np
 
-WATCHLIST = ["NVDA", "AVGO", "CRWD", "PLTR", "LLY", "MSFT", "NEE", "INTC"]
+PROXY = "https://polygon-1.pickalphas.com"
+API_KEY = os.environ.get("POLYGON_PROXY_KEY", "").strip()
+HEADERS = {"X-Proxy-Key": API_KEY}
+OUT_PATH = "data/audit_result.json"
+
+MIN_PRICE = 12.0
+MIN_AVG_VOL_50D = 250000
+LOOKBACK_DAYS = 390  # 足夠覆蓋約 260 個交易日（MA200 + 52 週高低 + MA200 趨勢比較）
+MAX_WORKERS = 6
 
 
-def audit_stock(symbol: str) -> dict:
-    df = yf.download(symbol, period="18mo", interval="1d", progress=False)
-    if df is None or df.empty or len(df) < 200:
-        raise RuntimeError(f"唔夠日線資料（rows={0 if df is None else len(df)}）")
+def fetch_grouped_day(date_str: str):
+    url = f"{PROXY}/v2/aggs/grouped/locale/us/market/stocks/{date_str}"
+    params = {"adjusted": "true", "include_otc": "false"}
+    try:
+        r = requests.get(url, headers=HEADERS, params=params, timeout=30)
+        if r.status_code != 200:
+            return date_str, None, f"HTTP {r.status_code}"
+        data = r.json()
+        results = data.get("results") or []
+        if not results:
+            return date_str, None, None
+        return date_str, results, None
+    except Exception as e:
+        return date_str, None, str(e)
 
-    if hasattr(df.columns, "nlevels") and df.columns.nlevels > 1:
-        df.columns = df.columns.get_level_values(0)
 
-    close_s = df["Close"].dropna()
-    high_s = df["High"].dropna()
-    low_s = df["Low"].dropna()
-    vol_s = df["Volume"].dropna()
-
-    close = float(close_s.iloc[-1])
-    vol_50 = float(vol_s.tail(50).mean())
-    ma50 = float(close_s.tail(50).mean())
-    ma150 = float(close_s.tail(150).mean())
-    ma200 = float(close_s.tail(200).mean())
-    ma200_22d_ago = (
-        float(close_s.iloc[-222:-22].mean()) if len(close_s) >= 222 else ma200
-    )
-
-    high_52w = float(high_s.tail(252).max())
-    low_52w = float(low_s.tail(252).min())
-    dist_high_pct = ((close - high_52w) / high_52w) * 100
-    above_low_pct = ((close - low_52w) / low_52w) * 100
-
-    checks = {
-        "price_gte_12": close >= 12,
-        "avg_vol_50d_gte_25k": vol_50 >= 25000,
-        "price_gt_ma150_ma200": close > ma150 and close > ma200,
-        "ma150_gt_ma200": ma150 > ma200,
-        "ma200_trending_up": ma200 > ma200_22d_ago,
-        "ma50_gt_ma150_ma200": ma50 > ma150 and ma50 > ma200,
-        "price_gt_ma50": close > ma50,
-        "above_52w_low_30pct": above_low_pct >= 30,
-        "within_52w_high_20pct": dist_high_pct >= -20,
-    }
-
-    return {
-        "symbol": symbol,
-        "close": round(close, 2),
-        "ma50": round(ma50, 2),
-        "ma150": round(ma150, 2),
-        "ma200": round(ma200, 2),
-        "high_52w": round(high_52w, 2),
-        "low_52w": round(low_52w, 2),
-        "dist_from_high_pct": round(dist_high_pct, 2),
-        "above_low_pct": round(above_low_pct, 2),
-        "status": "Pass" if all(checks.values()) else "Fail",
-        "checks": checks,
-    }
+def is_common_ticker(sym: str) -> bool:
+    if not sym or len(sym) > 5:
+        return False
+    if "." in sym or "-" in sym or "+" in sym or "^" in sym:
+        return False
+    return sym.isalpha()
 
 
 def main():
-    results, errors = [], []
-    for sym in WATCHLIST:
-        try:
-            results.append(audit_stock(sym))
-        except Exception as exc:
-            errors.append({"symbol": sym, "error": str(exc)})
+    errors = []
+    if not API_KEY:
+        errors.append("缺少 POLYGON_PROXY_KEY 環境變數，請檢查 GitHub Secrets 設定。")
+        os.makedirs("data", exist_ok=True)
+        with open(OUT_PATH, "w", encoding="utf-8") as f:
+            json.dump({
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "source": "polygon_proxy_grouped_eod",
+                "results": [],
+                "errors": errors,
+            }, f, ensure_ascii=False, indent=2)
+        return
 
-    output = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "yfinance_eod",
-        "results": results,
-        "errors": errors,
-    }
+    today = datetime.now(timezone.utc).date()
+    weekdays = []
+    for i in range(1, LOOKBACK_DAYS + 1):
+        d = today - timedelta(days=i)
+        if d.weekday() < 5:
+            weekdays.append(d.strftime("%Y-%m-%d"))
+
+    # 如果今日係平日而且美股已收市，連今日一齊試抓
+    if today.weekday() < 5:
+        weekdays.insert(0, today.strftime("%Y-%m-%d"))
+
+    daily_records = []
+    failed_days = 0
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
+        futures = [ex.submit(fetch_grouped_day, d) for d in weekdays]
+        for fut in as_completed(futures):
+            date_str, rows, err = fut.result()
+            if err:
+                failed_days += 1
+                continue
+            if not rows:
+                continue
+            for row in rows:
+                sym = row.get("T", "")
+                if not is_common_ticker(sym):
+                    continue
+                c = row.get("c")
+                h = row.get("h")
+                l = row.get("l")
+                v = row.get("v")
+                if c is None or h is None or l is None or v is None:
+                    continue
+                daily_records.append((sym, date_str, float(c), float(h), float(l), float(v)))
+
+    if not daily_records:
+        errors.append(f"無法從 Polygon Proxy 取得任何收市數據（失敗天數：{failed_days}）。")
+        os.makedirs("data", exist_ok=True)
+        with open(OUT_PATH, "w", encoding="utf-8") as f:
+            json.dump({
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "source": "polygon_proxy_grouped_eod",
+                "results": [],
+                "errors": errors,
+            }, f, ensure_ascii=False, indent=2)
+        return
+
+    df = pd.DataFrame(daily_records, columns=["symbol", "date", "close", "high", "low", "volume"])
+    df.sort_values(["symbol", "date"], inplace=True)
+
+    # 先快速濾走最新收市價 < $12 嘅股票，大幅加快計算
+    latest_close = df.groupby("symbol")["close"].last()
+    valid_syms = latest_close[latest_close >= MIN_PRICE].index
+    df = df[df["symbol"].isin(valid_syms)]
+
+    results = []
+
+    for sym, g in df.groupby("symbol", sort=False):
+        if len(g) < 225:
+            continue
+
+        closes = g["close"].to_numpy(dtype=float)
+        highs = g["high"].to_numpy(dtype=float)
+        lows = g["low"].to_numpy(dtype=float)
+        vols = g["volume"].to_numpy(dtype=float)
+
+        close = closes[-1]
+        avg_vol_50 = float(np.mean(vols[-50:]))
+        if avg_vol_50 < MIN_AVG_VOL_50D:
+            continue
+
+        ma50 = float(np.mean(closes[-50:]))
+        ma150 = float(np.mean(closes[-150:]))
+        ma200 = float(np.mean(closes[-200:]))
+        ma200_22d_ago = float(np.mean(closes[-222:-22]))
+
+        high_52w = float(np.max(highs[-252:]))
+        low_52w = float(np.min(lows[-252:]))
+        if high_52w <= 0 or low_52w <= 0:
+            continue
+
+        dist_from_high_pct = (close / high_52w - 1.0) * 100.0
+        above_low_pct = (close / low_52w - 1.0) * 100.0
+        dist_from_ma50_pct = (close / ma50 - 1.0) * 100.0
+
+        checks = {
+            "price_gte_12": bool(close >= MIN_PRICE),
+            "avg_vol_50d_gte_250k": bool(avg_vol_50 >= MIN_AVG_VOL_50D),
+            "price_gt_ma150_ma200": bool(close > ma150 and close > ma200),
+            "ma150_gt_ma200": bool(ma150 > ma200),
+            "ma200_trending_up": bool(ma200 > ma200_22d_ago),
+            "ma50_gt_ma150_ma200": bool(ma50 > ma150 and ma50 > ma200),
+            "price_gt_ma50": bool(close > ma50),
+            "above_52w_low_30pct": bool(above_low_pct >= 30.0),
+            "within_52w_high_20pct": bool(dist_from_high_pct >= -20.0),
+        }
+
+        core_trend_ok = (
+            checks["price_gte_12"]
+            and checks["avg_vol_50d_gte_250k"]
+            and checks["price_gt_ma150_ma200"]
+            and checks["ma150_gt_ma200"]
+            and checks["ma200_trending_up"]
+            and checks["ma50_gt_ma150_ma200"]
+            and checks["above_52w_low_30pct"]
+        )
+
+        status = None
+        if core_trend_ok and checks["price_gt_ma50"] and checks["within_52w_high_20pct"]:
+            status = "Pass"
+        elif core_trend_ok and (-5.0 <= dist_from_ma50_pct <= 4.0) and (-25.0 <= dist_from_high_pct <= -4.0):
+            # 大趨勢仍屬 Stage 2，現價回調貼近 MA50（-5% 至 +4% 內）
+            status = "Pullback"
+
+        if status is None:
+            continue
+
+        results.append({
+            "symbol": sym,
+            "close": round(close, 2),
+            "ma50": round(ma50, 2),
+            "ma150": round(ma150, 2),
+            "ma200": round(ma200, 2),
+            "high_52w": round(high_52w, 2),
+            "low_52w": round(low_52w, 2),
+            "dist_from_high_pct": round(dist_from_high_pct, 2),
+            "above_low_pct": round(above_low_pct, 2),
+            "dist_from_ma50_pct": round(dist_from_ma50_pct, 2),
+            "avg_vol_50d": int(round(avg_vol_50)),
+            "status": status,
+            "checks": checks,
+        })
+
+    # 排序：Pullback 排前面（最貼近 MA50 嘅排先），其次 Pass（最貼近 52 週高位排先）
+    results.sort(key=lambda x: (0 if x["status"] == "Pullback" else 1, abs(x["dist_from_ma50_pct"]) if x["status"] == "Pullback" else -x["dist_from_high_pct"]))
+
+    if failed_days > 10:
+        errors.append(f"警告：有 {failed_days} 個工作日抓取失敗（可能是假期或代理限流）。")
 
     os.makedirs("data", exist_ok=True)
-    with open("data/audit_result.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump({
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "source": "polygon_proxy_grouped_eod",
+            "results": results,
+            "errors": errors,
+        }, f, ensure_ascii=False, indent=2)
+
+    print(f"Done. Found {len(results)} stocks ({sum(1 for x in results if x['status']=='Pass')} Pass, {sum(1 for x in results if x['status']=='Pullback')} Pullback).")
 
 
 if __name__ == "__main__":
