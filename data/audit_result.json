@@ -1,6 +1,191 @@
 {
-  "updated_at": "2026-12-25T13:46:35.680754+00:00",
-  "source": "futu_openapi",
-  "watchlist_count": 8,
-  "results": []
+  "updated_at": "2026-12-25T14:31:28.329062+00:00",
+  "source": "yfinance_eod",
+  "results": [
+    {
+      "symbol": "NVDA",
+      "close": 141.83,
+      "ma50": 167.02,
+      "ma150": 198.28,
+      "ma200": 197.56,
+      "high_52w": 242.98,
+      "low_52w": 118.25,
+      "dist_from_high_pct": -41.63,
+      "above_low_pct": 19.94,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": false,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": false,
+        "ma50_gt_ma150_ma200": false,
+        "price_gt_ma50": false,
+        "above_52w_low_30pct": false,
+        "within_52w_high_20pct": false
+      }
+    },
+    {
+      "symbol": "AVGO",
+      "close": 398.38,
+      "ma50": 337.55,
+      "ma150": 366.22,
+      "ma200": 368.02,
+      "high_52w": 492.41,
+      "low_52w": 277.49,
+      "dist_from_high_pct": -19.1,
+      "above_low_pct": 43.57,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": true,
+        "ma150_gt_ma200": false,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": false,
+        "price_gt_ma50": true,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "CRWD",
+      "close": 259.64,
+      "ma50": 238.98,
+      "ma150": 218.08,
+      "ma200": 192.21,
+      "high_52w": 286.99,
+      "low_52w": 85.68,
+      "dist_from_high_pct": -9.53,
+      "above_low_pct": 203.03,
+      "status": "Pass",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": true,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": true,
+        "price_gt_ma50": true,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "PLTR",
+      "close": 208.16,
+      "ma50": 180.58,
+      "ma150": 164.23,
+      "ma200": 158.92,
+      "high_52w": 212.94,
+      "low_52w": 106.37,
+      "dist_from_high_pct": -2.24,
+      "above_low_pct": 95.69,
+      "status": "Pass",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": true,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": true,
+        "price_gt_ma50": true,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "LLY",
+      "close": 1349.81,
+      "ma50": 1361.67,
+      "ma150": 1228.41,
+      "ma200": 1155.72,
+      "high_52w": 1475.25,
+      "low_52w": 846.81,
+      "dist_from_high_pct": -8.5,
+      "above_low_pct": 59.4,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": true,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": true,
+        "price_gt_ma50": false,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "close": 466.63,
+      "ma50": 495.15,
+      "ma150": 466.19,
+      "ma200": 449.08,
+      "high_52w": 558.07,
+      "low_52w": 347.87,
+      "dist_from_high_pct": -16.39,
+      "above_low_pct": 34.14,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": true,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": true,
+        "price_gt_ma50": false,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "NEE",
+      "close": 83.95,
+      "ma50": 83.26,
+      "ma150": 83.24,
+      "ma200": 85.15,
+      "high_52w": 96.59,
+      "low_52w": 73.87,
+      "dist_from_high_pct": -13.09,
+      "above_low_pct": 13.65,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": false,
+        "ma150_gt_ma200": false,
+        "ma200_trending_up": false,
+        "ma50_gt_ma150_ma200": false,
+        "price_gt_ma50": true,
+        "above_52w_low_30pct": false,
+        "within_52w_high_20pct": true
+      }
+    },
+    {
+      "symbol": "INTC",
+      "close": 57.07,
+      "ma50": 64.89,
+      "ma150": 93.42,
+      "ma200": 88.81,
+      "high_52w": 142.35,
+      "low_52w": 34.95,
+      "dist_from_high_pct": -59.91,
+      "above_low_pct": 63.29,
+      "status": "Fail",
+      "checks": {
+        "price_gte_12": true,
+        "avg_vol_50d_gte_25k": true,
+        "price_gt_ma150_ma200": false,
+        "ma150_gt_ma200": true,
+        "ma200_trending_up": true,
+        "ma50_gt_ma150_ma200": false,
+        "price_gt_ma50": false,
+        "above_52w_low_30pct": true,
+        "within_52w_high_20pct": false
+      }
+    }
+  ],
+  "errors": []
 }
