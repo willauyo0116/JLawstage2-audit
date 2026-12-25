@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T22:11:34.595735+00:00",
-  "fetched_at": "25/12/2026 22:11 UTC",
+  "updated_at": "2026-12-25T22:24:57.151681+00:00",
+  "fetched_at": "25/12/2026 22:24 UTC",
   "items": [
     {
       "id": "us_market",
@@ -55,17 +55,17 @@
     {
       "id": "pokemon_tcg",
       "title": "Pokémon Card Fear & Greed",
-      "score": null,
-      "label": "待串接",
+      "score": 26,
+      "label": "恐慌",
       "yesterday": null,
       "last_week": null,
       "last_month": null,
       "factors": [],
-      "view": "TCGCharts 暫未有公開標準 JSON API，需另行確認網頁結構後抓取。",
-      "watch": "暫時可先直接撳下面原頁連結查看最新分數同 6 個因子。",
-      "data_time": "未自動更新",
-      "source_label": "TCGCharts Pokémon TCG Fear & Greed Index（六個因子，每日更新）",
-      "source_url": "https://www.tcgcharts.com/",
+      "view": "市場偏悲觀，投資者傾向避險多過追價。",
+      "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
+      "data_time": "25/12/2026（每日一更）",
+      "source_label": "TCGCharts Pokémon TCG Fear & Greed Index",
+      "source_url": "https://tcgcharts.com/charts/fear-and-greed-index",
       "error": null
     }
   ]
