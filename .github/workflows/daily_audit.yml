@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/audit_result.json
-          git diff --cached --quiet || git commit -m "Update Stage 2 audit result"
+          git add data/audit_result.json data/diagnostics.json
+          git diff --cached --quiet || git commit -m "Update Stage 2 audit & diagnostics"
           git push
