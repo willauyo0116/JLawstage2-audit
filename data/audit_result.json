@@ -1,6 +1,31 @@
 {
-  "updated_at": "2026-12-25T16:43:33.685450+00:00",
+  "updated_at": "2026-12-25T21:02:44.916070+00:00",
   "source": "polygon_proxy_jlaw_v2",
+  "major_indices": {
+    "status": "BEAR",
+    "label": "縮手",
+    "pass_count": 0,
+    "total": 3,
+    "summary": "三大指數全部低過 MA50／MA200，防守縮手優先。",
+    "data_date": "",
+    "indices": [
+      {
+        "symbol": ".DJI",
+        "name": "道瓊斯指數",
+        "error": "'MultiIndex' object has no attribute 'get_level_0'"
+      },
+      {
+        "symbol": ".IXIC",
+        "name": "納斯達克綜合指數",
+        "error": "'MultiIndex' object has no attribute 'get_level_0'"
+      },
+      {
+        "symbol": ".SPX",
+        "name": "標普500指數",
+        "error": "'MultiIndex' object has no attribute 'get_level_0'"
+      }
+    ]
+  },
   "market_regime": {
     "benchmark": "SPY",
     "spy_close": 740.23,
@@ -1777,9 +1802,9 @@
     },
     {
       "id": "DXY",
-      "ticker": "I:DXY",
+      "ticker": "DX-Y.NYB",
       "name": "美元指數 DXY",
-      "error": "數據不足"
+      "error": "'MultiIndex' object has no attribute 'get_level_0'"
     },
     {
       "id": "USDJPY",
@@ -22394,5 +22419,9 @@
       "avg_vol_50d": 979471
     }
   ],
-  "errors": []
+  "errors": [
+    "抓取 .DJI 失敗：'MultiIndex' object has no attribute 'get_level_0'",
+    "抓取 .IXIC 失敗：'MultiIndex' object has no attribute 'get_level_0'",
+    "抓取 .SPX 失敗：'MultiIndex' object has no attribute 'get_level_0'"
+  ]
 }
