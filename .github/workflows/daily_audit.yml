@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: run: pip install pandas requests cryptography yfinance
+     run: pip install pandas yfinance
 
       - name: Run Stage 2 audit
         run: python audit.py
