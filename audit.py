@@ -16,8 +16,10 @@ MASSIVE_BASE = "https://api.massive.com"
 MASSIVE_KEY = os.environ.get("MASSIVE_API_KEY", "").strip()
 
 OUT_PATH = "data/audit_result.json"
+DIAG_PATH = "data/diagnostics.json"
 
 MIN_PRICE = 12.0
+DIAG_MIN_PRICE = 5.0
 MIN_VOL_SMA50 = 25_000
 MIN_DOLLAR_VOL_SMA50 = 5_000_000
 LOOKBACK_DAYS = 400
@@ -25,7 +27,6 @@ MAX_WORKERS = 6
 
 EXCLUDED_TICKERS = {"SPY", "QQQ", "IWM", "DIA", "TQQQ", "SQQQ", "SOXL", "SOXS", "UVXY", "VXX"}
 
-# 5 對外幣用 Massive 免費 Key 拉；DXY 改用 yfinance (DX-Y.NYB)
 FX_ITEMS = [
     {"id": "GBPUSD", "ticker": "C:GBPUSD", "name": "英鎊兌美元 GBP/USD", "decimals": 5, "base": "英鎊", "quote": "美元", "show_inverse": True},
     {"id": "EURUSD", "ticker": "C:EURUSD", "name": "歐羅兌美元 EUR/USD", "decimals": 5, "base": "歐羅", "quote": "美元", "show_inverse": True},
@@ -50,7 +51,6 @@ def _flatten_yf_df(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def fetch_major_indices_yf(errors: list) -> dict:
-    """用 yfinance 拉取三大真指數（.DJI / .IXIC / .SPX）並判定可做/中性/縮手"""
     items = []
     pass_count = 0
     latest_date = ""
@@ -61,11 +61,7 @@ def fetch_major_indices_yf(errors: list) -> dict:
             df = _flatten_yf_df(df)
             if len(df) < 50:
                 errors.append(f"yfinance 無法取得足夠 {cfg['symbol']} 數據。")
-                items.append({
-                    "symbol": cfg["symbol"],
-                    "name": cfg["name"],
-                    "error": "數據不足",
-                })
+                items.append({"symbol": cfg["symbol"], "name": cfg["name"], "error": "數據不足"})
                 continue
 
             closes = df["Close"].to_numpy(dtype=float)
@@ -105,11 +101,7 @@ def fetch_major_indices_yf(errors: list) -> dict:
             })
         except Exception as e:
             errors.append(f"抓取 {cfg['symbol']} 失敗：{e}")
-            items.append({
-                "symbol": cfg["symbol"],
-                "name": cfg["name"],
-                "error": str(e),
-            })
+            items.append({"symbol": cfg["symbol"], "name": cfg["name"], "error": str(e)})
 
     if pass_count == 3:
         status, label, summary = "BULL", "可做", "三大指數全部企穩 MA50 同 MA200 之上，環境利好。"
@@ -130,18 +122,12 @@ def fetch_major_indices_yf(errors: list) -> dict:
 
 
 def fetch_dxy_yf() -> dict:
-    """用 yfinance 拉取美元指數 DXY (DX-Y.NYB)，格式同 fx_rates 一致"""
     dec = 3
     try:
         df = yf.download("DX-Y.NYB", period="6mo", interval="1d", progress=False, auto_adjust=False)
         df = _flatten_yf_df(df)
         if len(df) < 5:
-            return {
-                "id": "DXY",
-                "ticker": "DX-Y.NYB",
-                "name": "美元指數 DXY",
-                "error": "Yahoo Finance 數據不足",
-            }
+            return {"id": "DXY", "ticker": "DX-Y.NYB", "name": "美元指數 DXY", "error": "Yahoo Finance 數據不足"}
 
         closes = df["Close"].to_numpy(dtype=float)
         latest = float(closes[-1])
@@ -159,16 +145,16 @@ def fetch_dxy_yf() -> dict:
         )
         data_date = pd.to_datetime(df.index[-1]).strftime("%Y-%m-%d")
 
-        candles_60 = []
-        tail = df.iloc[-60:]
-        for idx_dt, row in tail.iterrows():
-            candles_60.append({
+        candles_60 = [
+            {
                 "d": pd.to_datetime(idx_dt).strftime("%Y-%m-%d"),
                 "o": round(float(row["Open"]), dec),
                 "h": round(float(row["High"]), dec),
                 "l": round(float(row["Low"]), dec),
                 "c": round(float(row["Close"]), dec),
-            })
+            }
+            for idx_dt, row in df.iloc[-60:].iterrows()
+        ]
 
         return {
             "id": "DXY",
@@ -191,12 +177,7 @@ def fetch_dxy_yf() -> dict:
             "error": None,
         }
     except Exception as e:
-        return {
-            "id": "DXY",
-            "ticker": "DX-Y.NYB",
-            "name": "美元指數 DXY",
-            "error": str(e),
-        }
+        return {"id": "DXY", "ticker": "DX-Y.NYB", "name": "美元指數 DXY", "error": str(e)}
 
 
 def fetch_grouped_day(date_str: str):
@@ -206,8 +187,7 @@ def fetch_grouped_day(date_str: str):
         r = requests.get(url, headers=HEADERS, params=params, timeout=30)
         if r.status_code != 200:
             return date_str, None, f"HTTP {r.status_code}"
-        data = r.json()
-        return date_str, (data.get("results") or []), None
+        return date_str, (r.json().get("results") or []), None
     except Exception as e:
         return date_str, None, str(e)
 
@@ -227,13 +207,11 @@ def fetch_fx_rates(errors: list) -> list:
     else:
         end_d = datetime.now(timezone.utc).date()
         start_d = end_d - timedelta(days=130)
-        start_str = start_d.strftime("%Y-%m-%d")
-        end_str = end_d.strftime("%Y-%m-%d")
+        start_str, end_str = start_d.strftime("%Y-%m-%d"), end_d.strftime("%Y-%m-%d")
 
         for idx, cfg in enumerate(FX_ITEMS):
             if idx > 0:
-                time.sleep(13)  # 避開免費版 5 calls / minute 限速
-
+                time.sleep(13)
             ticker = cfg["ticker"]
             url = f"{MASSIVE_BASE}/v2/aggs/ticker/{ticker}/range/1/day/{start_str}/{end_str}"
             params = {"adjusted": "true", "sort": "asc", "limit": 200, "apiKey": MASSIVE_KEY}
@@ -241,22 +219,12 @@ def fetch_fx_rates(errors: list) -> list:
             try:
                 r = requests.get(url, params=params, timeout=30)
                 if r.status_code != 200:
-                    out.append({
-                        "id": cfg["id"],
-                        "ticker": ticker,
-                        "name": cfg["name"],
-                        "error": f"HTTP {r.status_code}",
-                    })
+                    out.append({"id": cfg["id"], "ticker": ticker, "name": cfg["name"], "error": f"HTTP {r.status_code}"})
                     continue
 
                 results = r.json().get("results") or []
                 if len(results) < 5:
-                    out.append({
-                        "id": cfg["id"],
-                        "ticker": ticker,
-                        "name": cfg["name"],
-                        "error": "數據不足",
-                    })
+                    out.append({"id": cfg["id"], "ticker": ticker, "name": cfg["name"], "error": "數據不足"})
                     continue
 
                 closes = np.array([float(x["c"]) for x in results], dtype=float)
@@ -274,25 +242,21 @@ def fetch_fx_rates(errors: list) -> list:
                     "短線偏強：現價高過 MA50" if (ma50 and latest >= ma50)
                     else ("短線偏弱：現價低過 MA50" if ma50 else "數據不足")
                 )
-
                 latest_ts = results[-1].get("t")
                 data_date = (
                     datetime.fromtimestamp(latest_ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
                     if latest_ts else end_str
                 )
-
-                candles_60 = []
-                for x in results[-60:]:
-                    ts = x.get("t")
-                    d_str = datetime.fromtimestamp(ts / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d") if ts else ""
-                    candles_60.append({
-                        "d": d_str,
+                candles_60 = [
+                    {
+                        "d": datetime.fromtimestamp(x["t"] / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d") if x.get("t") else "",
                         "o": round(float(x["o"]), dec),
                         "h": round(float(x["h"]), dec),
                         "l": round(float(x["l"]), dec),
                         "c": round(float(x["c"]), dec),
-                    })
-
+                    }
+                    for x in results[-60:]
+                ]
                 out.append({
                     "id": cfg["id"],
                     "ticker": ticker,
@@ -314,20 +278,13 @@ def fetch_fx_rates(errors: list) -> list:
                     "error": None,
                 })
             except Exception as e:
-                out.append({
-                    "id": cfg["id"],
-                    "ticker": ticker,
-                    "name": cfg["name"],
-                    "error": str(e),
-                })
+                out.append({"id": cfg["id"], "ticker": ticker, "name": cfg["name"], "error": str(e)})
 
-    # DXY 用 yfinance 拉，排返喺 USDJPY 前面
     dxy_item = fetch_dxy_yf()
     if len(out) >= 4:
         out.insert(4, dxy_item)
     else:
         out.append(dxy_item)
-
     return out
 
 
@@ -370,11 +327,12 @@ def calc_spy_market_regime(spy_df: pd.DataFrame) -> dict:
 def check_power_play(g: pd.DataFrame) -> dict | None:
     if len(g) < 60:
         return None
-    c = g["close"].to_numpy(dtype=float)
-    h = g["high"].to_numpy(dtype=float)
-    l = g["low"].to_numpy(dtype=float)
-    v = g["volume"].to_numpy(dtype=float)
-
+    c, h, l, v = (
+        g["close"].to_numpy(dtype=float),
+        g["high"].to_numpy(dtype=float),
+        g["low"].to_numpy(dtype=float),
+        g["volume"].to_numpy(dtype=float),
+    )
     close_now = c[-1]
     vol_sma50 = float(np.mean(v[-50:]))
     dollar_vol_50 = float(np.mean(c[-50:] * v[-50:]))
@@ -424,12 +382,158 @@ def check_power_play(g: pd.DataFrame) -> dict | None:
     }
 
 
+def diagnose_stock(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_rank: float | None, in_list: str | None) -> dict:
+    """為單隻美股做 Stage 1/2/3/4 定位同逐項體檢，解釋點解唔喺 Screener 名單"""
+    if len(g) < 50:
+        return {
+            "s": sym,
+            "st": "UNKNOWN",
+            "sl": "數據不足（上市未滿 50 日）",
+            "in": in_list or "NOT_IN_LIST",
+            "c": round(float(g["close"].iloc[-1]), 2),
+            "r": ["歷史日線不足 50 日，無法計算均線。"],
+            "ok": {},
+        }
+
+    g = g.set_index("date")
+    c, h, l, v = g["close"], g["high"], g["low"], g["volume"]
+    close_now = float(c.iloc[-1])
+
+    vol_sma50 = v.rolling(50).mean()
+    vol_sma50_now = float(vol_sma50.iloc[-1])
+    dollar_vol_50 = float((c * v).rolling(50).mean().iloc[-1])
+
+    ma50 = float(c.rolling(50).mean().iloc[-1])
+    ma150 = float(c.rolling(150).mean().iloc[-1]) if len(g) >= 150 else None
+    ma200_s = c.rolling(200).mean() if len(g) >= 200 else None
+    ma200 = float(ma200_s.iloc[-1]) if ma200_s is not None else None
+    ma200_up = bool(ma200_s is not None and len(g) >= 222 and float(ma200_s.iloc[-1]) > float(ma200_s.iloc[-22]))
+
+    high_252 = float(h.iloc[-252:].max())
+    low_252 = float(l.iloc[-252:].min())
+    above_low_pct = ((close_now - low_252) / low_252 * 100.0) if low_252 > 0 else 0.0
+    dist_52h_pct = ((close_now - high_252) / high_252 * 100.0) if high_252 > 0 else 0.0
+
+    # Stage 1/2/3/4 粗判
+    if ma200 is None or ma150 is None:
+        stage, stage_label = "NEW", "次新股（不足 200 日）"
+    elif close_now > ma50 > ma150 > ma200 and ma200_up:
+        stage, stage_label = "Stage 2", "Stage 2（主升段）"
+    elif close_now > ma150 and close_now > ma200 and ma200_up:
+        stage, stage_label = "Stage 2", "Stage 2 初期（均線未完全順排）"
+    elif close_now < ma150 and close_now < ma200 and not ma200_up:
+        stage, stage_label = "Stage 4", "Stage 4（下跌段）"
+    elif above_low_pct >= 25.0 and dist_52h_pct >= -35.0 and (close_now < ma50 or not ma200_up):
+        stage, stage_label = "Stage 3", "Stage 3（高位震盪／派貨）"
+    else:
+        stage, stage_label = "Stage 1", "Stage 1（打底／橫行築底）"
+
+    # RS Line vs SPY
+    rs_line_up = False
+    if not spy_close_series.empty:
+        aligned_spy = spy_close_series.reindex(g.index).ffill()
+        if not aligned_spy.isna().iloc[-1]:
+            rs_line = c / aligned_spy
+            if len(rs_line) >= 50:
+                rs_line_up = bool(float(rs_line.iloc[-1]) > float(rs_line.rolling(50).mean().iloc[-1]))
+
+    # C1 最大回撤（近 126 日）
+    max_dd_126 = 0.0
+    if len(g) >= 126:
+        roll_max_126 = h.iloc[-126:].cummax()
+        max_dd_126 = float(((roll_max_126 - l.iloc[-126:]) / roll_max_126).max()) * 100.0
+
+    # Tight Box & 風險
+    best_box = None
+    if len(g) >= 12:
+        for n in (3, 5, 7, 10):
+            pivot = float(np.percentile(h.iloc[-n - 1 : -1], 90))
+            box_low = float(l.iloc[-n - 1 : -1].min())
+            if box_low <= 0:
+                continue
+            width = (pivot - box_low) / box_low
+            if width <= 0.10 and (best_box is None or width < best_box["width"]):
+                best_box = {"n": n, "pivot": pivot, "box_low": box_low, "width": width}
+
+    ext_pct = ((close_now - best_box["pivot"]) / best_box["pivot"] * 100.0) if best_box else None
+    risk_pct = ((close_now - best_box["box_low"] * 0.995) / close_now * 100.0) if best_box else None
+
+    ok = {
+        "price_12": bool(close_now >= MIN_PRICE),
+        "vol_25k": bool(vol_sma50_now >= MIN_VOL_SMA50),
+        "dvol_5m": bool(dollar_vol_50 >= MIN_DOLLAR_VOL_SMA50),
+        "history_255": bool(len(g) >= 255),
+        "ma_stack": bool(ma150 is not None and ma200 is not None and close_now > ma50 > ma150 > ma200),
+        "ma200_up": bool(ma200_up),
+        "above_52l_30": bool(above_low_pct >= 30.0),
+        "near_52h_25": bool(dist_52h_pct >= -25.0),
+        "rs_85": bool(rs_rank is not None and rs_rank >= 85.0),
+        "rs_line_up": bool(rs_line_up),
+        "dd_ok": bool(len(g) >= 126 and max_dd_126 <= 50.0),
+        "tight_box": bool(best_box is not None),
+        "ext_ok": bool(ext_pct is not None and -3.0 <= ext_pct <= 5.0),
+        "risk_8": bool(risk_pct is not None and 0.0 < risk_pct <= 8.0),
+    }
+
+    reasons = []
+    if not ok["price_12"]:
+        reasons.append(f"股價 ${close_now:.2f} 低於 $12 門檻")
+    if not ok["vol_25k"]:
+        reasons.append(f"50日均量 {int(vol_sma50_now):,} 低於 25,000")
+    if not ok["dvol_5m"]:
+        reasons.append(f"50日均成交額 ${dollar_vol_50/1e6:.2f}M 低於 $5M")
+    if not ok["history_255"]:
+        reasons.append(f"歷史數據只有 {len(g)} 日（需 ≥ 255 日）")
+    else:
+        if not ok["ma_stack"]:
+            reasons.append("均線未順排（未做到 Close > MA50 > MA150 > MA200）")
+        if not ok["ma200_up"]:
+            reasons.append("MA200 仍向下或走平（近 1 個月未升）")
+        if not ok["above_52l_30"]:
+            reasons.append(f"距 52 週低位只升 +{above_low_pct:.1f}%（需 ≥ +30%）")
+        if not ok["near_52h_25"]:
+            reasons.append(f"距 52 週高位 {dist_52h_pct:.1f}%（需喺 -25% 內）")
+        if not ok["rs_85"]:
+            rs_txt = f"{rs_rank:.1f}" if rs_rank is not None else "無"
+            reasons.append(f"RS 排名 {rs_txt}（需 ≥ 85）")
+        if not ok["rs_line_up"]:
+            reasons.append("RS Line 低於 50 日均線（未跑贏 SPY）")
+        if not ok["dd_ok"]:
+            reasons.append(f"近半年最大回撤 {max_dd_126:.1f}%（需 ≤ 50%）")
+        if not ok["tight_box"]:
+            reasons.append("未搵到 3–10 日波幅 ≤ 10% 嘅 Tight Box 樞紐")
+        else:
+            if not ok["ext_ok"]:
+                reasons.append(f"距樞紐位 {ext_pct:+.1f}%（超出 -3% 至 +5% 買賣區）")
+            if not ok["risk_8"]:
+                reasons.append(f"結構止蝕風險 {risk_pct:.1f}%（超出 8% 門規或跌穿箱底）")
+
+    return {
+        "s": sym,
+        "st": stage,
+        "sl": stage_label,
+        "in": in_list or "NOT_IN_LIST",
+        "c": round(close_now, 2),
+        "ma50": round(ma50, 2),
+        "ma150": round(ma150, 2) if ma150 is not None else None,
+        "ma200": round(ma200, 2) if ma200 is not None else None,
+        "rs": round(float(rs_rank), 1) if rs_rank is not None else None,
+        "h52d": round(dist_52h_pct, 1),
+        "l52u": round(above_low_pct, 1),
+        "dd": round(max_dd_126, 1) if len(g) >= 126 else None,
+        "pv": round(best_box["pivot"], 2) if best_box else None,
+        "rk": round(risk_pct, 2) if risk_pct is not None else None,
+        "ok": ok,
+        "r": reasons if in_list is None else [],
+    }
+
+
 def evaluate_jlaw(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_rank: float):
     if len(g) < 255:
         return None
 
     g = g.set_index("date")
-    c, h, l, v, o = g["close"], g["high"], g["low"], g["volume"], g["open"]
+    c, h, l, v = g["close"], g["high"], g["low"], g["volume"]
     close_now = float(c.iloc[-1])
 
     vol_sma50 = v.rolling(50).mean()
@@ -438,9 +542,7 @@ def evaluate_jlaw(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ran
     if close_now < MIN_PRICE or vol_sma50_now < MIN_VOL_SMA50 or dollar_vol_50 < MIN_DOLLAR_VOL_SMA50:
         return None
 
-    sma50 = c.rolling(50).mean()
-    sma150 = c.rolling(150).mean()
-    sma200 = c.rolling(200).mean()
+    sma50, sma150, sma200 = c.rolling(50).mean(), c.rolling(150).mean(), c.rolling(200).mean()
     sma50_now, sma150_now, sma200_now = float(sma50.iloc[-1]), float(sma150.iloc[-1]), float(sma200.iloc[-1])
     high_252, low_252 = float(h.rolling(252).max().iloc[-1]), float(l.rolling(252).min().iloc[-1])
     if high_252 <= 0 or low_252 <= 0:
@@ -560,15 +662,11 @@ def evaluate_jlaw(sym: str, g: pd.DataFrame, spy_close_series: pd.Series, rs_ran
 
 def main():
     errors = []
-
-    # 1. 拉取三大真指數 (.DJI / .IXIC / .SPX)
     major_indices = fetch_major_indices_yf(errors)
-
-    # 2. 拉取 5 對外幣 (Massive 免費 Key) + DXY (yfinance)
     fx_rates = fetch_fx_rates(errors)
 
-    # 3. 拉取全美股收市數據 (Polygon Proxy)
     ready_breakout, pre_breakout_watch, power_play_scan = [], [], []
+    diagnostics_map = {}
     market_regime = {"status": "UNKNOWN", "dist_days_20d": 0, "message": "無數據"}
 
     if not API_KEY:
@@ -612,11 +710,11 @@ def main():
             spy_close_series = spy_df.set_index("date")["close"] if not spy_df.empty else pd.Series(dtype=float)
 
             latest_close = df.groupby("symbol")["close"].last()
-            valid_syms = [s for s in latest_close[latest_close >= MIN_PRICE].index if s not in EXCLUDED_TICKERS]
-            df = df[df["symbol"].isin(valid_syms)]
+            diag_syms = [s for s in latest_close[latest_close >= DIAG_MIN_PRICE].index if s not in EXCLUDED_TICKERS]
+            df_diag = df[df["symbol"].isin(diag_syms)]
 
             rs_raw_map, groups = {}, {}
-            for sym, g in df.groupby("symbol", sort=False):
+            for sym, g in df_diag.groupby("symbol", sort=False):
                 groups[sym] = g
                 if len(g) < 255:
                     continue
@@ -624,38 +722,50 @@ def main():
                 c_now = closes[-1]
                 if c_now <= 0:
                     continue
-                rs_raw_map[sym] = (
-                    0.4 * (c_now / closes[-64] - 1.0)
-                    + 0.2 * (c_now / closes[-127] - 1.0)
-                    + 0.2 * (c_now / closes[-190] - 1.0)
-                    + 0.2 * (c_now / closes[-253] - 1.0)
-                )
+                if c_now >= MIN_PRICE:
+                    rs_raw_map[sym] = (
+                        0.4 * (c_now / closes[-64] - 1.0)
+                        + 0.2 * (c_now / closes[-127] - 1.0)
+                        + 0.2 * (c_now / closes[-190] - 1.0)
+                        + 0.2 * (c_now / closes[-253] - 1.0)
+                    )
 
             rs_rank_map = (pd.Series(rs_raw_map).rank(pct=True) * 98.0 + 1.0).to_dict() if rs_raw_map else {}
 
+            in_list_map = {}
             for sym, g in groups.items():
-                pp_item = check_power_play(g)
-                if pp_item is not None:
-                    power_play_scan.append(pp_item)
-                rs_rank = rs_rank_map.get(sym)
-                if rs_rank is None:
-                    continue
-                item = evaluate_jlaw(sym, g, spy_close_series, rs_rank)
-                if item is None:
-                    continue
-                if item["list_type"] == "READY_BREAKOUT":
-                    ready_breakout.append(item)
-                else:
-                    pre_breakout_watch.append(item)
+                c_now = float(g["close"].iloc[-1])
+                if c_now >= MIN_PRICE:
+                    pp_item = check_power_play(g)
+                    if pp_item is not None:
+                        power_play_scan.append(pp_item)
+                        in_list_map[sym] = "POWER_PLAY_SCAN"
+                    rs_rank = rs_rank_map.get(sym)
+                    if rs_rank is not None:
+                        item = evaluate_jlaw(sym, g, spy_close_series, rs_rank)
+                        if item is not None:
+                            if item["list_type"] == "READY_BREAKOUT":
+                                ready_breakout.append(item)
+                                in_list_map[sym] = "READY_BREAKOUT"
+                            else:
+                                pre_breakout_watch.append(item)
+                                in_list_map[sym] = "PRE_BREAKOUT_WATCH"
+
+            # 產生全美股 Stage 診斷字典
+            for sym, g in groups.items():
+                diagnostics_map[sym] = diagnose_stock(
+                    sym, g, spy_close_series, rs_rank_map.get(sym), in_list_map.get(sym)
+                )
 
             ready_breakout.sort(key=lambda x: (0 if x["status"] == "READY" else 1, 0 if x["hvb"] else 1, -x["score"], x["risk_pct"]))
             pre_breakout_watch.sort(key=lambda x: (-x["score"], x["box_width_pct"], x["dryup_ratio"]))
             power_play_scan.sort(key=lambda x: (-x["run_up_pct"], x["risk_pct"]))
 
+    updated_at = datetime.now(timezone.utc).isoformat()
     os.makedirs("data", exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump({
-            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": updated_at,
             "source": "polygon_proxy_jlaw_v2",
             "major_indices": major_indices,
             "market_regime": market_regime,
@@ -667,9 +777,17 @@ def main():
             "errors": errors,
         }, f, ensure_ascii=False, indent=2)
 
+    with open(DIAG_PATH, "w", encoding="utf-8") as f:
+        json.dump({
+            "updated_at": updated_at,
+            "count": len(diagnostics_map),
+            "stocks": diagnostics_map,
+        }, f, ensure_ascii=False, separators=(",", ":"))
+
     print(
         f"Done. INDICES={major_indices['pass_count']}/3, FX={len(fx_rates)}, "
-        f"READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, POWER_PLAY={len(power_play_scan)}"
+        f"READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, "
+        f"POWER_PLAY={len(power_play_scan)}, DIAG={len(diagnostics_map)}"
     )
 
 
