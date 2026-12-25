@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-25T22:11:34.595735+00:00",
+  "fetched_at": "25/12/2026 22:11 UTC",
+  "items": [
+    {
+      "id": "us_market",
+      "title": "大市 (美股) Fear & Greed",
+      "score": 54,
+      "label": "中性",
+      "yesterday": {
+        "value": 49,
+        "delta": 5
+      },
+      "last_week": {
+        "value": 37,
+        "delta": 17
+      },
+      "last_month": {
+        "value": 11,
+        "delta": 43
+      },
+      "factors": [],
+      "view": "市場情緒冇明顯方向，唔算恐慌亦唔算貪婪。",
+      "watch": "留意指數向邊邊突破，先至有情緒方向。",
+      "data_time": "2026-12-24T23:59:55+00:00",
+      "source_label": "CNN Fear & Greed Index",
+      "source_url": "https://edition.cnn.com/markets/fear-and-greed",
+      "error": null
+    },
+    {
+      "id": "crypto",
+      "title": "Crypto Fear & Greed",
+      "score": 15,
+      "label": "極度恐慌",
+      "yesterday": {
+        "value": 13,
+        "delta": 2
+      },
+      "last_week": {
+        "value": 10,
+        "delta": 5
+      },
+      "last_month": {
+        "value": 13,
+        "delta": 2
+      },
+      "factors": [],
+      "view": "市場情緒去到極端悲觀，賣壓通常已經好重。",
+      "watch": "留意指數有冇由低位回升，唔好單憑恐慌就當係買點。",
+      "data_time": "25/12/2026 00:00（每日一更）",
+      "source_label": "alternative.me Crypto Fear & Greed Index",
+      "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
+      "error": null
+    },
+    {
+      "id": "pokemon_tcg",
+      "title": "Pokémon Card Fear & Greed",
+      "score": null,
+      "label": "待串接",
+      "yesterday": null,
+      "last_week": null,
+      "last_month": null,
+      "factors": [],
+      "view": "TCGCharts 暫未有公開標準 JSON API，需另行確認網頁結構後抓取。",
+      "watch": "暫時可先直接撳下面原頁連結查看最新分數同 6 個因子。",
+      "data_time": "未自動更新",
+      "source_label": "TCGCharts Pokémon TCG Fear & Greed Index（六個因子，每日更新）",
+      "source_url": "https://www.tcgcharts.com/",
+      "error": null
+    }
+  ]
+}
