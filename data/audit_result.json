@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T22:24:55.376694+00:00",
+  "updated_at": "2026-12-25T22:33:40.184267+00:00",
   "source": "polygon_proxy_jlaw_v2",
   "major_indices": {
     "status": "NEUTRAL",
@@ -64,6 +64,28 @@
     "dist_days_20d": 3,
     "status": "NORMAL",
     "message": "大市正常（近 20 日有 3 個出貨日）。"
+  },
+  "market_breadth": {
+    "ma200_pct": 28.2,
+    "above_ma200": 2929,
+    "total_ma200": 10396,
+    "label": "弱",
+    "ma50_pct": 34.4,
+    "above_ma50": 4100,
+    "total_ma50": 11921,
+    "new_high_52w": 117,
+    "new_low_52w": 187,
+    "net_hl": -70,
+    "hl_note": "新低多過新高",
+    "adv": 9148,
+    "dec": 2876,
+    "unch": 289,
+    "ad_ratio": 3.18,
+    "ad_note": "普漲",
+    "up_vol_pct": 68.9,
+    "data_date": "2026-12-24",
+    "source": "Polygon Proxy 全美股普通股日線計算",
+    "error": null
   },
   "fx_rates": [
     {
