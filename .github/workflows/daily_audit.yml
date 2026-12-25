@@ -27,12 +27,14 @@ jobs:
         env:
           POLYGON_PROXY_KEY: ${{ secrets.POLYGON_PROXY_KEY }}
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
-        run: python audit.py
+        run: |
+          python audit.py
+          python fetch_fear_greed.py
 
       - name: Commit updated audit JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/audit_result.json data/diagnostics.json
-          git diff --cached --quiet || git commit -m "Update Stage 2 audit & diagnostics"
+          git add data/audit_result.json data/diagnostics.json data/fear_greed.json
+          git diff --cached --quiet || git commit -m "Update Stage 2 audit, diagnostics & fear/greed"
           git push
