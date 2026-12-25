@@ -1,7 +1,9 @@
 import os
 import json
+import re
 from datetime import datetime, timezone
 import requests
+from bs4 import BeautifulSoup
 
 OUT_PATH = "data/fear_greed.json"
 HEADERS = {
@@ -104,28 +106,57 @@ def fetch_crypto_fg() -> dict:
         return {"id": "crypto", "title": "Crypto Fear & Greed", "error": str(e)}
 
 
-def pokemon_placeholder() -> dict:
-    return {
-        "id": "pokemon_tcg",
-        "title": "Pokémon Card Fear & Greed",
-        "score": None,
-        "label": "待串接",
-        "yesterday": None,
-        "last_week": None,
-        "last_month": None,
-        "factors": [],
-        "view": "TCGCharts 暫未有公開標準 JSON API，需另行確認網頁結構後抓取。",
-        "watch": "暫時可先直接撳下面原頁連結查看最新分數同 6 個因子。",
-        "data_time": "未自動更新",
-        "source_label": "TCGCharts Pokémon TCG Fear & Greed Index（六個因子，每日更新）",
-        "source_url": "https://www.tcgcharts.com/",
-        "error": None,
-    }
+def fetch_pokemon_fg() -> dict:
+    url = "https://tcgcharts.com/charts/fear-and-greed-index"
+    sentiment = r"(?:Extreme Fear|Fear|Neutral|Greed|Extreme Greed)"
+    try:
+        r = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=30)
+        if r.status_code != 200:
+            return {"id": "pokemon_tcg", "title": "Pokémon Card Fear & Greed", "error": f"TCGCharts HTTP {r.status_code}"}
+
+        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+
+        m_now = re.search(rf"{sentiment}\s*[·•-]\s*(\d+)", text)
+        if not m_now:
+            return {
+                "id": "pokemon_tcg",
+                "title": "Pokémon Card Fear & Greed",
+                "error": "找不到當前分數（網頁可能改版或由前端 JS 渲染）",
+            }
+        score = int(m_now.group(1))
+
+        def grab_int(pattern: str):
+            m = re.search(pattern, text)
+            return int(m.group(1)) if m else None
+
+        y = grab_int(rf"Yesterday\s+{sentiment}:\s*(\d+)")
+        w = grab_int(rf"Last Week\s+{sentiment}:\s*(\d+)")
+        m = grab_int(rf"Last Month\s+{sentiment}:\s*(\d+)")
+
+        label, view, watch = classify_score(score)
+        return {
+            "id": "pokemon_tcg",
+            "title": "Pokémon Card Fear & Greed",
+            "score": score,
+            "label": label,
+            "yesterday": {"value": y, "delta": score - y if y is not None else None} if y is not None else None,
+            "last_week": {"value": w, "delta": score - w if w is not None else None} if w is not None else None,
+            "last_month": {"value": m, "delta": score - m if m is not None else None} if m is not None else None,
+            "factors": [],
+            "view": view,
+            "watch": watch,
+            "data_time": datetime.now(timezone.utc).strftime("%d/%m/%Y（每日一更）"),
+            "source_label": "TCGCharts Pokémon TCG Fear & Greed Index",
+            "source_url": url,
+            "error": None,
+        }
+    except Exception as e:
+        return {"id": "pokemon_tcg", "title": "Pokémon Card Fear & Greed", "error": str(e)}
 
 
 def main():
     fetched_at = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
-    items = [fetch_cnn_fg(), fetch_crypto_fg(), pokemon_placeholder()]
+    items = [fetch_cnn_fg(), fetch_crypto_fg(), fetch_pokemon_fg()]
     os.makedirs("data", exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(
