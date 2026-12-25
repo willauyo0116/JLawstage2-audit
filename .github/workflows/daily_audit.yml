@@ -1,9 +1,9 @@
 name: Daily Stage 2 Audit
 
 on:
-  workflow_dispatch: # 畀你隨時手動撳掣測試
+  workflow_dispatch:
   schedule:
-    - cron: '30 21 * * 1-5' # 逢星期一至五自動跑一次
+    - cron: '30 21 * * 1-5'
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-     run: pip install pandas yfinance
+        run: pip install pandas yfinance
 
       - name: Run Stage 2 audit
         run: python audit.py
