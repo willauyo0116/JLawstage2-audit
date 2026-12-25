@@ -97,4 +97,49 @@ def fetch_crypto_fg() -> dict:
             "watch": watch,
             "data_time": data_time,
             "source_label": "alternative.me Crypto Fear & Greed Index",
-            "source_url": "
+            "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
+            "error": None,
+        }
+    except Exception as e:
+        return {"id": "crypto", "title": "Crypto Fear & Greed", "error": str(e)}
+
+
+def pokemon_placeholder() -> dict:
+    return {
+        "id": "pokemon_tcg",
+        "title": "Pokémon Card Fear & Greed",
+        "score": None,
+        "label": "待串接",
+        "yesterday": None,
+        "last_week": None,
+        "last_month": None,
+        "factors": [],
+        "view": "TCGCharts 暫未有公開標準 JSON API，需另行確認網頁結構後抓取。",
+        "watch": "暫時可先直接撳下面原頁連結查看最新分數同 6 個因子。",
+        "data_time": "未自動更新",
+        "source_label": "TCGCharts Pokémon TCG Fear & Greed Index（六個因子，每日更新）",
+        "source_url": "https://www.tcgcharts.com/",
+        "error": None,
+    }
+
+
+def main():
+    fetched_at = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+    items = [fetch_cnn_fg(), fetch_crypto_fg(), pokemon_placeholder()]
+    os.makedirs("data", exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "fetched_at": fetched_at,
+                "items": items,
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
+    print(f"Done. Wrote {len(items)} fear & greed items to {OUT_PATH}.")
+
+
+if __name__ == "__main__":
+    main()
