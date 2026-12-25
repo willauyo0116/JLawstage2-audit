@@ -26,6 +26,7 @@ jobs:
       - name: Run Stage 2 audit
         env:
           POLYGON_PROXY_KEY: ${{ secrets.POLYGON_PROXY_KEY }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
         run: python audit.py
 
       - name: Commit updated audit JSON
