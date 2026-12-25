@@ -1,9 +1,9 @@
 name: Daily Stage 2 Audit
 
 on:
-  workflow_dispatch:
   schedule:
     - cron: '30 21 * * 1-5'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,14 +21,17 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pandas yfinance
+        run: pip install requests pandas numpy
 
       - name: Run Stage 2 audit
+        env:
+          POLYGON_PROXY_KEY: ${{ secrets.POLYGON_PROXY_KEY }}
         run: python audit.py
 
       - name: Commit updated audit JSON
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audit_result.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update audit_result.json" && git push)
+          git diff --cached --quiet || git commit -m "Update Stage 2 audit result"
+          git push
