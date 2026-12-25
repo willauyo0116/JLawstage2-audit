@@ -45,7 +45,7 @@ def _flatten_yf_df(df: pd.DataFrame) -> pd.DataFrame:
     if df is None or df.empty:
         return pd.DataFrame()
     if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_0()
+    df.columns = df.columns.get_level_values(0)
     return df.dropna(subset=["Close"]).copy()
 
 
