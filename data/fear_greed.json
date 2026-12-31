@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-31T01:07:00.410600+00:00",
-  "fetched_at": "31/12/2026 01:06 UTC",
+  "updated_at": "2026-12-31T22:06:06.915705+00:00",
+  "fetched_at": "31/12/2026 22:06 UTC",
   "items": [
     {
       "id": "us_market",
       "title": "大市 (美股) Fear & Greed",
-      "score": 44,
+      "score": 41,
       "label": "恐慌",
       "yesterday": {
-        "value": 49,
-        "delta": -5
+        "value": 44,
+        "delta": -3
       },
       "last_week": {
         "value": 52,
-        "delta": -8
+        "delta": -11
       },
       "last_month": {
         "value": 30,
-        "delta": 14
+        "delta": 11
       },
       "factors": [],
       "view": "市場偏悲觀，投資者傾向避險多過追價。",
       "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
-      "data_time": "2026-12-30T23:59:53+00:00",
+      "data_time": "2026-12-31T21:48:20+00:00",
       "source_label": "CNN Fear & Greed Index",
       "source_url": "https://edition.cnn.com/markets/fear-and-greed",
       "error": null
@@ -55,7 +55,7 @@
     {
       "id": "pokemon_tcg",
       "title": "Pokémon Card Fear & Greed",
-      "score": 29,
+      "score": 30,
       "label": "恐慌",
       "yesterday": null,
       "last_week": null,
