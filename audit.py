@@ -17,6 +17,7 @@ MASSIVE_KEY = os.environ.get("MASSIVE_API_KEY", "").strip()
 
 OUT_PATH = "data/audit_result.json"
 DIAG_PATH = "data/diagnostics.json"
+BREADTH_HISTORY_PATH = "data/breadth_history.json"
 
 MIN_PRICE = 12.0
 DIAG_MIN_PRICE = 5.0
@@ -396,6 +397,112 @@ def calc_market_breadth(df: pd.DataFrame) -> dict:
     }
 
 
+def calc_market_breadth_history(df: pd.DataFrame, days: int = 35) -> list:
+    """用已抓取嘅全美股歷史日線，一次過回算最近 N 個交易日嘅市寬紀錄"""
+    if df is None or df.empty:
+        return []
+
+    df_b = df[~df["symbol"].isin(EXCLUDED_TICKERS)].copy()
+    if df_b.empty:
+        return []
+
+    close_m = df_b.pivot_table(index="date", columns="symbol", values="close", aggfunc="last").sort_index()
+    high_m = df_b.pivot_table(index="date", columns="symbol", values="high", aggfunc="last").sort_index()
+    low_m = df_b.pivot_table(index="date", columns="symbol", values="low", aggfunc="last").sort_index()
+    vol_m = df_b.pivot_table(index="date", columns="symbol", values="volume", aggfunc="last").sort_index()
+
+    if len(close_m) < 2:
+        return []
+
+    prev_close = close_m.shift(1)
+    valid_pair = close_m.notna() & prev_close.notna()
+
+    adv_s = ((close_m > prev_close) & valid_pair).sum(axis=1)
+    dec_s = ((close_m < prev_close) & valid_pair).sum(axis=1)
+    unch_s = ((close_m == prev_close) & valid_pair).sum(axis=1)
+
+    total_vol_s = vol_m.where(valid_pair).sum(axis=1)
+    up_vol_s = vol_m.where((close_m > prev_close) & valid_pair).sum(axis=1)
+
+    ma50_m = close_m.rolling(50, min_periods=50).mean()
+    total_ma50_s = (close_m.notna() & ma50_m.notna()).sum(axis=1)
+    above_ma50_s = (close_m > ma50_m).sum(axis=1)
+
+    ma200_m = close_m.rolling(200, min_periods=200).mean()
+    total_ma200_s = (close_m.notna() & ma200_m.notna()).sum(axis=1)
+    above_ma200_s = (close_m > ma200_m).sum(axis=1)
+
+    high_252_m = high_m.rolling(252, min_periods=252).max()
+    low_252_m = low_m.rolling(252, min_periods=252).min()
+    valid_hl = high_252_m.notna() & low_252_m.notna() & (high_252_m > low_252_m)
+    nh_s = ((high_m >= high_252_m) & valid_hl).sum(axis=1)
+    nl_s = ((low_m <= low_252_m) & valid_hl).sum(axis=1)
+
+    target_dates = close_m.index[-days:] if len(close_m) > days else close_m.index
+    rows = []
+    for d in target_dates:
+        adv = int(adv_s.loc[d])
+        dec = int(dec_s.loc[d])
+        unch = int(unch_s.loc[d])
+        t_vol = float(total_vol_s.loc[d])
+        u_vol = float(up_vol_s.loc[d])
+        t50 = int(total_ma50_s.loc[d])
+        a50 = int(above_ma50_s.loc[d])
+        t200 = int(total_ma200_s.loc[d])
+        a200 = int(above_ma200_s.loc[d])
+        nh = int(nh_s.loc[d])
+        nl = int(nl_s.loc[d])
+
+        if (adv + dec + unch) == 0:
+            continue
+
+        rows.append({
+            "date": str(d),
+            "ma200_pct": round((a200 / t200) * 100.0, 1) if t200 > 0 else 0.0,
+            "above_ma200": a200,
+            "total_ma200": t200,
+            "ma50_pct": round((a50 / t50) * 100.0, 1) if t50 > 0 else 0.0,
+            "above_ma50": a50,
+            "total_ma50": t50,
+            "new_high_52w": nh,
+            "new_low_52w": nl,
+            "net_hl": nh - nl,
+            "adv": adv,
+            "dec": dec,
+            "unch": unch,
+            "ad_ratio": round(adv / dec, 2) if dec > 0 else None,
+            "up_vol_pct": round((u_vol / t_vol) * 100.0, 1) if t_vol > 0 else 0.0,
+        })
+    return rows
+
+
+def save_breadth_history(new_rows: list, out_path: str = BREADTH_HISTORY_PATH, keep_days: int = 90) -> int:
+    """合併舊有 breadth_history.json（按 date 去重）並保留最近 N 個交易日"""
+    merged = {}
+    if os.path.exists(out_path):
+        try:
+            with open(out_path, "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+            if isinstance(old_data, list):
+                for item in old_data:
+                    d = item.get("date")
+                    if d:
+                        merged[str(d)] = item
+        except Exception:
+            pass
+
+    for item in (new_rows or []):
+        d = item.get("date")
+        if d:
+            merged[str(d)] = item
+
+    history_list = [merged[k] for k in sorted(merged.keys())][-keep_days:]
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(history_list, f, ensure_ascii=False, separators=(",", ":"))
+    return len(history_list)
+
+
 def calc_spy_market_regime(spy_df: pd.DataFrame) -> dict:
     if spy_df is None or len(spy_df) < 60:
         return {"dist_days_20d": 0, "status": "UNKNOWN", "message": "SPY 數據不足"}
@@ -772,6 +879,7 @@ def main():
     diagnostics_map = {}
     market_regime = {"status": "UNKNOWN", "dist_days_20d": 0, "message": "無數據"}
     market_breadth = {"error": "無數據"}
+    breadth_hist_count = 0
 
     if not API_KEY:
         errors.append("缺少 POLYGON_PROXY_KEY 環境變數。")
@@ -809,8 +917,10 @@ def main():
             df = pd.DataFrame(daily_records, columns=["symbol", "date", "open", "high", "low", "close", "volume"])
             df = df.sort_values(["symbol", "date"])
 
-            # 計算全美股市寬 (A/D, 新高新低, MA50/MA200 佔比)
+            # 計算全美股市寬 (當日 + 回算近 35 個交易日歷史)
             market_breadth = calc_market_breadth(df)
+            breadth_history_rows = calc_market_breadth_history(df, days=35)
+            breadth_hist_count = save_breadth_history(breadth_history_rows)
 
             spy_df = df[df["symbol"] == "SPY"].copy()
             market_regime = calc_spy_market_regime(spy_df)
@@ -893,8 +1003,8 @@ def main():
 
     print(
         f"Done. INDICES={major_indices['pass_count']}/3, BREADTH_MA200={market_breadth.get('ma200_pct')}%, "
-        f"FX={len(fx_rates)}, READY={len(ready_breakout)}, PRE_ALERT={len(pre_breakout_watch)}, "
-        f"POWER_PLAY={len(power_play_scan)}, DIAG={len(diagnostics_map)}"
+        f"BREADTH_HIST={breadth_hist_count}, FX={len(fx_rates)}, READY={len(ready_breakout)}, "
+        f"PRE_ALERT={len(pre_breakout_watch)}, POWER_PLAY={len(power_play_scan)}, DIAG={len(diagnostics_map)}"
     )
 
 
