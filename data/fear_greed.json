@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T23:40:53.251529+00:00",
-  "fetched_at": "30/12/2026 23:40 UTC",
+  "updated_at": "2026-12-31T01:07:00.410600+00:00",
+  "fetched_at": "31/12/2026 01:06 UTC",
   "items": [
     {
       "id": "us_market",
@@ -22,7 +22,7 @@
       "factors": [],
       "view": "市場偏悲觀，投資者傾向避險多過追價。",
       "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
-      "data_time": "2026-12-30T23:21:29+00:00",
+      "data_time": "2026-12-30T23:59:53+00:00",
       "source_label": "CNN Fear & Greed Index",
       "source_url": "https://edition.cnn.com/markets/fear-and-greed",
       "error": null
@@ -30,24 +30,24 @@
     {
       "id": "crypto",
       "title": "Crypto Fear & Greed",
-      "score": 10,
+      "score": 19,
       "label": "極度恐慌",
       "yesterday": {
-        "value": 12,
-        "delta": -2
+        "value": 10,
+        "delta": 9
       },
       "last_week": {
-        "value": 10,
-        "delta": 0
+        "value": 13,
+        "delta": 6
       },
       "last_month": {
-        "value": 19,
-        "delta": -9
+        "value": 12,
+        "delta": 7
       },
       "factors": [],
       "view": "市場情緒去到極端悲觀，賣壓通常已經好重。",
       "watch": "留意指數有冇由低位回升，唔好單憑恐慌就當係買點。",
-      "data_time": "30/12/2026 00:00（每日一更）",
+      "data_time": "31/12/2026 00:00（每日一更）",
       "source_label": "alternative.me Crypto Fear & Greed Index",
       "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
       "error": null
@@ -63,7 +63,7 @@
       "factors": [],
       "view": "市場偏悲觀，投資者傾向避險多過追價。",
       "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
-      "data_time": "30/12/2026（每日一更）",
+      "data_time": "31/12/2026（每日一更）",
       "source_label": "TCGCharts Pokémon TCG Fear & Greed Index",
       "source_url": "https://tcgcharts.com/charts/fear-and-greed-index",
       "error": null

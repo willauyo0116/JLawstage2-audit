@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:40:51.536883+00:00",
+  "updated_at": "2026-12-31T01:06:58.689682+00:00",
   "source": "polygon_proxy_jlaw_v2",
   "major_indices": {
     "status": "BEAR",
@@ -67,22 +67,22 @@
   },
   "market_breadth": {
     "ma200_pct": 23.8,
-    "above_ma200": 2492,
-    "total_ma200": 10455,
+    "above_ma200": 2491,
+    "total_ma200": 10450,
     "label": "弱",
     "ma50_pct": 24.1,
-    "above_ma50": 2912,
+    "above_ma50": 2913,
     "total_ma50": 12095,
     "new_high_52w": 98,
-    "new_low_52w": 513,
-    "net_hl": -415,
+    "new_low_52w": 512,
+    "net_hl": -414,
     "hl_note": "新低多過新高",
     "adv": 2709,
     "dec": 9489,
     "unch": 296,
     "ad_ratio": 0.29,
     "ad_note": "普跌",
-    "up_vol_pct": 28.8,
+    "up_vol_pct": 26.1,
     "data_date": "2026-12-30",
     "source": "Polygon Proxy 全美股普通股日線計算",
     "error": null
@@ -93,26 +93,19 @@
       "ticker": "C:GBPUSD",
       "name": "英鎊兌美元 GBP/USD",
       "decimals": 5,
-      "price": 1.2731,
-      "inverse": 0.78548,
+      "price": 1.26997,
+      "inverse": 0.78742,
       "base": "英鎊",
       "quote": "美元",
-      "ret_1d_pct": -0.36,
-      "ret_7d_pct": -0.15,
-      "ret_30d_pct": -1.99,
-      "ma50": 1.30473,
-      "vs_ma50_pct": -2.42,
+      "ret_1d_pct": -0.25,
+      "ret_7d_pct": -0.81,
+      "ret_30d_pct": -2.19,
+      "ma50": 1.30331,
+      "vs_ma50_pct": -2.56,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-29",
+      "data_date": "2026-12-30",
       "source": "Massive C:GBPUSD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-21",
-          "o": 1.3372,
-          "h": 1.34031,
-          "l": 1.3363,
-          "c": 1.33937
-        },
         {
           "d": "2026-10-22",
           "o": 1.33943,
@@ -525,6 +518,13 @@
           "h": 1.2809,
           "l": 1.27221,
           "c": 1.2731
+        },
+        {
+          "d": "2026-12-30",
+          "o": 1.27307,
+          "h": 1.27384,
+          "l": 1.2695,
+          "c": 1.26997
         }
       ],
       "error": null
@@ -534,26 +534,19 @@
       "ticker": "C:EURUSD",
       "name": "歐羅兌美元 EUR/USD",
       "decimals": 5,
-      "price": 1.0627,
-      "inverse": 0.941,
+      "price": 1.05966,
+      "inverse": 0.9437,
       "base": "歐羅",
       "quote": "美元",
-      "ret_1d_pct": -0.42,
-      "ret_7d_pct": -0.43,
-      "ret_30d_pct": -1.85,
-      "ma50": 1.09005,
-      "vs_ma50_pct": -2.51,
+      "ret_1d_pct": -0.29,
+      "ret_7d_pct": -1.06,
+      "ret_30d_pct": -2.07,
+      "ma50": 1.08886,
+      "vs_ma50_pct": -2.68,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-29",
+      "data_date": "2026-12-30",
       "source": "Massive C:EURUSD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-21",
-          "o": 1.12261,
-          "h": 1.1241,
-          "l": 1.1213,
-          "c": 1.12339
-        },
         {
           "d": "2026-10-22",
           "o": 1.12337,
@@ -955,7 +948,7 @@
         },
         {
           "d": "2026-12-28",
-          "o": 1.06979,
+          "o": 1.06974,
           "h": 1.07109,
           "l": 1.0664,
           "c": 1.06722
@@ -966,6 +959,13 @@
           "h": 1.0692,
           "l": 1.062,
           "c": 1.0627
+        },
+        {
+          "d": "2026-12-30",
+          "o": 1.06271,
+          "h": 1.0633,
+          "l": 1.0594,
+          "c": 1.05966
         }
       ],
       "error": null
@@ -975,26 +975,19 @@
       "ticker": "C:GBPHKD",
       "name": "英鎊兌港元 GBP/HKD",
       "decimals": 4,
-      "price": 9.9795,
+      "price": 9.959,
       "inverse": null,
       "base": "英鎊",
       "quote": "港元",
-      "ret_1d_pct": -0.35,
-      "ret_7d_pct": -0.1,
-      "ret_30d_pct": -1.93,
-      "ma50": 10.2265,
-      "vs_ma50_pct": -2.42,
+      "ret_1d_pct": -0.21,
+      "ret_7d_pct": -0.76,
+      "ret_30d_pct": -2.08,
+      "ma50": 10.2153,
+      "vs_ma50_pct": -2.51,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-29",
+      "data_date": "2026-12-30",
       "source": "Massive C:GBPHKD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-21",
-          "o": 10.4946,
-          "h": 10.5174,
-          "l": 10.487,
-          "c": 10.5089
-        },
         {
           "d": "2026-10-22",
           "o": 10.5094,
@@ -1396,7 +1389,7 @@
         },
         {
           "d": "2026-12-28",
-          "o": 10.0211,
+          "o": 10.0213,
           "h": 10.0286,
           "l": 9.9946,
           "c": 10.0147
@@ -1407,6 +1400,13 @@
           "h": 10.0407,
           "l": 9.9709,
           "c": 9.9795
+        },
+        {
+          "d": "2026-12-30",
+          "o": 9.9795,
+          "h": 9.99,
+          "l": 9.9551,
+          "c": 9.959
         }
       ],
       "error": null
@@ -1416,26 +1416,19 @@
       "ticker": "C:EURHKD",
       "name": "歐羅兌港元 EUR/HKD",
       "decimals": 4,
-      "price": 8.3303,
+      "price": 8.3097,
       "inverse": null,
       "base": "歐羅",
       "quote": "港元",
-      "ret_1d_pct": -0.41,
-      "ret_7d_pct": -0.39,
-      "ret_30d_pct": -1.79,
-      "ma50": 8.5435,
-      "vs_ma50_pct": -2.5,
+      "ret_1d_pct": -0.25,
+      "ret_7d_pct": -1.01,
+      "ret_30d_pct": -1.97,
+      "ma50": 8.5341,
+      "vs_ma50_pct": -2.63,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-29",
+      "data_date": "2026-12-30",
       "source": "Massive C:EURHKD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-21",
-          "o": 8.8101,
-          "h": 8.8209,
-          "l": 8.7976,
-          "c": 8.8144
-        },
         {
           "d": "2026-10-22",
           "o": 8.8145,
@@ -1837,7 +1830,7 @@
         },
         {
           "d": "2026-12-28",
-          "o": 8.3845,
+          "o": 8.3844,
           "h": 8.3949,
           "l": 8.3577,
           "c": 8.365
@@ -1848,6 +1841,13 @@
           "h": 8.3791,
           "l": 8.3219,
           "c": 8.3303
+        },
+        {
+          "d": "2026-12-30",
+          "o": 8.3303,
+          "h": 8.3371,
+          "l": 8.3056,
+          "c": 8.3097
         }
       ],
       "error": null
@@ -1857,15 +1857,15 @@
       "ticker": "DX-Y.NYB",
       "name": "美元指數 DXY",
       "decimals": 3,
-      "price": 106.981,
+      "price": 106.951,
       "inverse": null,
       "base": null,
       "quote": null,
-      "ret_1d_pct": 0.16,
-      "ret_7d_pct": 0.82,
-      "ret_30d_pct": 2.48,
-      "ma50": 103.974,
-      "vs_ma50_pct": 2.89,
+      "ret_1d_pct": 0.13,
+      "ret_7d_pct": 0.79,
+      "ret_30d_pct": 2.45,
+      "ma50": 103.973,
+      "vs_ma50_pct": 2.86,
       "trend": "短線偏強：現價高過 MA50",
       "data_date": "2026-12-30",
       "source": "Yahoo Finance DX-Y.NYB 日線",
@@ -2285,10 +2285,10 @@
         },
         {
           "d": "2026-12-30",
-          "o": 106.771,
-          "h": 107.02,
-          "l": 106.697,
-          "c": 106.981
+          "o": 106.951,
+          "h": 106.957,
+          "l": 106.943,
+          "c": 106.951
         }
       ],
       "error": null
@@ -2298,26 +2298,19 @@
       "ticker": "C:USDJPY",
       "name": "美元兌日圓 USD/JPY",
       "decimals": 3,
-      "price": 162.723,
+      "price": 162.42,
       "inverse": null,
       "base": "美元",
       "quote": "日圓",
-      "ret_1d_pct": 0.08,
-      "ret_7d_pct": 0.56,
-      "ret_30d_pct": 1.25,
-      "ma50": 160.253,
-      "vs_ma50_pct": 1.54,
+      "ret_1d_pct": -0.19,
+      "ret_7d_pct": 0.35,
+      "ret_30d_pct": 1.05,
+      "ma50": 160.343,
+      "vs_ma50_pct": 1.3,
       "trend": "短線偏強：現價高過 MA50",
-      "data_date": "2026-12-29",
+      "data_date": "2026-12-30",
       "source": "Massive C:USDJPY 日線",
       "candles_60": [
-        {
-          "d": "2026-10-21",
-          "o": 158.282,
-          "h": 158.39,
-          "l": 157.832,
-          "c": 158.144
-        },
         {
           "d": "2026-10-22",
           "o": 158.15,
@@ -2719,10 +2712,10 @@
         },
         {
           "d": "2026-12-28",
-          "o": 161.902,
+          "o": 161.895,
           "h": 162.909,
           "l": 161.851,
-          "c": 162.585
+          "c": 162.578
         },
         {
           "d": "2026-12-29",
@@ -2730,6 +2723,13 @@
           "h": 162.856,
           "l": 162.546,
           "c": 162.723
+        },
+        {
+          "d": "2026-12-30",
+          "o": 162.723,
+          "h": 162.79,
+          "l": 162.037,
+          "c": 162.42
         }
       ],
       "error": null
@@ -2765,7 +2765,7 @@
       "rs_rank": 86.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 11.76,
-      "avg_vol_50d": 1225757
+      "avg_vol_50d": 1225789
     },
     {
       "symbol": "APPN",
@@ -2796,7 +2796,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.02,
-      "avg_vol_50d": 961731
+      "avg_vol_50d": 961732
     },
     {
       "symbol": "SKYY",
@@ -2824,7 +2824,7 @@
       "hvb": true,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 90.9,
+      "rs_rank": 90.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.63,
       "avg_vol_50d": 296438
@@ -2889,7 +2889,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.56,
-      "avg_vol_50d": 2863504
+      "avg_vol_50d": 2863802
     },
     {
       "symbol": "EE",
@@ -2954,37 +2954,6 @@
       "avg_vol_50d": 64710
     },
     {
-      "symbol": "TECH",
-      "status": "READY",
-      "list_type": "READY_BREAKOUT",
-      "setup": "PP",
-      "score": 60,
-      "close": 72.99,
-      "ma50": 72.64,
-      "ma150": 66.78,
-      "ma200": 63.84,
-      "pivot": 72.92,
-      "buy_stop": 73.07,
-      "ext_pct": 0.09,
-      "box_days": 3,
-      "box_width_pct": 0.37,
-      "stop_loss": 72.29,
-      "stop_loss_type": "BOX_LOW_MINUS_0.5PCT",
-      "risk_pct": 0.96,
-      "prev_low": 72.82,
-      "prev_low_risk_pct": 0.23,
-      "dryup_ratio": 1.24,
-      "vol_ratio_today": 2.07,
-      "vol_confirm": "HVB",
-      "hvb": true,
-      "dist_in_box": 2,
-      "vcp_contracting": true,
-      "rs_rank": 90.4,
-      "rs_line_near_high": false,
-      "dist_52h_pct": 0.01,
-      "avg_vol_50d": 3186557
-    },
-    {
       "symbol": "BWIN",
       "status": "READY",
       "list_type": "READY_BREAKOUT",
@@ -3044,7 +3013,7 @@
       "rs_rank": 94.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.95,
-      "avg_vol_50d": 3562565
+      "avg_vol_50d": 3562566
     },
     {
       "symbol": "PAA",
@@ -3075,7 +3044,7 @@
       "rs_rank": 88.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 8.3,
-      "avg_vol_50d": 2375168
+      "avg_vol_50d": 2375172
     },
     {
       "symbol": "ONC",
@@ -3168,7 +3137,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.86,
-      "avg_vol_50d": 1965681
+      "avg_vol_50d": 1965682
     },
     {
       "symbol": "NVRI",
@@ -3230,7 +3199,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.44,
-      "avg_vol_50d": 1698781
+      "avg_vol_50d": 1698783
     },
     {
       "symbol": "PLMR",
@@ -3261,7 +3230,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.19,
-      "avg_vol_50d": 281471
+      "avg_vol_50d": 281472
     },
     {
       "symbol": "VRSN",
@@ -3292,7 +3261,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.96,
-      "avg_vol_50d": 981823
+      "avg_vol_50d": 981826
     },
     {
       "symbol": "BJRI",
@@ -3385,7 +3354,7 @@
       "rs_rank": 94.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.51,
-      "avg_vol_50d": 21569903
+      "avg_vol_50d": 21570765
     },
     {
       "symbol": "PANW",
@@ -3413,10 +3382,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.5,
+      "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.41,
-      "avg_vol_50d": 7663155
+      "avg_vol_50d": 7663577
     },
     {
       "symbol": "SAIL",
@@ -3439,15 +3408,15 @@
       "prev_low": 27.94,
       "prev_low_risk_pct": 5.22,
       "dryup_ratio": 0.61,
-      "vol_ratio_today": 1.16,
+      "vol_ratio_today": 1.17,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.7,
+      "rs_rank": 97.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.79,
-      "avg_vol_50d": 5983247
+      "avg_vol_50d": 5983866
     },
     {
       "symbol": "CHKP",
@@ -3478,7 +3447,7 @@
       "rs_rank": 95.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.76,
-      "avg_vol_50d": 1475080
+      "avg_vol_50d": 1475093
     },
     {
       "symbol": "ARX",
@@ -3540,7 +3509,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.45,
-      "avg_vol_50d": 936597
+      "avg_vol_50d": 936598
     },
     {
       "symbol": "GIB",
@@ -3568,7 +3537,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 91.0,
+      "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.29,
       "avg_vol_50d": 462136
@@ -3757,7 +3726,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.89,
-      "avg_vol_50d": 1964280
+      "avg_vol_50d": 1964295
     },
     {
       "symbol": "BAH",
@@ -3785,10 +3754,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.1,
+      "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.21,
-      "avg_vol_50d": 2262804
+      "avg_vol_50d": 2262809
     },
     {
       "symbol": "GTLB",
@@ -3819,7 +3788,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.16,
-      "avg_vol_50d": 3308317
+      "avg_vol_50d": 3308342
     },
     {
       "symbol": "CLOU",
@@ -3850,7 +3819,7 @@
       "rs_rank": 88.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.1,
-      "avg_vol_50d": 238822
+      "avg_vol_50d": 238828
     },
     {
       "symbol": "RDVT",
@@ -4036,7 +4005,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.62,
-      "avg_vol_50d": 2742255
+      "avg_vol_50d": 2742258
     },
     {
       "symbol": "PLUS",
@@ -4098,7 +4067,7 @@
       "rs_rank": 93.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.7,
-      "avg_vol_50d": 4089486
+      "avg_vol_50d": 4089492
     },
     {
       "symbol": "VERX",
@@ -4129,7 +4098,7 @@
       "rs_rank": 95.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.47,
-      "avg_vol_50d": 1400407
+      "avg_vol_50d": 1400409
     },
     {
       "symbol": "PD",
@@ -4160,7 +4129,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.21,
-      "avg_vol_50d": 1593881
+      "avg_vol_50d": 1593885
     },
     {
       "symbol": "CHT",
@@ -4191,7 +4160,7 @@
       "rs_rank": 92.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.13,
-      "avg_vol_50d": 183360
+      "avg_vol_50d": 183364
     },
     {
       "symbol": "CACI",
@@ -4250,7 +4219,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.9,
+      "rs_rank": 97.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.29,
       "avg_vol_50d": 739453
@@ -4307,7 +4276,7 @@
       "prev_low": 32.81,
       "prev_low_risk_pct": 3.81,
       "dryup_ratio": 0.37,
-      "vol_ratio_today": 0.32,
+      "vol_ratio_today": 0.33,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -4315,7 +4284,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.17,
-      "avg_vol_50d": 2422484
+      "avg_vol_50d": 2422794
     },
     {
       "symbol": "DHT",
@@ -4343,10 +4312,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.6,
+      "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.72,
-      "avg_vol_50d": 4465339
+      "avg_vol_50d": 4465353
     },
     {
       "symbol": "ZS",
@@ -4377,7 +4346,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.92,
-      "avg_vol_50d": 2855123
+      "avg_vol_50d": 2855187
     },
     {
       "symbol": "CRWD",
@@ -4408,7 +4377,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.19,
-      "avg_vol_50d": 10928686
+      "avg_vol_50d": 10929431
     },
     {
       "symbol": "DRI",
@@ -4532,7 +4501,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.31,
-      "avg_vol_50d": 990176
+      "avg_vol_50d": 990180
     },
     {
       "symbol": "SGHT",
@@ -4648,15 +4617,15 @@
       "prev_low": 153.9,
       "prev_low_risk_pct": 5.02,
       "dryup_ratio": 1.07,
-      "vol_ratio_today": 2.04,
+      "vol_ratio_today": 2.05,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 2,
       "vcp_contracting": true,
-      "rs_rank": 97.6,
+      "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.65,
-      "avg_vol_50d": 663289
+      "avg_vol_50d": 663361
     },
     {
       "symbol": "NET",
@@ -4679,7 +4648,7 @@
       "prev_low": 395.51,
       "prev_low_risk_pct": 5.16,
       "dryup_ratio": 0.4,
-      "vol_ratio_today": 0.91,
+      "vol_ratio_today": 0.92,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -4687,7 +4656,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.6,
-      "avg_vol_50d": 4812955
+      "avg_vol_50d": 4813204
     },
     {
       "symbol": "GEN",
@@ -4718,7 +4687,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.97,
-      "avg_vol_50d": 8038380
+      "avg_vol_50d": 8038448
     },
     {
       "symbol": "DT",
@@ -4749,7 +4718,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 16.33,
-      "avg_vol_50d": 6436438
+      "avg_vol_50d": 6436452
     },
     {
       "symbol": "IHAK",
@@ -4780,7 +4749,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.55,
-      "avg_vol_50d": 397030
+      "avg_vol_50d": 397041
     }
   ],
   "pre_breakout_watch": [
@@ -4813,7 +4782,7 @@
       "rs_rank": 89.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.35,
-      "avg_vol_50d": 44353060
+      "avg_vol_50d": 44353615
     },
     {
       "symbol": "SGRY",
@@ -4906,7 +4875,7 @@
       "rs_rank": 94.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.23,
-      "avg_vol_50d": 6564211
+      "avg_vol_50d": 6564227
     },
     {
       "symbol": "MA",
@@ -4937,7 +4906,7 @@
       "rs_rank": 93.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.38,
-      "avg_vol_50d": 3017312
+      "avg_vol_50d": 3017322
     },
     {
       "symbol": "AER",
@@ -5030,7 +4999,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 2999430
+      "avg_vol_50d": 2999432
     },
     {
       "symbol": "MSI",
@@ -5061,7 +5030,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.51,
-      "avg_vol_50d": 1104707
+      "avg_vol_50d": 1104708
     },
     {
       "symbol": "MEDP",
@@ -5154,7 +5123,7 @@
       "rs_rank": 89.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.89,
-      "avg_vol_50d": 5006498
+      "avg_vol_50d": 5006507
     },
     {
       "symbol": "MCK",
@@ -5247,7 +5216,7 @@
       "rs_rank": 96.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.12,
-      "avg_vol_50d": 7981608
+      "avg_vol_50d": 7981630
     },
     {
       "symbol": "RAL",
@@ -5275,7 +5244,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 95.7,
+      "rs_rank": 95.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.98,
       "avg_vol_50d": 1453647
@@ -5306,7 +5275,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.5,
+      "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.97,
       "avg_vol_50d": 421870
@@ -5371,7 +5340,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.28,
-      "avg_vol_50d": 1686831
+      "avg_vol_50d": 1686832
     },
     {
       "symbol": "SKWD",
@@ -5430,7 +5399,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.6,
+      "rs_rank": 98.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 1633366
@@ -5464,7 +5433,7 @@
       "rs_rank": 94.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.71,
-      "avg_vol_50d": 1340199
+      "avg_vol_50d": 1340200
     },
     {
       "symbol": "TPC",
@@ -5492,7 +5461,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 94.7,
+      "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.6,
       "avg_vol_50d": 576424
@@ -5526,7 +5495,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 1006520
+      "avg_vol_50d": 1006524
     },
     {
       "symbol": "HUM",
@@ -5557,7 +5526,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.46,
-      "avg_vol_50d": 1495708
+      "avg_vol_50d": 1495710
     },
     {
       "symbol": "CDW",
@@ -5647,7 +5616,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 94.4,
+      "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.88,
       "avg_vol_50d": 1000807
@@ -5743,7 +5712,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.32,
-      "avg_vol_50d": 1506832
+      "avg_vol_50d": 1506833
     },
     {
       "symbol": "MOH",
@@ -5805,7 +5774,7 @@
       "rs_rank": 93.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.08,
-      "avg_vol_50d": 543654
+      "avg_vol_50d": 543658
     },
     {
       "symbol": "HSHP",
@@ -5828,7 +5797,7 @@
       "prev_low": 17.34,
       "prev_low_risk_pct": 2.03,
       "dryup_ratio": 0.68,
-      "vol_ratio_today": 0.52,
+      "vol_ratio_today": 0.53,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -5836,7 +5805,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.46,
-      "avg_vol_50d": 358564
+      "avg_vol_50d": 358604
     },
     {
       "symbol": "LIND",
@@ -6146,7 +6115,7 @@
       "rs_rank": 94.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.79,
-      "avg_vol_50d": 1890242
+      "avg_vol_50d": 1890244
     },
     {
       "symbol": "BATRK",
@@ -6205,7 +6174,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.4,
+      "rs_rank": 88.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.5,
       "avg_vol_50d": 2930469
@@ -6301,7 +6270,7 @@
       "rs_rank": 85.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.84,
-      "avg_vol_50d": 424350
+      "avg_vol_50d": 424351
     },
     {
       "symbol": "FWONK",
@@ -6360,7 +6329,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.0,
+      "rs_rank": 95.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 892321
@@ -6394,7 +6363,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.06,
-      "avg_vol_50d": 3234328
+      "avg_vol_50d": 3234330
     },
     {
       "symbol": "ARGX",
@@ -6642,7 +6611,7 @@
       "rs_rank": 92.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.68,
-      "avg_vol_50d": 1341813
+      "avg_vol_50d": 1341815
     },
     {
       "symbol": "SHEL",
@@ -6673,7 +6642,7 @@
       "rs_rank": 89.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.66,
-      "avg_vol_50d": 4529658
+      "avg_vol_50d": 4529659
     },
     {
       "symbol": "LLYVK",
@@ -6766,7 +6735,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.11,
-      "avg_vol_50d": 2207985
+      "avg_vol_50d": 2207986
     },
     {
       "symbol": "MO",
@@ -6797,7 +6766,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 7888775
+      "avg_vol_50d": 7888786
     },
     {
       "symbol": "LLYVA",
@@ -6952,7 +6921,7 @@
       "rs_rank": 86.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.32,
-      "avg_vol_50d": 1089396
+      "avg_vol_50d": 1089397
     },
     {
       "symbol": "BTSG",
@@ -6983,7 +6952,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.71,
-      "avg_vol_50d": 2885740
+      "avg_vol_50d": 2885741
     },
     {
       "symbol": "VNT",
@@ -7045,7 +7014,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.86,
-      "avg_vol_50d": 4736208
+      "avg_vol_50d": 4736210
     },
     {
       "symbol": "BRO",
@@ -7107,7 +7076,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.37,
-      "avg_vol_50d": 1892252
+      "avg_vol_50d": 1892255
     },
     {
       "symbol": "ALL",
@@ -7355,7 +7324,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.17,
-      "avg_vol_50d": 4486996
+      "avg_vol_50d": 4486997
     },
     {
       "symbol": "EXPO",
@@ -7414,7 +7383,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.4,
+      "rs_rank": 97.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.09,
       "avg_vol_50d": 748137
@@ -7510,7 +7479,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.3,
-      "avg_vol_50d": 3420578
+      "avg_vol_50d": 3420580
     },
     {
       "symbol": "PCOR",
@@ -7634,7 +7603,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.35,
-      "avg_vol_50d": 2814907
+      "avg_vol_50d": 2814910
     },
     {
       "symbol": "KNSA",
@@ -7665,7 +7634,7 @@
       "rs_rank": 98.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.87,
-      "avg_vol_50d": 718265
+      "avg_vol_50d": 718266
     },
     {
       "symbol": "AZTA",
@@ -7727,7 +7696,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.91,
-      "avg_vol_50d": 2686725
+      "avg_vol_50d": 2686728
     },
     {
       "symbol": "CBLL",
@@ -7786,7 +7755,7 @@
       "hvb": true,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.0,
+      "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.6,
       "avg_vol_50d": 1633029
@@ -7851,7 +7820,7 @@
       "rs_rank": 88.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 14.1,
-      "avg_vol_50d": 5615506
+      "avg_vol_50d": 5615530
     },
     {
       "symbol": "PBA",
@@ -7913,7 +7882,7 @@
       "rs_rank": 85.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.33,
-      "avg_vol_50d": 2979179
+      "avg_vol_50d": 2979181
     },
     {
       "symbol": "PFIX",
@@ -7941,7 +7910,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.5,
+      "rs_rank": 88.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.89,
       "avg_vol_50d": 828066
@@ -7975,7 +7944,7 @@
       "rs_rank": 91.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.89,
-      "avg_vol_50d": 7112383
+      "avg_vol_50d": 7112385
     },
     {
       "symbol": "THC",
@@ -8037,7 +8006,7 @@
       "rs_rank": 92.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.93,
-      "avg_vol_50d": 2084390
+      "avg_vol_50d": 2084396
     },
     {
       "symbol": "ILMN",
@@ -8068,7 +8037,7 @@
       "rs_rank": 94.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 24.6,
-      "avg_vol_50d": 1711159
+      "avg_vol_50d": 1711163
     },
     {
       "symbol": "COP",
@@ -8099,7 +8068,7 @@
       "rs_rank": 91.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.3,
-      "avg_vol_50d": 6833466
+      "avg_vol_50d": 6833471
     },
     {
       "symbol": "DAC",
@@ -8189,10 +8158,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.2,
+      "rs_rank": 96.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 18.72,
-      "avg_vol_50d": 2837795
+      "avg_vol_50d": 2837798
     },
     {
       "symbol": "PSX",
@@ -8223,7 +8192,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.11,
-      "avg_vol_50d": 3258921
+      "avg_vol_50d": 3258924
     },
     {
       "symbol": "STNG",
@@ -8316,7 +8285,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.28,
-      "avg_vol_50d": 3335171
+      "avg_vol_50d": 3335172
     },
     {
       "symbol": "SAFT",
@@ -8406,7 +8375,7 @@
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 97.6,
+      "rs_rank": 97.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 3531706
@@ -8440,7 +8409,7 @@
       "rs_rank": 93.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.2,
-      "avg_vol_50d": 2717030
+      "avg_vol_50d": 2717035
     },
     {
       "symbol": "DIS",
@@ -8471,7 +8440,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.3,
-      "avg_vol_50d": 10781613
+      "avg_vol_50d": 10781671
     },
     {
       "symbol": "PFGC",
@@ -8533,7 +8502,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 2024493
+      "avg_vol_50d": 2024494
     },
     {
       "symbol": "EXPD",
@@ -8595,7 +8564,7 @@
       "rs_rank": 86.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.88,
-      "avg_vol_50d": 466255
+      "avg_vol_50d": 466256
     },
     {
       "symbol": "FOX",
@@ -8623,7 +8592,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 91.2,
+      "rs_rank": 91.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.79,
       "avg_vol_50d": 1076221
@@ -8750,7 +8719,7 @@
       "rs_rank": 91.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.63,
-      "avg_vol_50d": 5401886
+      "avg_vol_50d": 5401888
     },
     {
       "symbol": "HNI",
@@ -8812,7 +8781,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.99,
-      "avg_vol_50d": 1046472
+      "avg_vol_50d": 1046473
     },
     {
       "symbol": "KNSL",
@@ -8936,7 +8905,7 @@
       "rs_rank": 92.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.26,
-      "avg_vol_50d": 1464183
+      "avg_vol_50d": 1464184
     },
     {
       "symbol": "BIIB",
@@ -8967,7 +8936,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.08,
-      "avg_vol_50d": 1330635
+      "avg_vol_50d": 1330636
     },
     {
       "symbol": "LYV",
@@ -8998,7 +8967,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.44,
-      "avg_vol_50d": 2729860
+      "avg_vol_50d": 2729861
     },
     {
       "symbol": "OUT",
@@ -9091,7 +9060,7 @@
       "rs_rank": 86.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 10.07,
-      "avg_vol_50d": 17197507
+      "avg_vol_50d": 17197539
     },
     {
       "symbol": "ALKS",
@@ -9122,7 +9091,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.09,
-      "avg_vol_50d": 1990438
+      "avg_vol_50d": 1990439
     },
     {
       "symbol": "LNG",
@@ -9153,7 +9122,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 3319941
+      "avg_vol_50d": 3319947
     },
     {
       "symbol": "AHR",
@@ -9246,7 +9215,7 @@
       "rs_rank": 96.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.76,
-      "avg_vol_50d": 2591735
+      "avg_vol_50d": 2591739
     },
     {
       "symbol": "EAT",
@@ -9277,7 +9246,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 13.69,
-      "avg_vol_50d": 1086186
+      "avg_vol_50d": 1086187
     },
     {
       "symbol": "ZIM",
@@ -9308,7 +9277,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.97,
-      "avg_vol_50d": 1385926
+      "avg_vol_50d": 1386052
     },
     {
       "symbol": "NXPI",
@@ -9339,7 +9308,7 @@
       "rs_rank": 88.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 21.66,
-      "avg_vol_50d": 5068767
+      "avg_vol_50d": 5068786
     },
     {
       "symbol": "WMG",
@@ -9463,7 +9432,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 16.64,
-      "avg_vol_50d": 1682096
+      "avg_vol_50d": 1682098
     },
     {
       "symbol": "VIA",
@@ -9525,7 +9494,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.33,
-      "avg_vol_50d": 1242755
+      "avg_vol_50d": 1242756
     },
     {
       "symbol": "HCSG",
@@ -9646,7 +9615,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.0,
+      "rs_rank": 96.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.6,
       "avg_vol_50d": 1479623
@@ -9863,7 +9832,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.8,
+      "rs_rank": 88.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.44,
       "avg_vol_50d": 1165376
@@ -9990,7 +9959,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.57,
-      "avg_vol_50d": 3299365
+      "avg_vol_50d": 3299375
     },
     {
       "symbol": "RCEL",
@@ -10021,7 +9990,7 @@
       "rs_rank": 98.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.07,
-      "avg_vol_50d": 615186
+      "avg_vol_50d": 615187
     },
     {
       "symbol": "ECO",
@@ -10052,7 +10021,7 @@
       "rs_rank": 98.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.55,
-      "avg_vol_50d": 742972
+      "avg_vol_50d": 742977
     },
     {
       "symbol": "LFST",
@@ -10145,7 +10114,7 @@
       "rs_rank": 98.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.98,
-      "avg_vol_50d": 3177788
+      "avg_vol_50d": 3177791
     },
     {
       "symbol": "OGN",
@@ -10300,7 +10269,7 @@
       "rs_rank": 92.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.22,
-      "avg_vol_50d": 3083503
+      "avg_vol_50d": 3083504
     },
     {
       "symbol": "HAE",
@@ -10354,7 +10323,7 @@
       "prev_low": 80.1,
       "prev_low_risk_pct": 1.29,
       "dryup_ratio": 0.55,
-      "vol_ratio_today": 0.33,
+      "vol_ratio_today": 0.34,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 2,
@@ -10362,7 +10331,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 10.24,
-      "avg_vol_50d": 421566
+      "avg_vol_50d": 421610
     },
     {
       "symbol": "CLF",
@@ -10393,7 +10362,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 11.01,
-      "avg_vol_50d": 18822423
+      "avg_vol_50d": 18822444
     },
     {
       "symbol": "BBH",
@@ -10517,7 +10486,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.28,
-      "avg_vol_50d": 2004675
+      "avg_vol_50d": 2004676
     },
     {
       "symbol": "NEO",
@@ -10576,7 +10545,7 @@
       "hvb": false,
       "dist_in_box": 2,
       "vcp_contracting": true,
-      "rs_rank": 97.2,
+      "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.59,
       "avg_vol_50d": 432743
@@ -10610,7 +10579,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 15.94,
-      "avg_vol_50d": 565480
+      "avg_vol_50d": 565483
     },
     {
       "symbol": "CHA",
@@ -10703,7 +10672,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.39,
-      "avg_vol_50d": 3305942
+      "avg_vol_50d": 3305943
     },
     {
       "symbol": "CCL",
@@ -10734,7 +10703,7 @@
       "rs_rank": 88.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.17,
-      "avg_vol_50d": 18338715
+      "avg_vol_50d": 18338754
     },
     {
       "symbol": "TNK",
@@ -10765,7 +10734,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.97,
-      "avg_vol_50d": 386262
+      "avg_vol_50d": 386263
     },
     {
       "symbol": "TEN",
@@ -10889,7 +10858,7 @@
       "rs_rank": 90.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 14.16,
-      "avg_vol_50d": 303343
+      "avg_vol_50d": 303345
     },
     {
       "symbol": "NMM",
@@ -10951,7 +10920,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.67,
-      "avg_vol_50d": 725154
+      "avg_vol_50d": 725170
     },
     {
       "symbol": "TRMD",
@@ -10982,7 +10951,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.0,
-      "avg_vol_50d": 1103723
+      "avg_vol_50d": 1103724
     },
     {
       "symbol": "PRCH",
@@ -11013,7 +10982,7 @@
       "rs_rank": 98.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.98,
-      "avg_vol_50d": 1758931
+      "avg_vol_50d": 1758932
     },
     {
       "symbol": "U",
@@ -11041,10 +11010,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.3,
+      "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.35,
-      "avg_vol_50d": 11030278
+      "avg_vol_50d": 11030358
     },
     {
       "symbol": "PAYX",
@@ -11129,15 +11098,15 @@
       "prev_low": 37.77,
       "prev_low_risk_pct": 0.01,
       "dryup_ratio": 0.96,
-      "vol_ratio_today": 0.69,
+      "vol_ratio_today": 0.7,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 92.2,
+      "rs_rank": 92.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 13.77,
-      "avg_vol_50d": 851639
+      "avg_vol_50d": 851662
     }
   ],
   "power_play_scan": [
@@ -11202,7 +11171,7 @@
       "rs_rank": 86.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 11.76,
-      "avg_vol_50d": 1225757
+      "avg_vol_50d": 1225789
     },
     {
       "symbol": "APPN",
@@ -11233,7 +11202,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.02,
-      "avg_vol_50d": 961731
+      "avg_vol_50d": 961732
     },
     {
       "symbol": "SKYY",
@@ -11261,7 +11230,7 @@
       "hvb": true,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 90.9,
+      "rs_rank": 90.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.63,
       "avg_vol_50d": 296438
@@ -11326,7 +11295,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.56,
-      "avg_vol_50d": 2863504
+      "avg_vol_50d": 2863802
     },
     {
       "symbol": "EE",
@@ -11391,37 +11360,6 @@
       "avg_vol_50d": 64710
     },
     {
-      "symbol": "TECH",
-      "status": "READY",
-      "list_type": "READY_BREAKOUT",
-      "setup": "PP",
-      "score": 60,
-      "close": 72.99,
-      "ma50": 72.64,
-      "ma150": 66.78,
-      "ma200": 63.84,
-      "pivot": 72.92,
-      "buy_stop": 73.07,
-      "ext_pct": 0.09,
-      "box_days": 3,
-      "box_width_pct": 0.37,
-      "stop_loss": 72.29,
-      "stop_loss_type": "BOX_LOW_MINUS_0.5PCT",
-      "risk_pct": 0.96,
-      "prev_low": 72.82,
-      "prev_low_risk_pct": 0.23,
-      "dryup_ratio": 1.24,
-      "vol_ratio_today": 2.07,
-      "vol_confirm": "HVB",
-      "hvb": true,
-      "dist_in_box": 2,
-      "vcp_contracting": true,
-      "rs_rank": 90.4,
-      "rs_line_near_high": false,
-      "dist_52h_pct": 0.01,
-      "avg_vol_50d": 3186557
-    },
-    {
       "symbol": "BWIN",
       "status": "READY",
       "list_type": "READY_BREAKOUT",
@@ -11481,7 +11419,7 @@
       "rs_rank": 94.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.95,
-      "avg_vol_50d": 3562565
+      "avg_vol_50d": 3562566
     },
     {
       "symbol": "PAA",
@@ -11512,7 +11450,7 @@
       "rs_rank": 88.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 8.3,
-      "avg_vol_50d": 2375168
+      "avg_vol_50d": 2375172
     },
     {
       "symbol": "ONC",
@@ -11605,7 +11543,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.86,
-      "avg_vol_50d": 1965681
+      "avg_vol_50d": 1965682
     },
     {
       "symbol": "NVRI",
@@ -11667,7 +11605,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.44,
-      "avg_vol_50d": 1698781
+      "avg_vol_50d": 1698783
     },
     {
       "symbol": "PLMR",
@@ -11698,7 +11636,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.19,
-      "avg_vol_50d": 281471
+      "avg_vol_50d": 281472
     },
     {
       "symbol": "VRSN",
@@ -11729,7 +11667,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.96,
-      "avg_vol_50d": 981823
+      "avg_vol_50d": 981826
     },
     {
       "symbol": "BJRI",
@@ -11822,7 +11760,7 @@
       "rs_rank": 94.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.51,
-      "avg_vol_50d": 21569903
+      "avg_vol_50d": 21570765
     },
     {
       "symbol": "PANW",
@@ -11850,10 +11788,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.5,
+      "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.41,
-      "avg_vol_50d": 7663155
+      "avg_vol_50d": 7663577
     },
     {
       "symbol": "SAIL",
@@ -11876,15 +11814,15 @@
       "prev_low": 27.94,
       "prev_low_risk_pct": 5.22,
       "dryup_ratio": 0.61,
-      "vol_ratio_today": 1.16,
+      "vol_ratio_today": 1.17,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.7,
+      "rs_rank": 97.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.79,
-      "avg_vol_50d": 5983247
+      "avg_vol_50d": 5983866
     },
     {
       "symbol": "CHKP",
@@ -11915,7 +11853,7 @@
       "rs_rank": 95.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.76,
-      "avg_vol_50d": 1475080
+      "avg_vol_50d": 1475093
     },
     {
       "symbol": "ARX",
@@ -11977,7 +11915,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.45,
-      "avg_vol_50d": 936597
+      "avg_vol_50d": 936598
     },
     {
       "symbol": "GIB",
@@ -12005,7 +11943,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 91.0,
+      "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.29,
       "avg_vol_50d": 462136
@@ -12194,7 +12132,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.89,
-      "avg_vol_50d": 1964280
+      "avg_vol_50d": 1964295
     },
     {
       "symbol": "BAH",
@@ -12222,10 +12160,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.1,
+      "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.21,
-      "avg_vol_50d": 2262804
+      "avg_vol_50d": 2262809
     },
     {
       "symbol": "GTLB",
@@ -12256,7 +12194,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.16,
-      "avg_vol_50d": 3308317
+      "avg_vol_50d": 3308342
     },
     {
       "symbol": "CLOU",
@@ -12287,7 +12225,7 @@
       "rs_rank": 88.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.1,
-      "avg_vol_50d": 238822
+      "avg_vol_50d": 238828
     },
     {
       "symbol": "RDVT",
@@ -12473,7 +12411,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.62,
-      "avg_vol_50d": 2742255
+      "avg_vol_50d": 2742258
     },
     {
       "symbol": "PLUS",
@@ -12535,7 +12473,7 @@
       "rs_rank": 93.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.7,
-      "avg_vol_50d": 4089486
+      "avg_vol_50d": 4089492
     },
     {
       "symbol": "VERX",
@@ -12566,7 +12504,7 @@
       "rs_rank": 95.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.47,
-      "avg_vol_50d": 1400407
+      "avg_vol_50d": 1400409
     },
     {
       "symbol": "PD",
@@ -12597,7 +12535,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.21,
-      "avg_vol_50d": 1593881
+      "avg_vol_50d": 1593885
     },
     {
       "symbol": "CHT",
@@ -12628,7 +12566,7 @@
       "rs_rank": 92.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.13,
-      "avg_vol_50d": 183360
+      "avg_vol_50d": 183364
     },
     {
       "symbol": "CACI",
@@ -12687,7 +12625,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.9,
+      "rs_rank": 97.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.29,
       "avg_vol_50d": 739453
@@ -12744,7 +12682,7 @@
       "prev_low": 32.81,
       "prev_low_risk_pct": 3.81,
       "dryup_ratio": 0.37,
-      "vol_ratio_today": 0.32,
+      "vol_ratio_today": 0.33,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -12752,7 +12690,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.17,
-      "avg_vol_50d": 2422484
+      "avg_vol_50d": 2422794
     },
     {
       "symbol": "DHT",
@@ -12780,10 +12718,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.6,
+      "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.72,
-      "avg_vol_50d": 4465339
+      "avg_vol_50d": 4465353
     },
     {
       "symbol": "ZS",
@@ -12814,7 +12752,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.92,
-      "avg_vol_50d": 2855123
+      "avg_vol_50d": 2855187
     },
     {
       "symbol": "CRWD",
@@ -12845,7 +12783,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.19,
-      "avg_vol_50d": 10928686
+      "avg_vol_50d": 10929431
     },
     {
       "symbol": "DRI",
@@ -12969,7 +12907,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.31,
-      "avg_vol_50d": 990176
+      "avg_vol_50d": 990180
     },
     {
       "symbol": "SGHT",
@@ -13085,15 +13023,15 @@
       "prev_low": 153.9,
       "prev_low_risk_pct": 5.02,
       "dryup_ratio": 1.07,
-      "vol_ratio_today": 2.04,
+      "vol_ratio_today": 2.05,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 2,
       "vcp_contracting": true,
-      "rs_rank": 97.6,
+      "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.65,
-      "avg_vol_50d": 663289
+      "avg_vol_50d": 663361
     },
     {
       "symbol": "NET",
@@ -13116,7 +13054,7 @@
       "prev_low": 395.51,
       "prev_low_risk_pct": 5.16,
       "dryup_ratio": 0.4,
-      "vol_ratio_today": 0.91,
+      "vol_ratio_today": 0.92,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -13124,7 +13062,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.6,
-      "avg_vol_50d": 4812955
+      "avg_vol_50d": 4813204
     },
     {
       "symbol": "GEN",
@@ -13155,7 +13093,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.97,
-      "avg_vol_50d": 8038380
+      "avg_vol_50d": 8038448
     },
     {
       "symbol": "DT",
@@ -13186,7 +13124,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 16.33,
-      "avg_vol_50d": 6436438
+      "avg_vol_50d": 6436452
     },
     {
       "symbol": "IHAK",
@@ -13217,7 +13155,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.55,
-      "avg_vol_50d": 397030
+      "avg_vol_50d": 397041
     },
     {
       "symbol": "AMZN",
@@ -13248,7 +13186,7 @@
       "rs_rank": 89.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.35,
-      "avg_vol_50d": 44353060
+      "avg_vol_50d": 44353615
     },
     {
       "symbol": "SGRY",
@@ -13341,7 +13279,7 @@
       "rs_rank": 94.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.23,
-      "avg_vol_50d": 6564211
+      "avg_vol_50d": 6564227
     },
     {
       "symbol": "MA",
@@ -13372,7 +13310,7 @@
       "rs_rank": 93.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.38,
-      "avg_vol_50d": 3017312
+      "avg_vol_50d": 3017322
     },
     {
       "symbol": "AER",
@@ -13465,7 +13403,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 2999430
+      "avg_vol_50d": 2999432
     },
     {
       "symbol": "MSI",
@@ -13496,7 +13434,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.51,
-      "avg_vol_50d": 1104707
+      "avg_vol_50d": 1104708
     },
     {
       "symbol": "MEDP",
@@ -13589,7 +13527,7 @@
       "rs_rank": 89.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.89,
-      "avg_vol_50d": 5006498
+      "avg_vol_50d": 5006507
     },
     {
       "symbol": "MCK",
@@ -13682,7 +13620,7 @@
       "rs_rank": 96.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.12,
-      "avg_vol_50d": 7981608
+      "avg_vol_50d": 7981630
     },
     {
       "symbol": "RAL",
@@ -13710,7 +13648,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 95.7,
+      "rs_rank": 95.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.98,
       "avg_vol_50d": 1453647
@@ -13741,7 +13679,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.5,
+      "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.97,
       "avg_vol_50d": 421870
@@ -13806,7 +13744,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.28,
-      "avg_vol_50d": 1686831
+      "avg_vol_50d": 1686832
     },
     {
       "symbol": "SKWD",
@@ -13865,7 +13803,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.6,
+      "rs_rank": 98.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 1633366
@@ -13899,7 +13837,7 @@
       "rs_rank": 94.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.71,
-      "avg_vol_50d": 1340199
+      "avg_vol_50d": 1340200
     },
     {
       "symbol": "TPC",
@@ -13927,7 +13865,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 94.7,
+      "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.6,
       "avg_vol_50d": 576424
@@ -13961,7 +13899,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 1006520
+      "avg_vol_50d": 1006524
     },
     {
       "symbol": "HUM",
@@ -13992,7 +13930,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.46,
-      "avg_vol_50d": 1495708
+      "avg_vol_50d": 1495710
     },
     {
       "symbol": "CDW",
@@ -14082,7 +14020,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 94.4,
+      "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.88,
       "avg_vol_50d": 1000807
@@ -14178,7 +14116,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.32,
-      "avg_vol_50d": 1506832
+      "avg_vol_50d": 1506833
     },
     {
       "symbol": "MOH",
@@ -14240,7 +14178,7 @@
       "rs_rank": 93.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.08,
-      "avg_vol_50d": 543654
+      "avg_vol_50d": 543658
     },
     {
       "symbol": "HSHP",
@@ -14263,7 +14201,7 @@
       "prev_low": 17.34,
       "prev_low_risk_pct": 2.03,
       "dryup_ratio": 0.68,
-      "vol_ratio_today": 0.52,
+      "vol_ratio_today": 0.53,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -14271,7 +14209,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.46,
-      "avg_vol_50d": 358564
+      "avg_vol_50d": 358604
     },
     {
       "symbol": "LIND",
@@ -14581,7 +14519,7 @@
       "rs_rank": 94.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.79,
-      "avg_vol_50d": 1890242
+      "avg_vol_50d": 1890244
     },
     {
       "symbol": "BATRK",
@@ -14640,7 +14578,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.4,
+      "rs_rank": 88.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.5,
       "avg_vol_50d": 2930469
@@ -14736,7 +14674,7 @@
       "rs_rank": 85.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.84,
-      "avg_vol_50d": 424350
+      "avg_vol_50d": 424351
     },
     {
       "symbol": "FWONK",
@@ -14795,7 +14733,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.0,
+      "rs_rank": 95.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 892321
@@ -14829,7 +14767,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.06,
-      "avg_vol_50d": 3234328
+      "avg_vol_50d": 3234330
     },
     {
       "symbol": "ARGX",
@@ -15077,7 +15015,7 @@
       "rs_rank": 92.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.68,
-      "avg_vol_50d": 1341813
+      "avg_vol_50d": 1341815
     },
     {
       "symbol": "SHEL",
@@ -15108,7 +15046,7 @@
       "rs_rank": 89.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.66,
-      "avg_vol_50d": 4529658
+      "avg_vol_50d": 4529659
     },
     {
       "symbol": "LLYVK",
@@ -15201,7 +15139,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.11,
-      "avg_vol_50d": 2207985
+      "avg_vol_50d": 2207986
     },
     {
       "symbol": "MO",
@@ -15232,7 +15170,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 7888775
+      "avg_vol_50d": 7888786
     },
     {
       "symbol": "LLYVA",
@@ -15387,7 +15325,7 @@
       "rs_rank": 86.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.32,
-      "avg_vol_50d": 1089396
+      "avg_vol_50d": 1089397
     },
     {
       "symbol": "BTSG",
@@ -15418,7 +15356,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.71,
-      "avg_vol_50d": 2885740
+      "avg_vol_50d": 2885741
     },
     {
       "symbol": "VNT",
@@ -15480,7 +15418,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.86,
-      "avg_vol_50d": 4736208
+      "avg_vol_50d": 4736210
     },
     {
       "symbol": "BRO",
@@ -15542,7 +15480,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.37,
-      "avg_vol_50d": 1892252
+      "avg_vol_50d": 1892255
     },
     {
       "symbol": "ALL",
@@ -15790,7 +15728,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.17,
-      "avg_vol_50d": 4486996
+      "avg_vol_50d": 4486997
     },
     {
       "symbol": "EXPO",
@@ -15849,7 +15787,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.4,
+      "rs_rank": 97.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.09,
       "avg_vol_50d": 748137
@@ -15945,7 +15883,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.3,
-      "avg_vol_50d": 3420578
+      "avg_vol_50d": 3420580
     },
     {
       "symbol": "PCOR",
@@ -16069,7 +16007,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.35,
-      "avg_vol_50d": 2814907
+      "avg_vol_50d": 2814910
     },
     {
       "symbol": "KNSA",
@@ -16100,7 +16038,7 @@
       "rs_rank": 98.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.87,
-      "avg_vol_50d": 718265
+      "avg_vol_50d": 718266
     },
     {
       "symbol": "AZTA",
@@ -16162,7 +16100,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.91,
-      "avg_vol_50d": 2686725
+      "avg_vol_50d": 2686728
     },
     {
       "symbol": "CBLL",
@@ -16221,7 +16159,7 @@
       "hvb": true,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 98.0,
+      "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.6,
       "avg_vol_50d": 1633029
@@ -16286,7 +16224,7 @@
       "rs_rank": 88.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 14.1,
-      "avg_vol_50d": 5615506
+      "avg_vol_50d": 5615530
     },
     {
       "symbol": "PBA",
@@ -16348,7 +16286,7 @@
       "rs_rank": 85.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.33,
-      "avg_vol_50d": 2979179
+      "avg_vol_50d": 2979181
     },
     {
       "symbol": "PFIX",
@@ -16376,7 +16314,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.5,
+      "rs_rank": 88.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.89,
       "avg_vol_50d": 828066
@@ -16410,7 +16348,7 @@
       "rs_rank": 91.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.89,
-      "avg_vol_50d": 7112383
+      "avg_vol_50d": 7112385
     },
     {
       "symbol": "THC",
@@ -16472,7 +16410,7 @@
       "rs_rank": 92.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.93,
-      "avg_vol_50d": 2084390
+      "avg_vol_50d": 2084396
     },
     {
       "symbol": "ILMN",
@@ -16503,7 +16441,7 @@
       "rs_rank": 94.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 24.6,
-      "avg_vol_50d": 1711159
+      "avg_vol_50d": 1711163
     },
     {
       "symbol": "COP",
@@ -16534,7 +16472,7 @@
       "rs_rank": 91.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.3,
-      "avg_vol_50d": 6833466
+      "avg_vol_50d": 6833471
     },
     {
       "symbol": "DAC",
@@ -16624,10 +16562,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.2,
+      "rs_rank": 96.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 18.72,
-      "avg_vol_50d": 2837795
+      "avg_vol_50d": 2837798
     },
     {
       "symbol": "PSX",
@@ -16658,7 +16596,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.11,
-      "avg_vol_50d": 3258921
+      "avg_vol_50d": 3258924
     },
     {
       "symbol": "STNG",
@@ -16751,7 +16689,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.28,
-      "avg_vol_50d": 3335171
+      "avg_vol_50d": 3335172
     },
     {
       "symbol": "SAFT",
@@ -16841,7 +16779,7 @@
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 97.6,
+      "rs_rank": 97.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.23,
       "avg_vol_50d": 3531706
@@ -16875,7 +16813,7 @@
       "rs_rank": 93.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.2,
-      "avg_vol_50d": 2717030
+      "avg_vol_50d": 2717035
     },
     {
       "symbol": "DIS",
@@ -16906,7 +16844,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.3,
-      "avg_vol_50d": 10781613
+      "avg_vol_50d": 10781671
     },
     {
       "symbol": "PFGC",
@@ -16968,7 +16906,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 2024493
+      "avg_vol_50d": 2024494
     },
     {
       "symbol": "EXPD",
@@ -17030,7 +16968,7 @@
       "rs_rank": 86.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.88,
-      "avg_vol_50d": 466255
+      "avg_vol_50d": 466256
     },
     {
       "symbol": "FOX",
@@ -17058,7 +16996,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 91.2,
+      "rs_rank": 91.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.79,
       "avg_vol_50d": 1076221
@@ -17185,7 +17123,7 @@
       "rs_rank": 91.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.63,
-      "avg_vol_50d": 5401886
+      "avg_vol_50d": 5401888
     },
     {
       "symbol": "HNI",
@@ -17247,7 +17185,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.99,
-      "avg_vol_50d": 1046472
+      "avg_vol_50d": 1046473
     },
     {
       "symbol": "KNSL",
@@ -17371,7 +17309,7 @@
       "rs_rank": 92.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.26,
-      "avg_vol_50d": 1464183
+      "avg_vol_50d": 1464184
     },
     {
       "symbol": "BIIB",
@@ -17402,7 +17340,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.08,
-      "avg_vol_50d": 1330635
+      "avg_vol_50d": 1330636
     },
     {
       "symbol": "LYV",
@@ -17433,7 +17371,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.44,
-      "avg_vol_50d": 2729860
+      "avg_vol_50d": 2729861
     },
     {
       "symbol": "OUT",
@@ -17526,7 +17464,7 @@
       "rs_rank": 86.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 10.07,
-      "avg_vol_50d": 17197507
+      "avg_vol_50d": 17197539
     },
     {
       "symbol": "ALKS",
@@ -17557,7 +17495,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.09,
-      "avg_vol_50d": 1990438
+      "avg_vol_50d": 1990439
     },
     {
       "symbol": "LNG",
@@ -17588,7 +17526,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 3319941
+      "avg_vol_50d": 3319947
     },
     {
       "symbol": "AHR",
@@ -17681,7 +17619,7 @@
       "rs_rank": 96.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.76,
-      "avg_vol_50d": 2591735
+      "avg_vol_50d": 2591739
     },
     {
       "symbol": "EAT",
@@ -17712,7 +17650,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 13.69,
-      "avg_vol_50d": 1086186
+      "avg_vol_50d": 1086187
     },
     {
       "symbol": "ZIM",
@@ -17743,7 +17681,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.97,
-      "avg_vol_50d": 1385926
+      "avg_vol_50d": 1386052
     },
     {
       "symbol": "NXPI",
@@ -17774,7 +17712,7 @@
       "rs_rank": 88.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 21.66,
-      "avg_vol_50d": 5068767
+      "avg_vol_50d": 5068786
     },
     {
       "symbol": "WMG",
@@ -17898,7 +17836,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 16.64,
-      "avg_vol_50d": 1682096
+      "avg_vol_50d": 1682098
     },
     {
       "symbol": "VIA",
@@ -17960,7 +17898,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.33,
-      "avg_vol_50d": 1242755
+      "avg_vol_50d": 1242756
     },
     {
       "symbol": "HCSG",
@@ -18081,7 +18019,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.0,
+      "rs_rank": 96.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.6,
       "avg_vol_50d": 1479623
@@ -18298,7 +18236,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 88.8,
+      "rs_rank": 88.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.44,
       "avg_vol_50d": 1165376
@@ -18425,7 +18363,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.57,
-      "avg_vol_50d": 3299365
+      "avg_vol_50d": 3299375
     },
     {
       "symbol": "RCEL",
@@ -18456,7 +18394,7 @@
       "rs_rank": 98.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.07,
-      "avg_vol_50d": 615186
+      "avg_vol_50d": 615187
     },
     {
       "symbol": "ECO",
@@ -18487,7 +18425,7 @@
       "rs_rank": 98.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.55,
-      "avg_vol_50d": 742972
+      "avg_vol_50d": 742977
     },
     {
       "symbol": "LFST",
@@ -18580,7 +18518,7 @@
       "rs_rank": 98.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.98,
-      "avg_vol_50d": 3177788
+      "avg_vol_50d": 3177791
     },
     {
       "symbol": "OGN",
@@ -18735,7 +18673,7 @@
       "rs_rank": 92.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.22,
-      "avg_vol_50d": 3083503
+      "avg_vol_50d": 3083504
     },
     {
       "symbol": "HAE",
@@ -18789,7 +18727,7 @@
       "prev_low": 80.1,
       "prev_low_risk_pct": 1.29,
       "dryup_ratio": 0.55,
-      "vol_ratio_today": 0.33,
+      "vol_ratio_today": 0.34,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 2,
@@ -18797,7 +18735,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 10.24,
-      "avg_vol_50d": 421566
+      "avg_vol_50d": 421610
     },
     {
       "symbol": "CLF",
@@ -18828,7 +18766,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 11.01,
-      "avg_vol_50d": 18822423
+      "avg_vol_50d": 18822444
     },
     {
       "symbol": "BBH",
@@ -18952,7 +18890,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.28,
-      "avg_vol_50d": 2004675
+      "avg_vol_50d": 2004676
     },
     {
       "symbol": "NEO",
@@ -19011,7 +18949,7 @@
       "hvb": false,
       "dist_in_box": 2,
       "vcp_contracting": true,
-      "rs_rank": 97.2,
+      "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.59,
       "avg_vol_50d": 432743
@@ -19045,7 +18983,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 15.94,
-      "avg_vol_50d": 565480
+      "avg_vol_50d": 565483
     },
     {
       "symbol": "CHA",
@@ -19138,7 +19076,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.39,
-      "avg_vol_50d": 3305942
+      "avg_vol_50d": 3305943
     },
     {
       "symbol": "CCL",
@@ -19169,7 +19107,7 @@
       "rs_rank": 88.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.17,
-      "avg_vol_50d": 18338715
+      "avg_vol_50d": 18338754
     },
     {
       "symbol": "TNK",
@@ -19200,7 +19138,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.97,
-      "avg_vol_50d": 386262
+      "avg_vol_50d": 386263
     },
     {
       "symbol": "TEN",
@@ -19324,7 +19262,7 @@
       "rs_rank": 90.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 14.16,
-      "avg_vol_50d": 303343
+      "avg_vol_50d": 303345
     },
     {
       "symbol": "NMM",
@@ -19386,7 +19324,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.67,
-      "avg_vol_50d": 725154
+      "avg_vol_50d": 725170
     },
     {
       "symbol": "TRMD",
@@ -19417,7 +19355,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.0,
-      "avg_vol_50d": 1103723
+      "avg_vol_50d": 1103724
     },
     {
       "symbol": "PRCH",
@@ -19448,7 +19386,7 @@
       "rs_rank": 98.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 1.98,
-      "avg_vol_50d": 1758931
+      "avg_vol_50d": 1758932
     },
     {
       "symbol": "U",
@@ -19476,10 +19414,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 97.3,
+      "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.35,
-      "avg_vol_50d": 11030278
+      "avg_vol_50d": 11030358
     },
     {
       "symbol": "PAYX",
@@ -19564,15 +19502,15 @@
       "prev_low": 37.77,
       "prev_low_risk_pct": 0.01,
       "dryup_ratio": 0.96,
-      "vol_ratio_today": 0.69,
+      "vol_ratio_today": 0.7,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 92.2,
+      "rs_rank": 92.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 13.77,
-      "avg_vol_50d": 851639
+      "avg_vol_50d": 851662
     }
   ],
   "errors": []
