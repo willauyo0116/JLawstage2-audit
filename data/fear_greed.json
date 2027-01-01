@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T22:06:06.915705+00:00",
-  "fetched_at": "31/12/2026 22:06 UTC",
+  "updated_at": "2027-01-01T22:04:00.460390+00:00",
+  "fetched_at": "01/01/2027 22:03 UTC",
   "items": [
     {
       "id": "us_market",
@@ -8,21 +8,21 @@
       "score": 41,
       "label": "恐慌",
       "yesterday": {
-        "value": 44,
-        "delta": -3
+        "value": 41,
+        "delta": 0
       },
       "last_week": {
         "value": 52,
         "delta": -11
       },
       "last_month": {
-        "value": 30,
-        "delta": 11
+        "value": 32,
+        "delta": 9
       },
       "factors": [],
       "view": "市場偏悲觀，投資者傾向避險多過追價。",
       "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
-      "data_time": "2026-12-31T21:48:20+00:00",
+      "data_time": "2027-01-01T01:00:00+00:00",
       "source_label": "CNN Fear & Greed Index",
       "source_url": "https://edition.cnn.com/markets/fear-and-greed",
       "error": null
@@ -33,12 +33,12 @@
       "score": 19,
       "label": "極度恐慌",
       "yesterday": {
-        "value": 10,
-        "delta": 9
+        "value": 19,
+        "delta": 0
       },
       "last_week": {
-        "value": 13,
-        "delta": 6
+        "value": 15,
+        "delta": 4
       },
       "last_month": {
         "value": 12,
@@ -47,7 +47,7 @@
       "factors": [],
       "view": "市場情緒去到極端悲觀，賣壓通常已經好重。",
       "watch": "留意指數有冇由低位回升，唔好單憑恐慌就當係買點。",
-      "data_time": "31/12/2026 00:00（每日一更）",
+      "data_time": "01/01/2027 00:00（每日一更）",
       "source_label": "alternative.me Crypto Fear & Greed Index",
       "source_url": "https://alternative.me/crypto/fear-and-greed-index/",
       "error": null
@@ -55,7 +55,7 @@
     {
       "id": "pokemon_tcg",
       "title": "Pokémon Card Fear & Greed",
-      "score": 30,
+      "score": 31,
       "label": "恐慌",
       "yesterday": null,
       "last_week": null,
@@ -63,7 +63,7 @@
       "factors": [],
       "view": "市場偏悲觀，投資者傾向避險多過追價。",
       "watch": "留意會唔會跌入極度恐慌，或者企穩回升返去中性。",
-      "data_time": "31/12/2026（每日一更）",
+      "data_time": "01/01/2027（每日一更）",
       "source_label": "TCGCharts Pokémon TCG Fear & Greed Index",
       "source_url": "https://tcgcharts.com/charts/fear-and-greed-index",
       "error": null

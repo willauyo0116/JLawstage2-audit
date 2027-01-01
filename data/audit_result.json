@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:06:05.486745+00:00",
+  "updated_at": "2027-01-01T22:03:58.883331+00:00",
   "source": "polygon_proxy_jlaw_v2",
   "major_indices": {
     "status": "BEAR",
@@ -28,7 +28,7 @@
         "symbol": ".IXIC",
         "name": "納斯達克綜合指數",
         "price": 24493.17,
-        "ma50": 24728.22,
+        "ma50": 24728.23,
         "vs_ma50_pct": -0.95,
         "ma200": 25369.68,
         "vs_ma200_pct": -3.45,
@@ -67,8 +67,8 @@
   },
   "market_breadth": {
     "ma200_pct": 21.4,
-    "above_ma200": 2234,
-    "total_ma200": 10448,
+    "above_ma200": 2232,
+    "total_ma200": 10444,
     "label": "弱",
     "ma50_pct": 19.9,
     "above_ma50": 2407,
@@ -78,11 +78,11 @@
     "net_hl": -846,
     "hl_note": "新低多過新高",
     "adv": 3171,
-    "dec": 9075,
+    "dec": 9074,
     "unch": 247,
     "ad_ratio": 0.35,
     "ad_note": "普跌",
-    "up_vol_pct": 34.8,
+    "up_vol_pct": 35.1,
     "data_date": "2026-12-31",
     "source": "Polygon Proxy 全美股普通股日線計算",
     "error": null
@@ -93,26 +93,19 @@
       "ticker": "C:GBPUSD",
       "name": "英鎊兌美元 GBP/USD",
       "decimals": 5,
-      "price": 1.26997,
-      "inverse": 0.78742,
+      "price": 1.2672,
+      "inverse": 0.78914,
       "base": "英鎊",
       "quote": "美元",
-      "ret_1d_pct": -0.25,
-      "ret_7d_pct": -0.81,
-      "ret_30d_pct": -2.19,
-      "ma50": 1.30331,
-      "vs_ma50_pct": -2.56,
+      "ret_1d_pct": -0.22,
+      "ret_7d_pct": -0.99,
+      "ret_30d_pct": -2.5,
+      "ma50": 1.30179,
+      "vs_ma50_pct": -2.66,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-30",
+      "data_date": "2026-12-31",
       "source": "Massive C:GBPUSD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-22",
-          "o": 1.33943,
-          "h": 1.3419,
-          "l": 1.3353,
-          "c": 1.3403
-        },
         {
           "d": "2026-10-23",
           "o": 1.34031,
@@ -525,6 +518,13 @@
           "h": 1.27384,
           "l": 1.2695,
           "c": 1.26997
+        },
+        {
+          "d": "2026-12-31",
+          "o": 1.27,
+          "h": 1.2728,
+          "l": 1.266,
+          "c": 1.2672
         }
       ],
       "error": null
@@ -534,26 +534,19 @@
       "ticker": "C:EURUSD",
       "name": "歐羅兌美元 EUR/USD",
       "decimals": 5,
-      "price": 1.05966,
-      "inverse": 0.9437,
+      "price": 1.05443,
+      "inverse": 0.94838,
       "base": "歐羅",
       "quote": "美元",
-      "ret_1d_pct": -0.29,
-      "ret_7d_pct": -1.06,
-      "ret_30d_pct": -2.07,
-      "ma50": 1.08886,
-      "vs_ma50_pct": -2.68,
+      "ret_1d_pct": -0.49,
+      "ret_7d_pct": -1.72,
+      "ret_30d_pct": -3.01,
+      "ma50": 1.08754,
+      "vs_ma50_pct": -3.04,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-30",
+      "data_date": "2026-12-31",
       "source": "Massive C:EURUSD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-22",
-          "o": 1.12337,
-          "h": 1.1256,
-          "l": 1.1188,
-          "c": 1.12209
-        },
         {
           "d": "2026-10-23",
           "o": 1.1221,
@@ -966,6 +959,13 @@
           "h": 1.0633,
           "l": 1.0594,
           "c": 1.05966
+        },
+        {
+          "d": "2026-12-31",
+          "o": 1.05968,
+          "h": 1.0611,
+          "l": 1.054,
+          "c": 1.05443
         }
       ],
       "error": null
@@ -975,26 +975,19 @@
       "ticker": "C:GBPHKD",
       "name": "英鎊兌港元 GBP/HKD",
       "decimals": 4,
-      "price": 9.959,
+      "price": 9.9385,
       "inverse": null,
       "base": "英鎊",
       "quote": "港元",
       "ret_1d_pct": -0.21,
-      "ret_7d_pct": -0.76,
-      "ret_30d_pct": -2.08,
-      "ma50": 10.2153,
-      "vs_ma50_pct": -2.51,
+      "ret_7d_pct": -0.96,
+      "ret_30d_pct": -2.4,
+      "ma50": 10.2032,
+      "vs_ma50_pct": -2.59,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-30",
+      "data_date": "2026-12-31",
       "source": "Massive C:GBPHKD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-22",
-          "o": 10.5094,
-          "h": 10.523,
-          "l": 10.464,
-          "c": 10.5018
-        },
         {
           "d": "2026-10-23",
           "o": 10.5034,
@@ -1407,6 +1400,13 @@
           "h": 9.99,
           "l": 9.9551,
           "c": 9.959
+        },
+        {
+          "d": "2026-12-31",
+          "o": 9.9591,
+          "h": 9.9826,
+          "l": 9.9288,
+          "c": 9.9385
         }
       ],
       "error": null
@@ -1416,26 +1416,19 @@
       "ticker": "C:EURHKD",
       "name": "歐羅兌港元 EUR/HKD",
       "decimals": 4,
-      "price": 8.3097,
+      "price": 8.2698,
       "inverse": null,
       "base": "歐羅",
       "quote": "港元",
-      "ret_1d_pct": -0.25,
-      "ret_7d_pct": -1.01,
-      "ret_30d_pct": -1.97,
-      "ma50": 8.5341,
-      "vs_ma50_pct": -2.63,
+      "ret_1d_pct": -0.48,
+      "ret_7d_pct": -1.67,
+      "ret_30d_pct": -2.9,
+      "ma50": 8.5236,
+      "vs_ma50_pct": -2.98,
       "trend": "短線偏弱：現價低過 MA50",
-      "data_date": "2026-12-30",
+      "data_date": "2026-12-31",
       "source": "Massive C:EURHKD 日線",
       "candles_60": [
-        {
-          "d": "2026-10-22",
-          "o": 8.8145,
-          "h": 8.8307,
-          "l": 8.767,
-          "c": 8.7932
-        },
         {
           "d": "2026-10-23",
           "o": 8.7927,
@@ -1840,7 +1833,7 @@
           "o": 8.3642,
           "h": 8.3791,
           "l": 8.3219,
-          "c": 8.3303
+          "c": 8.3307
         },
         {
           "d": "2026-12-30",
@@ -1848,6 +1841,13 @@
           "h": 8.3371,
           "l": 8.3056,
           "c": 8.3097
+        },
+        {
+          "d": "2026-12-31",
+          "o": 8.3093,
+          "h": 8.3222,
+          "l": 8.2659,
+          "c": 8.2698
         }
       ],
       "error": null
@@ -1857,15 +1857,15 @@
       "ticker": "DX-Y.NYB",
       "name": "美元指數 DXY",
       "decimals": 3,
-      "price": 107.475,
+      "price": 107.44,
       "inverse": null,
       "base": null,
       "quote": null,
-      "ret_1d_pct": 0.44,
-      "ret_7d_pct": 1.04,
-      "ret_30d_pct": 2.63,
-      "ma50": 104.089,
-      "vs_ma50_pct": 3.25,
+      "ret_1d_pct": 0.41,
+      "ret_7d_pct": 1.01,
+      "ret_30d_pct": 2.6,
+      "ma50": 104.088,
+      "vs_ma50_pct": 3.22,
       "trend": "短線偏強：現價高過 MA50",
       "data_date": "2026-12-31",
       "source": "Yahoo Finance DX-Y.NYB 日線",
@@ -2285,10 +2285,10 @@
         },
         {
           "d": "2026-12-31",
-          "o": 106.951,
-          "h": 107.506,
+          "o": 106.95,
+          "h": 107.51,
           "l": 106.71,
-          "c": 107.475
+          "c": 107.44
         }
       ],
       "error": null
@@ -2298,26 +2298,19 @@
       "ticker": "C:USDJPY",
       "name": "美元兌日圓 USD/JPY",
       "decimals": 3,
-      "price": 162.42,
+      "price": 162.864,
       "inverse": null,
       "base": "美元",
       "quote": "日圓",
-      "ret_1d_pct": -0.19,
-      "ret_7d_pct": 0.35,
-      "ret_30d_pct": 1.05,
-      "ma50": 160.343,
-      "vs_ma50_pct": 1.3,
+      "ret_1d_pct": 0.27,
+      "ret_7d_pct": 0.62,
+      "ret_30d_pct": 1.58,
+      "ma50": 160.431,
+      "vs_ma50_pct": 1.52,
       "trend": "短線偏強：現價高過 MA50",
-      "data_date": "2026-12-30",
+      "data_date": "2026-12-31",
       "source": "Massive C:USDJPY 日線",
       "candles_60": [
-        {
-          "d": "2026-10-22",
-          "o": 158.15,
-          "h": 158.251,
-          "l": 156.391,
-          "c": 156.543
-        },
         {
           "d": "2026-10-23",
           "o": 156.535,
@@ -2719,7 +2712,7 @@
         },
         {
           "d": "2026-12-29",
-          "o": 162.578,
+          "o": 162.59,
           "h": 162.856,
           "l": 162.546,
           "c": 162.723
@@ -2730,6 +2723,13 @@
           "h": 162.79,
           "l": 162.037,
           "c": 162.42
+        },
+        {
+          "d": "2026-12-31",
+          "o": 162.424,
+          "h": 162.9,
+          "l": 162.211,
+          "c": 162.864
         }
       ],
       "error": null
@@ -2757,7 +2757,7 @@
       "prev_low": 212.78,
       "prev_low_risk_pct": 1.43,
       "dryup_ratio": 0.58,
-      "vol_ratio_today": 1.52,
+      "vol_ratio_today": 1.55,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 0,
@@ -2765,7 +2765,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 8.72,
-      "avg_vol_50d": 8133951
+      "avg_vol_50d": 8139583
     },
     {
       "symbol": "RXO",
@@ -2796,7 +2796,7 @@
       "rs_rank": 97.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.56,
-      "avg_vol_50d": 3511184
+      "avg_vol_50d": 3511188
     },
     {
       "symbol": "ONC",
@@ -2819,7 +2819,7 @@
       "prev_low": 453.77,
       "prev_low_risk_pct": 0.89,
       "dryup_ratio": 0.5,
-      "vol_ratio_today": 0.59,
+      "vol_ratio_today": 0.6,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -2827,7 +2827,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.4,
-      "avg_vol_50d": 359115
+      "avg_vol_50d": 359198
     },
     {
       "symbol": "WCLD",
@@ -2858,7 +2858,7 @@
       "rs_rank": 93.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.41,
-      "avg_vol_50d": 393828
+      "avg_vol_50d": 393838
     },
     {
       "symbol": "IOT",
@@ -2889,7 +2889,7 @@
       "rs_rank": 92.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.43,
-      "avg_vol_50d": 4092755
+      "avg_vol_50d": 4092786
     },
     {
       "symbol": "BRZE",
@@ -2943,7 +2943,7 @@
       "prev_low": 368.0,
       "prev_low_risk_pct": 2.79,
       "dryup_ratio": 0.66,
-      "vol_ratio_today": 0.68,
+      "vol_ratio_today": 0.72,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -2951,7 +2951,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 17.98,
-      "avg_vol_50d": 2832190
+      "avg_vol_50d": 2834606
     },
     {
       "symbol": "ZIM",
@@ -2982,7 +2982,7 @@
       "rs_rank": 95.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.2,
-      "avg_vol_50d": 1395493
+      "avg_vol_50d": 1395576
     },
     {
       "symbol": "CHT",
@@ -3010,7 +3010,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 92.4,
+      "rs_rank": 92.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.41,
       "avg_vol_50d": 183864
@@ -3106,7 +3106,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.38,
-      "avg_vol_50d": 822001
+      "avg_vol_50d": 822002
     }
   ],
   "pre_breakout_watch": [
@@ -3139,7 +3139,7 @@
       "rs_rank": 91.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.17,
-      "avg_vol_50d": 535758
+      "avg_vol_50d": 535763
     },
     {
       "symbol": "SGRY",
@@ -3170,7 +3170,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.75,
-      "avg_vol_50d": 4026439
+      "avg_vol_50d": 4026450
     },
     {
       "symbol": "DGX",
@@ -3232,7 +3232,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.91,
-      "avg_vol_50d": 1112833
+      "avg_vol_50d": 1112835
     },
     {
       "symbol": "TMO",
@@ -3255,7 +3255,7 @@
       "prev_low": 721.39,
       "prev_low_risk_pct": -0.14,
       "dryup_ratio": 0.49,
-      "vol_ratio_today": 0.56,
+      "vol_ratio_today": 0.57,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -3263,7 +3263,7 @@
       "rs_rank": 93.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.6,
-      "avg_vol_50d": 1875733
+      "avg_vol_50d": 1875908
     },
     {
       "symbol": "NDAQ",
@@ -3285,8 +3285,8 @@
       "risk_pct": 0.63,
       "prev_low": 114.83,
       "prev_low_risk_pct": -0.21,
-      "dryup_ratio": 0.55,
-      "vol_ratio_today": 0.46,
+      "dryup_ratio": 0.54,
+      "vol_ratio_today": 0.48,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -3294,7 +3294,7 @@
       "rs_rank": 94.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.82,
-      "avg_vol_50d": 3529614
+      "avg_vol_50d": 3530592
     },
     {
       "symbol": "SHEL",
@@ -3325,7 +3325,7 @@
       "rs_rank": 89.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.24,
-      "avg_vol_50d": 4467172
+      "avg_vol_50d": 4467179
     },
     {
       "symbol": "PLMR",
@@ -3356,7 +3356,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.4,
-      "avg_vol_50d": 281749
+      "avg_vol_50d": 281750
     },
     {
       "symbol": "MCK",
@@ -3387,7 +3387,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.54,
-      "avg_vol_50d": 679995
+      "avg_vol_50d": 679891
     },
     {
       "symbol": "DHR",
@@ -3418,7 +3418,7 @@
       "rs_rank": 88.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.66,
-      "avg_vol_50d": 3297842
+      "avg_vol_50d": 3297850
     },
     {
       "symbol": "CAH",
@@ -3449,7 +3449,7 @@
       "rs_rank": 93.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.86,
-      "avg_vol_50d": 1801061
+      "avg_vol_50d": 1801062
     },
     {
       "symbol": "EXLS",
@@ -3511,7 +3511,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.91,
-      "avg_vol_50d": 4072382
+      "avg_vol_50d": 4072469
     },
     {
       "symbol": "IDXX",
@@ -3542,7 +3542,7 @@
       "rs_rank": 94.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.79,
-      "avg_vol_50d": 555602
+      "avg_vol_50d": 555603
     },
     {
       "symbol": "MEDP",
@@ -3635,7 +3635,7 @@
       "rs_rank": 89.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.98,
-      "avg_vol_50d": 44150052
+      "avg_vol_50d": 44151253
     },
     {
       "symbol": "CRL",
@@ -3666,7 +3666,7 @@
       "rs_rank": 97.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.54,
-      "avg_vol_50d": 991146
+      "avg_vol_50d": 991147
     },
     {
       "symbol": "GRMN",
@@ -3697,7 +3697,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.15,
-      "avg_vol_50d": 789759
+      "avg_vol_50d": 789760
     },
     {
       "symbol": "SKWD",
@@ -3759,7 +3759,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.18,
-      "avg_vol_50d": 1059803
+      "avg_vol_50d": 1059806
     },
     {
       "symbol": "COP",
@@ -3782,7 +3782,7 @@
       "prev_low": 138.17,
       "prev_low_risk_pct": 0.9,
       "dryup_ratio": 0.52,
-      "vol_ratio_today": 1.07,
+      "vol_ratio_today": 1.08,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -3790,7 +3790,7 @@
       "rs_rank": 92.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.63,
-      "avg_vol_50d": 6874071
+      "avg_vol_50d": 6876193
     },
     {
       "symbol": "CDW",
@@ -3821,7 +3821,7 @@
       "rs_rank": 96.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.29,
-      "avg_vol_50d": 1399663
+      "avg_vol_50d": 1399664
     },
     {
       "symbol": "NVRI",
@@ -3914,7 +3914,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.3,
-      "avg_vol_50d": 1563356
+      "avg_vol_50d": 1563361
     },
     {
       "symbol": "SKYY",
@@ -3937,7 +3937,7 @@
       "prev_low": 162.94,
       "prev_low_risk_pct": -0.38,
       "dryup_ratio": 0.7,
-      "vol_ratio_today": 0.34,
+      "vol_ratio_today": 0.35,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -3945,7 +3945,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.67,
-      "avg_vol_50d": 292663
+      "avg_vol_50d": 292681
     },
     {
       "symbol": "PRG",
@@ -3968,7 +3968,7 @@
       "prev_low": 45.73,
       "prev_low_risk_pct": 0.5,
       "dryup_ratio": 0.54,
-      "vol_ratio_today": 0.66,
+      "vol_ratio_today": 0.67,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -3976,7 +3976,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.71,
-      "avg_vol_50d": 655833
+      "avg_vol_50d": 655970
     },
     {
       "symbol": "GKOS",
@@ -4030,7 +4030,7 @@
       "prev_low": 439.88,
       "prev_low_risk_pct": -0.06,
       "dryup_ratio": 0.46,
-      "vol_ratio_today": 0.25,
+      "vol_ratio_today": 0.26,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -4038,7 +4038,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 1462938
+      "avg_vol_50d": 1463158
     },
     {
       "symbol": "HQY",
@@ -4100,7 +4100,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.06,
-      "avg_vol_50d": 1713555
+      "avg_vol_50d": 1713558
     },
     {
       "symbol": "XERS",
@@ -4131,7 +4131,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.69,
-      "avg_vol_50d": 2792889
+      "avg_vol_50d": 2792893
     },
     {
       "symbol": "PUBM",
@@ -4162,7 +4162,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.96,
-      "avg_vol_50d": 688634
+      "avg_vol_50d": 688635
     },
     {
       "symbol": "COKE",
@@ -4185,7 +4185,7 @@
       "prev_low": 230.06,
       "prev_low_risk_pct": 0.8,
       "dryup_ratio": 0.64,
-      "vol_ratio_today": 0.45,
+      "vol_ratio_today": 0.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -4193,7 +4193,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.04,
-      "avg_vol_50d": 539460
+      "avg_vol_50d": 539858
     },
     {
       "symbol": "VRSN",
@@ -4216,7 +4216,7 @@
       "prev_low": 349.75,
       "prev_low_risk_pct": 0.07,
       "dryup_ratio": 0.42,
-      "vol_ratio_today": 0.4,
+      "vol_ratio_today": 0.41,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -4224,7 +4224,7 @@
       "rs_rank": 95.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.37,
-      "avg_vol_50d": 970054
+      "avg_vol_50d": 970137
     },
     {
       "symbol": "AXGN",
@@ -4255,7 +4255,7 @@
       "rs_rank": 98.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.66,
-      "avg_vol_50d": 1634035
+      "avg_vol_50d": 1634048
     },
     {
       "symbol": "DUOL",
@@ -4286,7 +4286,7 @@
       "rs_rank": 94.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.92,
-      "avg_vol_50d": 1242201
+      "avg_vol_50d": 1242220
     },
     {
       "symbol": "RYTM",
@@ -4379,7 +4379,7 @@
       "rs_rank": 93.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.4,
-      "avg_vol_50d": 921372
+      "avg_vol_50d": 921378
     },
     {
       "symbol": "CRTO",
@@ -4410,7 +4410,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.67,
-      "avg_vol_50d": 1504036
+      "avg_vol_50d": 1504037
     },
     {
       "symbol": "GSAT",
@@ -4441,7 +4441,7 @@
       "rs_rank": 91.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.52,
-      "avg_vol_50d": 879159
+      "avg_vol_50d": 879168
     },
     {
       "symbol": "RELX",
@@ -4469,10 +4469,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 93.1,
+      "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.65,
-      "avg_vol_50d": 1929084
+      "avg_vol_50d": 1929087
     },
     {
       "symbol": "RACE",
@@ -4503,7 +4503,7 @@
       "rs_rank": 85.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.58,
-      "avg_vol_50d": 421310
+      "avg_vol_50d": 421341
     },
     {
       "symbol": "LH",
@@ -4627,7 +4627,7 @@
       "rs_rank": 92.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.93,
-      "avg_vol_50d": 277688
+      "avg_vol_50d": 277689
     },
     {
       "symbol": "ADP",
@@ -4658,7 +4658,7 @@
       "rs_rank": 94.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.89,
-      "avg_vol_50d": 2241654
+      "avg_vol_50d": 2241656
     },
     {
       "symbol": "FWONK",
@@ -4720,7 +4720,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.2,
-      "avg_vol_50d": 1808818
+      "avg_vol_50d": 1808854
     },
     {
       "symbol": "SIGI",
@@ -4782,7 +4782,7 @@
       "rs_rank": 95.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.42,
-      "avg_vol_50d": 358244
+      "avg_vol_50d": 358245
     },
     {
       "symbol": "VREX",
@@ -4875,7 +4875,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.58,
-      "avg_vol_50d": 1696546
+      "avg_vol_50d": 1696547
     },
     {
       "symbol": "A",
@@ -4906,7 +4906,7 @@
       "rs_rank": 94.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.51,
-      "avg_vol_50d": 1867121
+      "avg_vol_50d": 1866449
     },
     {
       "symbol": "WAT",
@@ -4937,7 +4937,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.03,
-      "avg_vol_50d": 863295
+      "avg_vol_50d": 863215
     },
     {
       "symbol": "GIB",
@@ -4960,15 +4960,15 @@
       "prev_low": 86.19,
       "prev_low_risk_pct": -0.49,
       "dryup_ratio": 0.51,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 90.2,
+      "rs_rank": 90.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.91,
-      "avg_vol_50d": 457327
+      "avg_vol_50d": 457923
     },
     {
       "symbol": "TAK",
@@ -4999,7 +4999,7 @@
       "rs_rank": 93.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.15,
-      "avg_vol_50d": 3211071
+      "avg_vol_50d": 3211172
     },
     {
       "symbol": "MO",
@@ -5022,7 +5022,7 @@
       "prev_low": 77.1,
       "prev_low_risk_pct": -0.64,
       "dryup_ratio": 0.62,
-      "vol_ratio_today": 0.64,
+      "vol_ratio_today": 0.71,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -5030,7 +5030,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.61,
-      "avg_vol_50d": 7821478
+      "avg_vol_50d": 7832826
     },
     {
       "symbol": "EW",
@@ -5084,7 +5084,7 @@
       "prev_low": 88.18,
       "prev_low_risk_pct": 0.19,
       "dryup_ratio": 0.51,
-      "vol_ratio_today": 0.67,
+      "vol_ratio_today": 0.68,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -5092,7 +5092,7 @@
       "rs_rank": 88.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.17,
-      "avg_vol_50d": 1087876
+      "avg_vol_50d": 1088176
     },
     {
       "symbol": "PCTY",
@@ -5154,7 +5154,7 @@
       "rs_rank": 91.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.76,
-      "avg_vol_50d": 709501
+      "avg_vol_50d": 709503
     },
     {
       "symbol": "NOMD",
@@ -5185,7 +5185,7 @@
       "rs_rank": 85.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.26,
-      "avg_vol_50d": 934374
+      "avg_vol_50d": 934377
     },
     {
       "symbol": "MMM",
@@ -5216,7 +5216,7 @@
       "rs_rank": 90.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.69,
-      "avg_vol_50d": 3300727
+      "avg_vol_50d": 3300544
     },
     {
       "symbol": "RVTY",
@@ -5269,8 +5269,8 @@
       "risk_pct": 1.48,
       "prev_low": 263.01,
       "prev_low_risk_pct": -0.35,
-      "dryup_ratio": 0.67,
-      "vol_ratio_today": 0.43,
+      "dryup_ratio": 0.66,
+      "vol_ratio_today": 0.47,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -5278,7 +5278,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.77,
-      "avg_vol_50d": 1636299
+      "avg_vol_50d": 1636102
     },
     {
       "symbol": "GRDN",
@@ -5340,7 +5340,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 745072
+      "avg_vol_50d": 745112
     },
     {
       "symbol": "IBEX",
@@ -5402,7 +5402,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.61,
-      "avg_vol_50d": 1884541
+      "avg_vol_50d": 1884542
     },
     {
       "symbol": "ICLR",
@@ -5433,7 +5433,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.36,
-      "avg_vol_50d": 923486
+      "avg_vol_50d": 923487
     },
     {
       "symbol": "PCOR",
@@ -5456,7 +5456,7 @@
       "prev_low": 75.06,
       "prev_low_risk_pct": 0.44,
       "dryup_ratio": 0.53,
-      "vol_ratio_today": 0.54,
+      "vol_ratio_today": 0.55,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -5464,7 +5464,7 @@
       "rs_rank": 96.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.11,
-      "avg_vol_50d": 2682086
+      "avg_vol_50d": 2682902
     },
     {
       "symbol": "BAH",
@@ -5495,7 +5495,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.37,
-      "avg_vol_50d": 2264514
+      "avg_vol_50d": 2264519
     },
     {
       "symbol": "PAYC",
@@ -5517,7 +5517,7 @@
       "risk_pct": 3.41,
       "prev_low": 250.72,
       "prev_low_risk_pct": 0.19,
-      "dryup_ratio": 0.46,
+      "dryup_ratio": 0.44,
       "vol_ratio_today": 0.55,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -5526,7 +5526,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.73,
-      "avg_vol_50d": 850959
+      "avg_vol_50d": 849739
     },
     {
       "symbol": "CBLL",
@@ -5588,7 +5588,7 @@
       "rs_rank": 97.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.81,
-      "avg_vol_50d": 2629170
+      "avg_vol_50d": 2629181
     },
     {
       "symbol": "FOXA",
@@ -5619,7 +5619,7 @@
       "rs_rank": 91.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.72,
-      "avg_vol_50d": 7194837
+      "avg_vol_50d": 7194851
     },
     {
       "symbol": "PBA",
@@ -5641,16 +5641,16 @@
       "risk_pct": 0.2,
       "prev_low": 52.62,
       "prev_low_risk_pct": -0.76,
-      "dryup_ratio": 0.66,
-      "vol_ratio_today": 0.86,
+      "dryup_ratio": 0.65,
+      "vol_ratio_today": 0.91,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 91.8,
+      "rs_rank": 91.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.93,
-      "avg_vol_50d": 927104
+      "avg_vol_50d": 928108
     },
     {
       "symbol": "KNSL",
@@ -5681,7 +5681,7 @@
       "rs_rank": 89.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.95,
-      "avg_vol_50d": 234766
+      "avg_vol_50d": 234767
     },
     {
       "symbol": "CPAY",
@@ -5743,7 +5743,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.48,
-      "avg_vol_50d": 800139
+      "avg_vol_50d": 800043
     },
     {
       "symbol": "GDDY",
@@ -5805,7 +5805,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 24.84,
-      "avg_vol_50d": 1691655
+      "avg_vol_50d": 1691791
     },
     {
       "symbol": "DAC",
@@ -5858,7 +5858,7 @@
       "risk_pct": 3.28,
       "prev_low": 258.02,
       "prev_low_risk_pct": 0.87,
-      "dryup_ratio": 0.45,
+      "dryup_ratio": 0.44,
       "vol_ratio_today": 0.57,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -5867,7 +5867,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.06,
-      "avg_vol_50d": 3251957
+      "avg_vol_50d": 3252147
     },
     {
       "symbol": "CLOU",
@@ -5926,10 +5926,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.3,
+      "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 15.99,
-      "avg_vol_50d": 1917823
+      "avg_vol_50d": 1917825
     },
     {
       "symbol": "BILL",
@@ -5988,7 +5988,7 @@
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 92.8,
+      "rs_rank": 92.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.34,
       "avg_vol_50d": 126808
@@ -6022,7 +6022,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.06,
-      "avg_vol_50d": 1482222
+      "avg_vol_50d": 1482269
     },
     {
       "symbol": "EXPD",
@@ -6084,7 +6084,7 @@
       "rs_rank": 89.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.7,
-      "avg_vol_50d": 1485466
+      "avg_vol_50d": 1485468
     },
     {
       "symbol": "FOX",
@@ -6106,8 +6106,8 @@
       "risk_pct": 0.48,
       "prev_low": 65.9,
       "prev_low_risk_pct": -0.52,
-      "dryup_ratio": 0.77,
-      "vol_ratio_today": 2.59,
+      "dryup_ratio": 0.74,
+      "vol_ratio_today": 2.73,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 0,
@@ -6115,7 +6115,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.84,
-      "avg_vol_50d": 1120976
+      "avg_vol_50d": 1120990
     },
     {
       "symbol": "ABBV",
@@ -6146,7 +6146,7 @@
       "rs_rank": 91.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.03,
-      "avg_vol_50d": 5371581
+      "avg_vol_50d": 5371404
     },
     {
       "symbol": "AMGN",
@@ -6169,7 +6169,7 @@
       "prev_low": 472.11,
       "prev_low_risk_pct": -0.38,
       "dryup_ratio": 0.54,
-      "vol_ratio_today": 0.62,
+      "vol_ratio_today": 0.63,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -6177,7 +6177,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.73,
-      "avg_vol_50d": 2706469
+      "avg_vol_50d": 2706599
     },
     {
       "symbol": "SPOT",
@@ -6200,7 +6200,7 @@
       "prev_low": 617.21,
       "prev_low_risk_pct": 1.09,
       "dryup_ratio": 0.43,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -6208,7 +6208,7 @@
       "rs_rank": 93.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.09,
-      "avg_vol_50d": 1443295
+      "avg_vol_50d": 1445076
     },
     {
       "symbol": "OMC",
@@ -6239,7 +6239,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.02,
-      "avg_vol_50d": 3000098
+      "avg_vol_50d": 3000100
     },
     {
       "symbol": "G",
@@ -6301,7 +6301,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.94,
-      "avg_vol_50d": 1035368
+      "avg_vol_50d": 1035369
     },
     {
       "symbol": "LNG",
@@ -6332,7 +6332,7 @@
       "rs_rank": 93.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.73,
-      "avg_vol_50d": 3339396
+      "avg_vol_50d": 3339406
     },
     {
       "symbol": "HMC",
@@ -6363,7 +6363,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.74,
-      "avg_vol_50d": 705950
+      "avg_vol_50d": 705959
     },
     {
       "symbol": "IBB",
@@ -6394,7 +6394,7 @@
       "rs_rank": 89.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.55,
-      "avg_vol_50d": 2039475
+      "avg_vol_50d": 2039504
     },
     {
       "symbol": "RYAN",
@@ -6425,7 +6425,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 12.25,
-      "avg_vol_50d": 1769527
+      "avg_vol_50d": 1769052
     },
     {
       "symbol": "WMG",
@@ -6456,7 +6456,7 @@
       "rs_rank": 92.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.91,
-      "avg_vol_50d": 1844009
+      "avg_vol_50d": 1844014
     },
     {
       "symbol": "BIIB",
@@ -6487,7 +6487,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.62,
-      "avg_vol_50d": 1311974
+      "avg_vol_50d": 1311976
     },
     {
       "symbol": "GH",
@@ -6518,7 +6518,7 @@
       "rs_rank": 95.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.73,
-      "avg_vol_50d": 1981904
+      "avg_vol_50d": 1981912
     },
     {
       "symbol": "LIVN",
@@ -6611,7 +6611,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.47,
-      "avg_vol_50d": 2708043
+      "avg_vol_50d": 2708062
     },
     {
       "symbol": "HCSG",
@@ -6634,7 +6634,7 @@
       "prev_low": 26.42,
       "prev_low_risk_pct": -1.73,
       "dryup_ratio": 0.74,
-      "vol_ratio_today": 1.15,
+      "vol_ratio_today": 1.16,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -6642,7 +6642,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.99,
-      "avg_vol_50d": 629502
+      "avg_vol_50d": 629550
     },
     {
       "symbol": "PRCH",
@@ -6673,7 +6673,7 @@
       "rs_rank": 98.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.43,
-      "avg_vol_50d": 1735741
+      "avg_vol_50d": 1735742
     },
     {
       "symbol": "VIA",
@@ -6704,7 +6704,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.99,
-      "avg_vol_50d": 849526
+      "avg_vol_50d": 849530
     },
     {
       "symbol": "TGTX",
@@ -6726,7 +6726,7 @@
       "risk_pct": 4.19,
       "prev_low": 62.6,
       "prev_low_risk_pct": 3.71,
-      "dryup_ratio": 0.61,
+      "dryup_ratio": 0.6,
       "vol_ratio_today": 0.65,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -6735,7 +6735,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.34,
-      "avg_vol_50d": 2378418
+      "avg_vol_50d": 2378107
     },
     {
       "symbol": "PLUS",
@@ -6766,7 +6766,7 @@
       "rs_rank": 93.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.76,
-      "avg_vol_50d": 231216
+      "avg_vol_50d": 231226
     },
     {
       "symbol": "SLAB",
@@ -6819,8 +6819,8 @@
       "risk_pct": 0.17,
       "prev_low": 15.34,
       "prev_low_risk_pct": -0.33,
-      "dryup_ratio": 1.02,
-      "vol_ratio_today": 0.45,
+      "dryup_ratio": 1.01,
+      "vol_ratio_today": 0.53,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -6828,7 +6828,7 @@
       "rs_rank": 91.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.52,
-      "avg_vol_50d": 1682913
+      "avg_vol_50d": 1685525
     },
     {
       "symbol": "CRAI",
@@ -6859,7 +6859,7 @@
       "rs_rank": 95.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.9,
-      "avg_vol_50d": 109885
+      "avg_vol_50d": 109886
     },
     {
       "symbol": "USPH",
@@ -6952,7 +6952,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.61,
-      "avg_vol_50d": 21568910
+      "avg_vol_50d": 21571451
     },
     {
       "symbol": "HSHP",
@@ -6975,7 +6975,7 @@
       "prev_low": 17.63,
       "prev_low_risk_pct": 0.28,
       "dryup_ratio": 0.63,
-      "vol_ratio_today": 0.42,
+      "vol_ratio_today": 0.45,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -6983,7 +6983,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.57,
-      "avg_vol_50d": 356176
+      "avg_vol_50d": 356426
     },
     {
       "symbol": "CHKP",
@@ -7014,7 +7014,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.46,
-      "avg_vol_50d": 1475192
+      "avg_vol_50d": 1475200
     },
     {
       "symbol": "PANW",
@@ -7045,7 +7045,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.05,
-      "avg_vol_50d": 7692803
+      "avg_vol_50d": 7693177
     },
     {
       "symbol": "RCEL",
@@ -7076,7 +7076,7 @@
       "rs_rank": 98.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.58,
-      "avg_vol_50d": 617286
+      "avg_vol_50d": 617287
     },
     {
       "symbol": "ASC",
@@ -7107,7 +7107,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.16,
-      "avg_vol_50d": 670926
+      "avg_vol_50d": 670937
     },
     {
       "symbol": "SAIL",
@@ -7138,7 +7138,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 6089688
+      "avg_vol_50d": 6090272
     },
     {
       "symbol": "ZS",
@@ -7169,7 +7169,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.96,
-      "avg_vol_50d": 2861036
+      "avg_vol_50d": 2860985
     },
     {
       "symbol": "NET",
@@ -7200,7 +7200,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.14,
-      "avg_vol_50d": 4815711
+      "avg_vol_50d": 4815803
     },
     {
       "symbol": "CRWD",
@@ -7231,7 +7231,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.07,
-      "avg_vol_50d": 10934371
+      "avg_vol_50d": 10934811
     },
     {
       "symbol": "INSW",
@@ -7262,7 +7262,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.74,
-      "avg_vol_50d": 716594
+      "avg_vol_50d": 716622
     },
     {
       "symbol": "AMPL",
@@ -7293,7 +7293,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.04,
-      "avg_vol_50d": 1962550
+      "avg_vol_50d": 1962551
     },
     {
       "symbol": "DIN",
@@ -7316,7 +7316,7 @@
       "prev_low": 37.24,
       "prev_low_risk_pct": -1.22,
       "dryup_ratio": 0.36,
-      "vol_ratio_today": 0.3,
+      "vol_ratio_today": 0.33,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -7324,7 +7324,7 @@
       "rs_rank": 92.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.28,
-      "avg_vol_50d": 441352
+      "avg_vol_50d": 441611
     },
     {
       "symbol": "GTLB",
@@ -7355,7 +7355,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.06,
-      "avg_vol_50d": 3291361
+      "avg_vol_50d": 3291374
     },
     {
       "symbol": "OGN",
@@ -7440,7 +7440,7 @@
       "prev_low": 196.36,
       "prev_low_risk_pct": -0.07,
       "dryup_ratio": 0.47,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -7448,7 +7448,7 @@
       "rs_rank": 91.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 12.93,
-      "avg_vol_50d": 1199530
+      "avg_vol_50d": 1201193
     },
     {
       "symbol": "PAYX",
@@ -7479,7 +7479,7 @@
       "rs_rank": 87.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.02,
-      "avg_vol_50d": 2656645
+      "avg_vol_50d": 2656647
     },
     {
       "symbol": "DRI",
@@ -7541,7 +7541,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.12,
-      "avg_vol_50d": 590625
+      "avg_vol_50d": 590626
     },
     {
       "symbol": "BH",
@@ -7572,7 +7572,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 12.14,
-      "avg_vol_50d": 63298
+      "avg_vol_50d": 63299
     },
     {
       "symbol": "TK",
@@ -7626,7 +7626,7 @@
       "prev_low": 26.31,
       "prev_low_risk_pct": 2.48,
       "dryup_ratio": 1.09,
-      "vol_ratio_today": 0.64,
+      "vol_ratio_today": 0.66,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -7634,7 +7634,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 3614095
+      "avg_vol_50d": 3615806
     },
     {
       "symbol": "VRNS",
@@ -7781,7 +7781,7 @@
       "prev_low": 50.04,
       "prev_low_risk_pct": -0.06,
       "dryup_ratio": 1.39,
-      "vol_ratio_today": 1.53,
+      "vol_ratio_today": 1.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -7789,7 +7789,7 @@
       "rs_rank": 89.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.32,
-      "avg_vol_50d": 866075
+      "avg_vol_50d": 865900
     },
     {
       "symbol": "BEKE",
@@ -7820,7 +7820,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.84,
-      "avg_vol_50d": 4811087
+      "avg_vol_50d": 4811090
     },
     {
       "symbol": "NAVN",
@@ -7851,7 +7851,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.73,
-      "avg_vol_50d": 3318933
+      "avg_vol_50d": 3319021
     },
     {
       "symbol": "LPG",
@@ -7913,7 +7913,7 @@
       "rs_rank": 91.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 12.12,
-      "avg_vol_50d": 768749
+      "avg_vol_50d": 768752
     },
     {
       "symbol": "TEN",
@@ -7967,7 +7967,7 @@
       "prev_low": 53.99,
       "prev_low_risk_pct": 1.6,
       "dryup_ratio": 0.44,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -7975,7 +7975,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 17.24,
-      "avg_vol_50d": 6401698
+      "avg_vol_50d": 6403994
     },
     {
       "symbol": "TNK",
@@ -7997,7 +7997,7 @@
       "risk_pct": 5.34,
       "prev_low": 98.22,
       "prev_low_risk_pct": 0.64,
-      "dryup_ratio": 0.59,
+      "dryup_ratio": 0.57,
       "vol_ratio_today": 0.45,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -8006,7 +8006,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.66,
-      "avg_vol_50d": 383515
+      "avg_vol_50d": 382697
     },
     {
       "symbol": "VERX",
@@ -8130,7 +8130,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.77,
-      "avg_vol_50d": 2898903
+      "avg_vol_50d": 2899263
     },
     {
       "symbol": "CMBT",
@@ -8161,7 +8161,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.62,
-      "avg_vol_50d": 977097
+      "avg_vol_50d": 977101
     },
     {
       "symbol": "TRMD",
@@ -8192,7 +8192,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.11,
-      "avg_vol_50d": 1087981
+      "avg_vol_50d": 1087983
     },
     {
       "symbol": "SGHT",
@@ -8223,7 +8223,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.27,
-      "avg_vol_50d": 511999
+      "avg_vol_50d": 512001
     },
     {
       "symbol": "GCT",
@@ -8254,7 +8254,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.77,
-      "avg_vol_50d": 590128
+      "avg_vol_50d": 590145
     },
     {
       "symbol": "EXTR",
@@ -8285,7 +8285,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.71,
-      "avg_vol_50d": 1750886
+      "avg_vol_50d": 1750887
     },
     {
       "symbol": "ATEN",
@@ -8316,7 +8316,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.27,
-      "avg_vol_50d": 1605383
+      "avg_vol_50d": 1605396
     },
     {
       "symbol": "CLMB",
@@ -8401,7 +8401,7 @@
       "prev_low": 159.1,
       "prev_low_risk_pct": 0.59,
       "dryup_ratio": 1.25,
-      "vol_ratio_today": 1.48,
+      "vol_ratio_today": 1.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 2,
@@ -8409,7 +8409,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.85,
-      "avg_vol_50d": 677102
+      "avg_vol_50d": 677189
     }
   ],
   "power_play_scan": [
@@ -8466,7 +8466,7 @@
       "prev_low": 212.78,
       "prev_low_risk_pct": 1.43,
       "dryup_ratio": 0.58,
-      "vol_ratio_today": 1.52,
+      "vol_ratio_today": 1.55,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 0,
@@ -8474,7 +8474,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 8.72,
-      "avg_vol_50d": 8133951
+      "avg_vol_50d": 8139583
     },
     {
       "symbol": "RXO",
@@ -8505,7 +8505,7 @@
       "rs_rank": 97.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.56,
-      "avg_vol_50d": 3511184
+      "avg_vol_50d": 3511188
     },
     {
       "symbol": "ONC",
@@ -8528,7 +8528,7 @@
       "prev_low": 453.77,
       "prev_low_risk_pct": 0.89,
       "dryup_ratio": 0.5,
-      "vol_ratio_today": 0.59,
+      "vol_ratio_today": 0.6,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -8536,7 +8536,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.4,
-      "avg_vol_50d": 359115
+      "avg_vol_50d": 359198
     },
     {
       "symbol": "WCLD",
@@ -8567,7 +8567,7 @@
       "rs_rank": 93.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.41,
-      "avg_vol_50d": 393828
+      "avg_vol_50d": 393838
     },
     {
       "symbol": "IOT",
@@ -8598,7 +8598,7 @@
       "rs_rank": 92.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.43,
-      "avg_vol_50d": 4092755
+      "avg_vol_50d": 4092786
     },
     {
       "symbol": "BRZE",
@@ -8652,7 +8652,7 @@
       "prev_low": 368.0,
       "prev_low_risk_pct": 2.79,
       "dryup_ratio": 0.66,
-      "vol_ratio_today": 0.68,
+      "vol_ratio_today": 0.72,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -8660,7 +8660,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 17.98,
-      "avg_vol_50d": 2832190
+      "avg_vol_50d": 2834606
     },
     {
       "symbol": "ZIM",
@@ -8691,7 +8691,7 @@
       "rs_rank": 95.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.2,
-      "avg_vol_50d": 1395493
+      "avg_vol_50d": 1395576
     },
     {
       "symbol": "CHT",
@@ -8719,7 +8719,7 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 92.4,
+      "rs_rank": 92.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.41,
       "avg_vol_50d": 183864
@@ -8815,7 +8815,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.38,
-      "avg_vol_50d": 822001
+      "avg_vol_50d": 822002
     },
     {
       "symbol": "RSPH",
@@ -8846,7 +8846,7 @@
       "rs_rank": 91.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.17,
-      "avg_vol_50d": 535758
+      "avg_vol_50d": 535763
     },
     {
       "symbol": "SGRY",
@@ -8877,7 +8877,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 0.75,
-      "avg_vol_50d": 4026439
+      "avg_vol_50d": 4026450
     },
     {
       "symbol": "DGX",
@@ -8939,7 +8939,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.91,
-      "avg_vol_50d": 1112833
+      "avg_vol_50d": 1112835
     },
     {
       "symbol": "TMO",
@@ -8962,7 +8962,7 @@
       "prev_low": 721.39,
       "prev_low_risk_pct": -0.14,
       "dryup_ratio": 0.49,
-      "vol_ratio_today": 0.56,
+      "vol_ratio_today": 0.57,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -8970,7 +8970,7 @@
       "rs_rank": 93.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.6,
-      "avg_vol_50d": 1875733
+      "avg_vol_50d": 1875908
     },
     {
       "symbol": "NDAQ",
@@ -8992,8 +8992,8 @@
       "risk_pct": 0.63,
       "prev_low": 114.83,
       "prev_low_risk_pct": -0.21,
-      "dryup_ratio": 0.55,
-      "vol_ratio_today": 0.46,
+      "dryup_ratio": 0.54,
+      "vol_ratio_today": 0.48,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9001,7 +9001,7 @@
       "rs_rank": 94.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.82,
-      "avg_vol_50d": 3529614
+      "avg_vol_50d": 3530592
     },
     {
       "symbol": "SHEL",
@@ -9032,7 +9032,7 @@
       "rs_rank": 89.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.24,
-      "avg_vol_50d": 4467172
+      "avg_vol_50d": 4467179
     },
     {
       "symbol": "PLMR",
@@ -9063,7 +9063,7 @@
       "rs_rank": 95.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.4,
-      "avg_vol_50d": 281749
+      "avg_vol_50d": 281750
     },
     {
       "symbol": "MCK",
@@ -9094,7 +9094,7 @@
       "rs_rank": 94.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.54,
-      "avg_vol_50d": 679995
+      "avg_vol_50d": 679891
     },
     {
       "symbol": "DHR",
@@ -9125,7 +9125,7 @@
       "rs_rank": 88.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.66,
-      "avg_vol_50d": 3297842
+      "avg_vol_50d": 3297850
     },
     {
       "symbol": "CAH",
@@ -9156,7 +9156,7 @@
       "rs_rank": 93.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.86,
-      "avg_vol_50d": 1801061
+      "avg_vol_50d": 1801062
     },
     {
       "symbol": "EXLS",
@@ -9218,7 +9218,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.91,
-      "avg_vol_50d": 4072382
+      "avg_vol_50d": 4072469
     },
     {
       "symbol": "IDXX",
@@ -9249,7 +9249,7 @@
       "rs_rank": 94.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.79,
-      "avg_vol_50d": 555602
+      "avg_vol_50d": 555603
     },
     {
       "symbol": "MEDP",
@@ -9342,7 +9342,7 @@
       "rs_rank": 89.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.98,
-      "avg_vol_50d": 44150052
+      "avg_vol_50d": 44151253
     },
     {
       "symbol": "CRL",
@@ -9373,7 +9373,7 @@
       "rs_rank": 97.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.54,
-      "avg_vol_50d": 991146
+      "avg_vol_50d": 991147
     },
     {
       "symbol": "GRMN",
@@ -9404,7 +9404,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.15,
-      "avg_vol_50d": 789759
+      "avg_vol_50d": 789760
     },
     {
       "symbol": "SKWD",
@@ -9466,7 +9466,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.18,
-      "avg_vol_50d": 1059803
+      "avg_vol_50d": 1059806
     },
     {
       "symbol": "COP",
@@ -9489,7 +9489,7 @@
       "prev_low": 138.17,
       "prev_low_risk_pct": 0.9,
       "dryup_ratio": 0.52,
-      "vol_ratio_today": 1.07,
+      "vol_ratio_today": 1.08,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9497,7 +9497,7 @@
       "rs_rank": 92.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.63,
-      "avg_vol_50d": 6874071
+      "avg_vol_50d": 6876193
     },
     {
       "symbol": "CDW",
@@ -9528,7 +9528,7 @@
       "rs_rank": 96.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.29,
-      "avg_vol_50d": 1399663
+      "avg_vol_50d": 1399664
     },
     {
       "symbol": "NVRI",
@@ -9621,7 +9621,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.3,
-      "avg_vol_50d": 1563356
+      "avg_vol_50d": 1563361
     },
     {
       "symbol": "SKYY",
@@ -9644,7 +9644,7 @@
       "prev_low": 162.94,
       "prev_low_risk_pct": -0.38,
       "dryup_ratio": 0.7,
-      "vol_ratio_today": 0.34,
+      "vol_ratio_today": 0.35,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9652,7 +9652,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.67,
-      "avg_vol_50d": 292663
+      "avg_vol_50d": 292681
     },
     {
       "symbol": "PRG",
@@ -9675,7 +9675,7 @@
       "prev_low": 45.73,
       "prev_low_risk_pct": 0.5,
       "dryup_ratio": 0.54,
-      "vol_ratio_today": 0.66,
+      "vol_ratio_today": 0.67,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9683,7 +9683,7 @@
       "rs_rank": 96.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.71,
-      "avg_vol_50d": 655833
+      "avg_vol_50d": 655970
     },
     {
       "symbol": "GKOS",
@@ -9737,7 +9737,7 @@
       "prev_low": 439.88,
       "prev_low_risk_pct": -0.06,
       "dryup_ratio": 0.46,
-      "vol_ratio_today": 0.25,
+      "vol_ratio_today": 0.26,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9745,7 +9745,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 1462938
+      "avg_vol_50d": 1463158
     },
     {
       "symbol": "HQY",
@@ -9807,7 +9807,7 @@
       "rs_rank": 98.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.06,
-      "avg_vol_50d": 1713555
+      "avg_vol_50d": 1713558
     },
     {
       "symbol": "XERS",
@@ -9838,7 +9838,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.69,
-      "avg_vol_50d": 2792889
+      "avg_vol_50d": 2792893
     },
     {
       "symbol": "PUBM",
@@ -9869,7 +9869,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.96,
-      "avg_vol_50d": 688634
+      "avg_vol_50d": 688635
     },
     {
       "symbol": "COKE",
@@ -9892,7 +9892,7 @@
       "prev_low": 230.06,
       "prev_low_risk_pct": 0.8,
       "dryup_ratio": 0.64,
-      "vol_ratio_today": 0.45,
+      "vol_ratio_today": 0.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9900,7 +9900,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.04,
-      "avg_vol_50d": 539460
+      "avg_vol_50d": 539858
     },
     {
       "symbol": "VRSN",
@@ -9923,7 +9923,7 @@
       "prev_low": 349.75,
       "prev_low_risk_pct": 0.07,
       "dryup_ratio": 0.42,
-      "vol_ratio_today": 0.4,
+      "vol_ratio_today": 0.41,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -9931,7 +9931,7 @@
       "rs_rank": 95.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.37,
-      "avg_vol_50d": 970054
+      "avg_vol_50d": 970137
     },
     {
       "symbol": "AXGN",
@@ -9962,7 +9962,7 @@
       "rs_rank": 98.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.66,
-      "avg_vol_50d": 1634035
+      "avg_vol_50d": 1634048
     },
     {
       "symbol": "DUOL",
@@ -9993,7 +9993,7 @@
       "rs_rank": 94.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.92,
-      "avg_vol_50d": 1242201
+      "avg_vol_50d": 1242220
     },
     {
       "symbol": "RYTM",
@@ -10086,7 +10086,7 @@
       "rs_rank": 93.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.4,
-      "avg_vol_50d": 921372
+      "avg_vol_50d": 921378
     },
     {
       "symbol": "CRTO",
@@ -10117,7 +10117,7 @@
       "rs_rank": 97.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.67,
-      "avg_vol_50d": 1504036
+      "avg_vol_50d": 1504037
     },
     {
       "symbol": "GSAT",
@@ -10148,7 +10148,7 @@
       "rs_rank": 91.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.52,
-      "avg_vol_50d": 879159
+      "avg_vol_50d": 879168
     },
     {
       "symbol": "RELX",
@@ -10176,10 +10176,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 93.1,
+      "rs_rank": 93.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.65,
-      "avg_vol_50d": 1929084
+      "avg_vol_50d": 1929087
     },
     {
       "symbol": "RACE",
@@ -10210,7 +10210,7 @@
       "rs_rank": 85.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.58,
-      "avg_vol_50d": 421310
+      "avg_vol_50d": 421341
     },
     {
       "symbol": "LH",
@@ -10334,7 +10334,7 @@
       "rs_rank": 92.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.93,
-      "avg_vol_50d": 277688
+      "avg_vol_50d": 277689
     },
     {
       "symbol": "ADP",
@@ -10365,7 +10365,7 @@
       "rs_rank": 94.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.89,
-      "avg_vol_50d": 2241654
+      "avg_vol_50d": 2241656
     },
     {
       "symbol": "FWONK",
@@ -10427,7 +10427,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.2,
-      "avg_vol_50d": 1808818
+      "avg_vol_50d": 1808854
     },
     {
       "symbol": "SIGI",
@@ -10489,7 +10489,7 @@
       "rs_rank": 95.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.42,
-      "avg_vol_50d": 358244
+      "avg_vol_50d": 358245
     },
     {
       "symbol": "VREX",
@@ -10582,7 +10582,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.58,
-      "avg_vol_50d": 1696546
+      "avg_vol_50d": 1696547
     },
     {
       "symbol": "A",
@@ -10613,7 +10613,7 @@
       "rs_rank": 94.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.51,
-      "avg_vol_50d": 1867121
+      "avg_vol_50d": 1866449
     },
     {
       "symbol": "WAT",
@@ -10644,7 +10644,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.03,
-      "avg_vol_50d": 863295
+      "avg_vol_50d": 863215
     },
     {
       "symbol": "GIB",
@@ -10667,15 +10667,15 @@
       "prev_low": 86.19,
       "prev_low_risk_pct": -0.49,
       "dryup_ratio": 0.51,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 90.2,
+      "rs_rank": 90.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.91,
-      "avg_vol_50d": 457327
+      "avg_vol_50d": 457923
     },
     {
       "symbol": "TAK",
@@ -10706,7 +10706,7 @@
       "rs_rank": 93.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.15,
-      "avg_vol_50d": 3211071
+      "avg_vol_50d": 3211172
     },
     {
       "symbol": "MO",
@@ -10729,7 +10729,7 @@
       "prev_low": 77.1,
       "prev_low_risk_pct": -0.64,
       "dryup_ratio": 0.62,
-      "vol_ratio_today": 0.64,
+      "vol_ratio_today": 0.71,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -10737,7 +10737,7 @@
       "rs_rank": 90.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.61,
-      "avg_vol_50d": 7821478
+      "avg_vol_50d": 7832826
     },
     {
       "symbol": "EW",
@@ -10791,7 +10791,7 @@
       "prev_low": 88.18,
       "prev_low_risk_pct": 0.19,
       "dryup_ratio": 0.51,
-      "vol_ratio_today": 0.67,
+      "vol_ratio_today": 0.68,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -10799,7 +10799,7 @@
       "rs_rank": 88.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.17,
-      "avg_vol_50d": 1087876
+      "avg_vol_50d": 1088176
     },
     {
       "symbol": "PCTY",
@@ -10861,7 +10861,7 @@
       "rs_rank": 91.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.76,
-      "avg_vol_50d": 709501
+      "avg_vol_50d": 709503
     },
     {
       "symbol": "NOMD",
@@ -10892,7 +10892,7 @@
       "rs_rank": 85.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.26,
-      "avg_vol_50d": 934374
+      "avg_vol_50d": 934377
     },
     {
       "symbol": "MMM",
@@ -10923,7 +10923,7 @@
       "rs_rank": 90.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.69,
-      "avg_vol_50d": 3300727
+      "avg_vol_50d": 3300544
     },
     {
       "symbol": "RVTY",
@@ -10976,8 +10976,8 @@
       "risk_pct": 1.48,
       "prev_low": 263.01,
       "prev_low_risk_pct": -0.35,
-      "dryup_ratio": 0.67,
-      "vol_ratio_today": 0.43,
+      "dryup_ratio": 0.66,
+      "vol_ratio_today": 0.47,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -10985,7 +10985,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.77,
-      "avg_vol_50d": 1636299
+      "avg_vol_50d": 1636102
     },
     {
       "symbol": "GRDN",
@@ -11047,7 +11047,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.8,
-      "avg_vol_50d": 745072
+      "avg_vol_50d": 745112
     },
     {
       "symbol": "IBEX",
@@ -11109,7 +11109,7 @@
       "rs_rank": 97.2,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.61,
-      "avg_vol_50d": 1884541
+      "avg_vol_50d": 1884542
     },
     {
       "symbol": "ICLR",
@@ -11140,7 +11140,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.36,
-      "avg_vol_50d": 923486
+      "avg_vol_50d": 923487
     },
     {
       "symbol": "PCOR",
@@ -11163,7 +11163,7 @@
       "prev_low": 75.06,
       "prev_low_risk_pct": 0.44,
       "dryup_ratio": 0.53,
-      "vol_ratio_today": 0.54,
+      "vol_ratio_today": 0.55,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -11171,7 +11171,7 @@
       "rs_rank": 96.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.11,
-      "avg_vol_50d": 2682086
+      "avg_vol_50d": 2682902
     },
     {
       "symbol": "BAH",
@@ -11202,7 +11202,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.37,
-      "avg_vol_50d": 2264514
+      "avg_vol_50d": 2264519
     },
     {
       "symbol": "PAYC",
@@ -11224,7 +11224,7 @@
       "risk_pct": 3.41,
       "prev_low": 250.72,
       "prev_low_risk_pct": 0.19,
-      "dryup_ratio": 0.46,
+      "dryup_ratio": 0.44,
       "vol_ratio_today": 0.55,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -11233,7 +11233,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.73,
-      "avg_vol_50d": 850959
+      "avg_vol_50d": 849739
     },
     {
       "symbol": "CBLL",
@@ -11295,7 +11295,7 @@
       "rs_rank": 97.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.81,
-      "avg_vol_50d": 2629170
+      "avg_vol_50d": 2629181
     },
     {
       "symbol": "FOXA",
@@ -11326,7 +11326,7 @@
       "rs_rank": 91.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.72,
-      "avg_vol_50d": 7194837
+      "avg_vol_50d": 7194851
     },
     {
       "symbol": "PBA",
@@ -11348,16 +11348,16 @@
       "risk_pct": 0.2,
       "prev_low": 52.62,
       "prev_low_risk_pct": -0.76,
-      "dryup_ratio": 0.66,
-      "vol_ratio_today": 0.86,
+      "dryup_ratio": 0.65,
+      "vol_ratio_today": 0.91,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 91.8,
+      "rs_rank": 91.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.93,
-      "avg_vol_50d": 927104
+      "avg_vol_50d": 928108
     },
     {
       "symbol": "KNSL",
@@ -11388,7 +11388,7 @@
       "rs_rank": 89.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.95,
-      "avg_vol_50d": 234766
+      "avg_vol_50d": 234767
     },
     {
       "symbol": "CPAY",
@@ -11450,7 +11450,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.48,
-      "avg_vol_50d": 800139
+      "avg_vol_50d": 800043
     },
     {
       "symbol": "GDDY",
@@ -11512,7 +11512,7 @@
       "rs_rank": 95.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 24.84,
-      "avg_vol_50d": 1691655
+      "avg_vol_50d": 1691791
     },
     {
       "symbol": "DAC",
@@ -11565,7 +11565,7 @@
       "risk_pct": 3.28,
       "prev_low": 258.02,
       "prev_low_risk_pct": 0.87,
-      "dryup_ratio": 0.45,
+      "dryup_ratio": 0.44,
       "vol_ratio_today": 0.57,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -11574,7 +11574,7 @@
       "rs_rank": 96.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 13.06,
-      "avg_vol_50d": 3251957
+      "avg_vol_50d": 3252147
     },
     {
       "symbol": "CLOU",
@@ -11633,10 +11633,10 @@
       "hvb": false,
       "dist_in_box": 0,
       "vcp_contracting": true,
-      "rs_rank": 96.3,
+      "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 15.99,
-      "avg_vol_50d": 1917823
+      "avg_vol_50d": 1917825
     },
     {
       "symbol": "BILL",
@@ -11695,7 +11695,7 @@
       "hvb": false,
       "dist_in_box": 1,
       "vcp_contracting": true,
-      "rs_rank": 92.8,
+      "rs_rank": 92.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.34,
       "avg_vol_50d": 126808
@@ -11729,7 +11729,7 @@
       "rs_rank": 95.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 0.06,
-      "avg_vol_50d": 1482222
+      "avg_vol_50d": 1482269
     },
     {
       "symbol": "EXPD",
@@ -11791,7 +11791,7 @@
       "rs_rank": 89.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.7,
-      "avg_vol_50d": 1485466
+      "avg_vol_50d": 1485468
     },
     {
       "symbol": "FOX",
@@ -11813,8 +11813,8 @@
       "risk_pct": 0.48,
       "prev_low": 65.9,
       "prev_low_risk_pct": -0.52,
-      "dryup_ratio": 0.77,
-      "vol_ratio_today": 2.59,
+      "dryup_ratio": 0.74,
+      "vol_ratio_today": 2.73,
       "vol_confirm": "HVB",
       "hvb": true,
       "dist_in_box": 0,
@@ -11822,7 +11822,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.84,
-      "avg_vol_50d": 1120976
+      "avg_vol_50d": 1120990
     },
     {
       "symbol": "ABBV",
@@ -11853,7 +11853,7 @@
       "rs_rank": 91.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.03,
-      "avg_vol_50d": 5371581
+      "avg_vol_50d": 5371404
     },
     {
       "symbol": "AMGN",
@@ -11876,7 +11876,7 @@
       "prev_low": 472.11,
       "prev_low_risk_pct": -0.38,
       "dryup_ratio": 0.54,
-      "vol_ratio_today": 0.62,
+      "vol_ratio_today": 0.63,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -11884,7 +11884,7 @@
       "rs_rank": 93.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 3.73,
-      "avg_vol_50d": 2706469
+      "avg_vol_50d": 2706599
     },
     {
       "symbol": "SPOT",
@@ -11907,7 +11907,7 @@
       "prev_low": 617.21,
       "prev_low_risk_pct": 1.09,
       "dryup_ratio": 0.43,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -11915,7 +11915,7 @@
       "rs_rank": 93.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.09,
-      "avg_vol_50d": 1443295
+      "avg_vol_50d": 1445076
     },
     {
       "symbol": "OMC",
@@ -11946,7 +11946,7 @@
       "rs_rank": 90.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.02,
-      "avg_vol_50d": 3000098
+      "avg_vol_50d": 3000100
     },
     {
       "symbol": "G",
@@ -12008,7 +12008,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.94,
-      "avg_vol_50d": 1035368
+      "avg_vol_50d": 1035369
     },
     {
       "symbol": "LNG",
@@ -12039,7 +12039,7 @@
       "rs_rank": 93.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.73,
-      "avg_vol_50d": 3339396
+      "avg_vol_50d": 3339406
     },
     {
       "symbol": "HMC",
@@ -12070,7 +12070,7 @@
       "rs_rank": 93.0,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.74,
-      "avg_vol_50d": 705950
+      "avg_vol_50d": 705959
     },
     {
       "symbol": "IBB",
@@ -12101,7 +12101,7 @@
       "rs_rank": 89.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.55,
-      "avg_vol_50d": 2039475
+      "avg_vol_50d": 2039504
     },
     {
       "symbol": "RYAN",
@@ -12132,7 +12132,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 12.25,
-      "avg_vol_50d": 1769527
+      "avg_vol_50d": 1769052
     },
     {
       "symbol": "WMG",
@@ -12163,7 +12163,7 @@
       "rs_rank": 92.5,
       "rs_line_near_high": false,
       "dist_52h_pct": 4.91,
-      "avg_vol_50d": 1844009
+      "avg_vol_50d": 1844014
     },
     {
       "symbol": "BIIB",
@@ -12194,7 +12194,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.62,
-      "avg_vol_50d": 1311974
+      "avg_vol_50d": 1311976
     },
     {
       "symbol": "GH",
@@ -12225,7 +12225,7 @@
       "rs_rank": 95.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 8.73,
-      "avg_vol_50d": 1981904
+      "avg_vol_50d": 1981912
     },
     {
       "symbol": "LIVN",
@@ -12318,7 +12318,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.47,
-      "avg_vol_50d": 2708043
+      "avg_vol_50d": 2708062
     },
     {
       "symbol": "HCSG",
@@ -12341,7 +12341,7 @@
       "prev_low": 26.42,
       "prev_low_risk_pct": -1.73,
       "dryup_ratio": 0.74,
-      "vol_ratio_today": 1.15,
+      "vol_ratio_today": 1.16,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -12349,7 +12349,7 @@
       "rs_rank": 93.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.99,
-      "avg_vol_50d": 629502
+      "avg_vol_50d": 629550
     },
     {
       "symbol": "PRCH",
@@ -12380,7 +12380,7 @@
       "rs_rank": 98.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.43,
-      "avg_vol_50d": 1735741
+      "avg_vol_50d": 1735742
     },
     {
       "symbol": "VIA",
@@ -12411,7 +12411,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.99,
-      "avg_vol_50d": 849526
+      "avg_vol_50d": 849530
     },
     {
       "symbol": "TGTX",
@@ -12433,7 +12433,7 @@
       "risk_pct": 4.19,
       "prev_low": 62.6,
       "prev_low_risk_pct": 3.71,
-      "dryup_ratio": 0.61,
+      "dryup_ratio": 0.6,
       "vol_ratio_today": 0.65,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -12442,7 +12442,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 9.34,
-      "avg_vol_50d": 2378418
+      "avg_vol_50d": 2378107
     },
     {
       "symbol": "PLUS",
@@ -12473,7 +12473,7 @@
       "rs_rank": 93.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.76,
-      "avg_vol_50d": 231216
+      "avg_vol_50d": 231226
     },
     {
       "symbol": "SLAB",
@@ -12526,8 +12526,8 @@
       "risk_pct": 0.17,
       "prev_low": 15.34,
       "prev_low_risk_pct": -0.33,
-      "dryup_ratio": 1.02,
-      "vol_ratio_today": 0.45,
+      "dryup_ratio": 1.01,
+      "vol_ratio_today": 0.53,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -12535,7 +12535,7 @@
       "rs_rank": 91.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.52,
-      "avg_vol_50d": 1682913
+      "avg_vol_50d": 1685525
     },
     {
       "symbol": "CRAI",
@@ -12566,7 +12566,7 @@
       "rs_rank": 95.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.9,
-      "avg_vol_50d": 109885
+      "avg_vol_50d": 109886
     },
     {
       "symbol": "USPH",
@@ -12659,7 +12659,7 @@
       "rs_rank": 94.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.61,
-      "avg_vol_50d": 21568910
+      "avg_vol_50d": 21571451
     },
     {
       "symbol": "HSHP",
@@ -12682,7 +12682,7 @@
       "prev_low": 17.63,
       "prev_low_risk_pct": 0.28,
       "dryup_ratio": 0.63,
-      "vol_ratio_today": 0.42,
+      "vol_ratio_today": 0.45,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -12690,7 +12690,7 @@
       "rs_rank": 94.6,
       "rs_line_near_high": true,
       "dist_52h_pct": 9.57,
-      "avg_vol_50d": 356176
+      "avg_vol_50d": 356426
     },
     {
       "symbol": "CHKP",
@@ -12721,7 +12721,7 @@
       "rs_rank": 95.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.46,
-      "avg_vol_50d": 1475192
+      "avg_vol_50d": 1475200
     },
     {
       "symbol": "PANW",
@@ -12752,7 +12752,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.05,
-      "avg_vol_50d": 7692803
+      "avg_vol_50d": 7693177
     },
     {
       "symbol": "RCEL",
@@ -12783,7 +12783,7 @@
       "rs_rank": 98.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.58,
-      "avg_vol_50d": 617286
+      "avg_vol_50d": 617287
     },
     {
       "symbol": "ASC",
@@ -12814,7 +12814,7 @@
       "rs_rank": 96.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.16,
-      "avg_vol_50d": 670926
+      "avg_vol_50d": 670937
     },
     {
       "symbol": "SAIL",
@@ -12845,7 +12845,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.89,
-      "avg_vol_50d": 6089688
+      "avg_vol_50d": 6090272
     },
     {
       "symbol": "ZS",
@@ -12876,7 +12876,7 @@
       "rs_rank": 97.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.96,
-      "avg_vol_50d": 2861036
+      "avg_vol_50d": 2860985
     },
     {
       "symbol": "NET",
@@ -12907,7 +12907,7 @@
       "rs_rank": 97.4,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.14,
-      "avg_vol_50d": 4815711
+      "avg_vol_50d": 4815803
     },
     {
       "symbol": "CRWD",
@@ -12938,7 +12938,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.07,
-      "avg_vol_50d": 10934371
+      "avg_vol_50d": 10934811
     },
     {
       "symbol": "INSW",
@@ -12969,7 +12969,7 @@
       "rs_rank": 96.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 6.74,
-      "avg_vol_50d": 716594
+      "avg_vol_50d": 716622
     },
     {
       "symbol": "AMPL",
@@ -13000,7 +13000,7 @@
       "rs_rank": 98.4,
       "rs_line_near_high": false,
       "dist_52h_pct": 5.04,
-      "avg_vol_50d": 1962550
+      "avg_vol_50d": 1962551
     },
     {
       "symbol": "DIN",
@@ -13023,7 +13023,7 @@
       "prev_low": 37.24,
       "prev_low_risk_pct": -1.22,
       "dryup_ratio": 0.36,
-      "vol_ratio_today": 0.3,
+      "vol_ratio_today": 0.33,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -13031,7 +13031,7 @@
       "rs_rank": 92.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.28,
-      "avg_vol_50d": 441352
+      "avg_vol_50d": 441611
     },
     {
       "symbol": "GTLB",
@@ -13062,7 +13062,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.06,
-      "avg_vol_50d": 3291361
+      "avg_vol_50d": 3291374
     },
     {
       "symbol": "OGN",
@@ -13147,7 +13147,7 @@
       "prev_low": 196.36,
       "prev_low_risk_pct": -0.07,
       "dryup_ratio": 0.47,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -13155,7 +13155,7 @@
       "rs_rank": 91.0,
       "rs_line_near_high": false,
       "dist_52h_pct": 12.93,
-      "avg_vol_50d": 1199530
+      "avg_vol_50d": 1201193
     },
     {
       "symbol": "PAYX",
@@ -13186,7 +13186,7 @@
       "rs_rank": 87.6,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.02,
-      "avg_vol_50d": 2656645
+      "avg_vol_50d": 2656647
     },
     {
       "symbol": "DRI",
@@ -13248,7 +13248,7 @@
       "rs_rank": 97.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.12,
-      "avg_vol_50d": 590625
+      "avg_vol_50d": 590626
     },
     {
       "symbol": "BH",
@@ -13279,7 +13279,7 @@
       "rs_rank": 91.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 12.14,
-      "avg_vol_50d": 63298
+      "avg_vol_50d": 63299
     },
     {
       "symbol": "TK",
@@ -13333,7 +13333,7 @@
       "prev_low": 26.31,
       "prev_low_risk_pct": 2.48,
       "dryup_ratio": 1.09,
-      "vol_ratio_today": 0.64,
+      "vol_ratio_today": 0.66,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -13341,7 +13341,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 5.03,
-      "avg_vol_50d": 3614095
+      "avg_vol_50d": 3615806
     },
     {
       "symbol": "VRNS",
@@ -13488,7 +13488,7 @@
       "prev_low": 50.04,
       "prev_low_risk_pct": -0.06,
       "dryup_ratio": 1.39,
-      "vol_ratio_today": 1.53,
+      "vol_ratio_today": 1.54,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 1,
@@ -13496,7 +13496,7 @@
       "rs_rank": 89.7,
       "rs_line_near_high": false,
       "dist_52h_pct": 2.32,
-      "avg_vol_50d": 866075
+      "avg_vol_50d": 865900
     },
     {
       "symbol": "BEKE",
@@ -13527,7 +13527,7 @@
       "rs_rank": 90.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 6.84,
-      "avg_vol_50d": 4811087
+      "avg_vol_50d": 4811090
     },
     {
       "symbol": "NAVN",
@@ -13558,7 +13558,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": false,
       "dist_52h_pct": 7.73,
-      "avg_vol_50d": 3318933
+      "avg_vol_50d": 3319021
     },
     {
       "symbol": "LPG",
@@ -13620,7 +13620,7 @@
       "rs_rank": 91.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 12.12,
-      "avg_vol_50d": 768749
+      "avg_vol_50d": 768752
     },
     {
       "symbol": "TEN",
@@ -13674,7 +13674,7 @@
       "prev_low": 53.99,
       "prev_low_risk_pct": 1.6,
       "dryup_ratio": 0.44,
-      "vol_ratio_today": 0.47,
+      "vol_ratio_today": 0.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 0,
@@ -13682,7 +13682,7 @@
       "rs_rank": 90.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 17.24,
-      "avg_vol_50d": 6401698
+      "avg_vol_50d": 6403994
     },
     {
       "symbol": "TNK",
@@ -13704,7 +13704,7 @@
       "risk_pct": 5.34,
       "prev_low": 98.22,
       "prev_low_risk_pct": 0.64,
-      "dryup_ratio": 0.59,
+      "dryup_ratio": 0.57,
       "vol_ratio_today": 0.45,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
@@ -13713,7 +13713,7 @@
       "rs_rank": 95.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 10.66,
-      "avg_vol_50d": 383515
+      "avg_vol_50d": 382697
     },
     {
       "symbol": "VERX",
@@ -13837,7 +13837,7 @@
       "rs_rank": 96.7,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.77,
-      "avg_vol_50d": 2898903
+      "avg_vol_50d": 2899263
     },
     {
       "symbol": "CMBT",
@@ -13868,7 +13868,7 @@
       "rs_rank": 97.1,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.62,
-      "avg_vol_50d": 977097
+      "avg_vol_50d": 977101
     },
     {
       "symbol": "TRMD",
@@ -13899,7 +13899,7 @@
       "rs_rank": 96.2,
       "rs_line_near_high": true,
       "dist_52h_pct": 7.11,
-      "avg_vol_50d": 1087981
+      "avg_vol_50d": 1087983
     },
     {
       "symbol": "SGHT",
@@ -13930,7 +13930,7 @@
       "rs_rank": 98.8,
       "rs_line_near_high": true,
       "dist_52h_pct": 1.27,
-      "avg_vol_50d": 511999
+      "avg_vol_50d": 512001
     },
     {
       "symbol": "GCT",
@@ -13961,7 +13961,7 @@
       "rs_rank": 96.8,
       "rs_line_near_high": false,
       "dist_52h_pct": 11.77,
-      "avg_vol_50d": 590128
+      "avg_vol_50d": 590145
     },
     {
       "symbol": "EXTR",
@@ -13992,7 +13992,7 @@
       "rs_rank": 97.9,
       "rs_line_near_high": true,
       "dist_52h_pct": 3.71,
-      "avg_vol_50d": 1750886
+      "avg_vol_50d": 1750887
     },
     {
       "symbol": "ATEN",
@@ -14023,7 +14023,7 @@
       "rs_rank": 98.3,
       "rs_line_near_high": true,
       "dist_52h_pct": 4.27,
-      "avg_vol_50d": 1605383
+      "avg_vol_50d": 1605396
     },
     {
       "symbol": "CLMB",
@@ -14108,7 +14108,7 @@
       "prev_low": 159.1,
       "prev_low_risk_pct": 0.59,
       "dryup_ratio": 1.25,
-      "vol_ratio_today": 1.48,
+      "vol_ratio_today": 1.49,
       "vol_confirm": "Pending/Normal",
       "hvb": false,
       "dist_in_box": 2,
@@ -14116,7 +14116,7 @@
       "rs_rank": 97.5,
       "rs_line_near_high": true,
       "dist_52h_pct": 2.85,
-      "avg_vol_50d": 677102
+      "avg_vol_50d": 677189
     }
   ],
   "errors": []
